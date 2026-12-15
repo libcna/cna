@@ -1748,7 +1748,7 @@ namespace CNA::Internal::Renderers::SdlGpu
             /** @brief Rotation in radians. */
             float rotation = 0.0f;
             /** @brief Rotation origin. */
-            Vector2 origin = Vector2::Zero;
+            Vector2 origin = Vector2::getZeroProperty();
             /** @brief Flip flags. */
             SpriteEffects effects = SpriteEffects::None;
             /** @brief Layer depth. */

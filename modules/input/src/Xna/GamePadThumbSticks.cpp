@@ -47,7 +47,7 @@ namespace Microsoft::Xna::Framework::Input
     }
 
     GamePadThumbSticks::GamePadThumbSticks()
-        : left_(Vector2::Zero), right_(Vector2::Zero)
+        : left_(Vector2::getZeroProperty()), right_(Vector2::getZeroProperty())
     {
     }
 
@@ -71,8 +71,8 @@ namespace Microsoft::Xna::Framework::Input
     {
         // Refresh GamePadThumbSticks..ctor IL_000e..006b uses Vector2.Min then Max.
         // Vector2.Min IL_0010/0037 selects operand two on NaN, yielding +1 (unlike FNA Clamp).
-        left_ = Vector2::Max(Vector2::Min(left_, Vector2::One), -Vector2::One);
-        right_ = Vector2::Max(Vector2::Min(right_, Vector2::One), -Vector2::One);
+        left_ = Vector2::Max(Vector2::Min(left_, Vector2::getOneProperty()), -Vector2::getOneProperty());
+        right_ = Vector2::Max(Vector2::Min(right_, Vector2::getOneProperty()), -Vector2::getOneProperty());
     }
 
     std::string GamePadThumbSticks::ToString() const

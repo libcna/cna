@@ -224,7 +224,7 @@ void Style::text(Xna::Graphics::SpriteBatch& batch,Font font,const std::string& 
 void Style::fill(Xna::Graphics::SpriteBatch& batch,const Box& box,Xna::Color color)
 {
     if(box.w<=0||box.h<=0)return;
-    batch.Draw(white(),Xna::Vector2(box.x,box.y),std::nullopt,color,0.0f,Xna::Vector2::Zero,Xna::Vector2(box.w,box.h),
+    batch.Draw(white(),Xna::Vector2(box.x,box.y),std::nullopt,color,0.0f,Xna::Vector2::getZeroProperty(),Xna::Vector2(box.w,box.h),
         Xna::Graphics::SpriteEffects::None,0.0f);
 }
 
@@ -234,7 +234,7 @@ void nineSlice(Xna::Graphics::SpriteBatch& batch,Texture2D& texture,Texture2D& w
 {
     radius=std::min({radius,box.w/2.0f,box.h/2.0f});
     if(radius<=0.5f) {
-        batch.Draw(white,Xna::Vector2(box.x,box.y),std::nullopt,color,0.0f,Xna::Vector2::Zero,Xna::Vector2(box.w,box.h),
+        batch.Draw(white,Xna::Vector2(box.x,box.y),std::nullopt,color,0.0f,Xna::Vector2::getZeroProperty(),Xna::Vector2(box.w,box.h),
             Xna::Graphics::SpriteEffects::None,0.0f);
         return;
     }
@@ -242,7 +242,7 @@ void nineSlice(Xna::Graphics::SpriteBatch& batch,Texture2D& texture,Texture2D& w
     const float s=radius/static_cast<float>(half);
     auto piece=[&](int sx,int sy,int sw,int sh,float x,float y,float w,float h) {
         if(w<=0||h<=0)return;
-        batch.Draw(texture,Xna::Vector2(x,y),Xna::Rectangle(sx,sy,sw,sh),color,0.0f,Xna::Vector2::Zero,
+        batch.Draw(texture,Xna::Vector2(x,y),Xna::Rectangle(sx,sy,sw,sh),color,0.0f,Xna::Vector2::getZeroProperty(),
             Xna::Vector2(w/static_cast<float>(sw),h/static_cast<float>(sh)),Xna::Graphics::SpriteEffects::None,0.0f);
     };
     const float inner=box.w-2*radius,innerH=box.h-2*radius;
@@ -274,20 +274,20 @@ void Style::gradient(Xna::Graphics::SpriteBatch& batch,const Box& box,Xna::Color
 {
     fill(batch,box,top);
     // The ramp's alpha rises downwards; drawn in the bottom color it blends top into bottom.
-    batch.Draw(*resources_->ramp,Xna::Vector2(box.x,box.y),std::nullopt,bottom,0.0f,Xna::Vector2::Zero,Xna::Vector2(box.w,box.h/256.0f),
+    batch.Draw(*resources_->ramp,Xna::Vector2(box.x,box.y),std::nullopt,bottom,0.0f,Xna::Vector2::getZeroProperty(),Xna::Vector2(box.w,box.h/256.0f),
         Xna::Graphics::SpriteEffects::None,0.0f);
 }
 
 void Style::disc(Xna::Graphics::SpriteBatch& batch,Xna::Vector2 center,float radius,Xna::Color color)
 {
-    batch.Draw(*resources_->disc,Xna::Vector2(center.X-radius,center.Y-radius),std::nullopt,color,0.0f,Xna::Vector2::Zero,
+    batch.Draw(*resources_->disc,Xna::Vector2(center.X-radius,center.Y-radius),std::nullopt,color,0.0f,Xna::Vector2::getZeroProperty(),
         Xna::Vector2(2*radius/DiscSize,2*radius/DiscSize),Xna::Graphics::SpriteEffects::None,0.0f);
 }
 
 void Style::icon(Xna::Graphics::SpriteBatch& batch,Icon icon,const Box& box,Xna::Color color)
 {
     batch.Draw(*resources_->icons,Xna::Vector2(box.x,box.y),Xna::Rectangle(static_cast<int>(icon)%IconColumns*IconSize,static_cast<int>(icon)/IconColumns*IconSize,IconSize,IconSize),color,0.0f,
-        Xna::Vector2::Zero,Xna::Vector2(box.w/IconSize,box.h/IconSize),Xna::Graphics::SpriteEffects::None,0.0f);
+        Xna::Vector2::getZeroProperty(),Xna::Vector2(box.w/IconSize,box.h/IconSize),Xna::Graphics::SpriteEffects::None,0.0f);
 }
 
 void Style::pad(Xna::Graphics::SpriteBatch& batch,PadButton button,Xna::Vector2 center,float size)

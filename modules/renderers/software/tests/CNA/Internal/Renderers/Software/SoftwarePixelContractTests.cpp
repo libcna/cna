@@ -36,7 +36,7 @@ protected:
     void Draw(Pixel p, float depth = .25f) {
         sprites.Begin();
         sprites.Draw(white, Rectangle(0,0,8,8), Rectangle(0,0,1,1),
-                     Color(p[0],p[1],p[2],p[3]), 0, Vector2::Zero, SpriteEffects::None, depth);
+                     Color(p[0],p[1],p[2],p[3]), 0, Vector2::getZeroProperty(), SpriteEffects::None, depth);
         sprites.End();
     }
     void Depth(int function, bool enabled = true, bool write = true) {

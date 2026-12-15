@@ -9,6 +9,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). While the
 
 ## [Unreleased]
 
+- Breaking change: Vector2: Static members Zero, One, UnitX and UnitY are not public anymore. Use the new static methods.
+
 ## [0.3.0] — 2026-11-14
 
 The 0.3.0 release, cut from `next`. CNA was reviewed against XNA 4.0 Refresh's IL and against

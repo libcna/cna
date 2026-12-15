@@ -100,7 +100,7 @@ protected:
 
         sb_->Begin();
         sb_->DrawString(*font_, "AB", Vector2(4.0f, 4.0f), Color::White, 0.0f,
-                         Vector2::Zero, Vector2(1.0f, 1.0f),
+                         Vector2::getZeroProperty(), Vector2(1.0f, 1.0f),
                          SpriteEffects::FlipHorizontally, 0.0f);
         sb_->End();
 

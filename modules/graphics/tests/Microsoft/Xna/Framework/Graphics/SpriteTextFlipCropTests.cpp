@@ -66,7 +66,7 @@ TEST(SpriteTextFlipCropTest, AsymmetricCroppingMatchesXnaForEveryFlipAndBothText
             EXPECT_EQ(call.sourceRectangle,sources[i]);
             EXPECT_EQ(call.texture,atlas.GetRendererWeak().lock().get());
             EXPECT_EQ(call.color,tint);
-            EXPECT_EQ(call.origin,Vector2::Zero);
+            EXPECT_EQ(call.origin,Vector2::getZeroProperty());
             EXPECT_FLOAT_EQ(call.rotation,rotation);
             EXPECT_EQ(call.effects,effects);
             EXPECT_FLOAT_EQ(call.layerDepth,0.375f);

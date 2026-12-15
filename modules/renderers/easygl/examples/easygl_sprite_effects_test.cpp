@@ -112,19 +112,19 @@ protected:
 
         // Section 0: no flip → left=Red, right=Blue
         sb_->Draw(*hTex_, Rectangle(0,   0, 100, 100), hFull,
-                  Color::White, 0.0f, Vector2::Zero, SpriteEffects::None, 0.0f);
+                  Color::White, 0.0f, Vector2::getZeroProperty(), SpriteEffects::None, 0.0f);
 
         // Section 1: FlipHorizontally → left=Blue, right=Red
         sb_->Draw(*hTex_, Rectangle(100, 0, 100, 100), hFull,
-                  Color::White, 0.0f, Vector2::Zero, SpriteEffects::FlipHorizontally, 0.0f);
+                  Color::White, 0.0f, Vector2::getZeroProperty(), SpriteEffects::FlipHorizontally, 0.0f);
 
         // Section 2: no flip → top=Red, bottom=Blue
         sb_->Draw(*vTex_, Rectangle(200, 0, 100, 100), vFull,
-                  Color::White, 0.0f, Vector2::Zero, SpriteEffects::None, 0.0f);
+                  Color::White, 0.0f, Vector2::getZeroProperty(), SpriteEffects::None, 0.0f);
 
         // Section 3: FlipVertically → top=Blue, bottom=Red
         sb_->Draw(*vTex_, Rectangle(300, 0, 100, 100), vFull,
-                  Color::White, 0.0f, Vector2::Zero, SpriteEffects::FlipVertically, 0.0f);
+                  Color::White, 0.0f, Vector2::getZeroProperty(), SpriteEffects::FlipVertically, 0.0f);
 
         sb_->End();
 

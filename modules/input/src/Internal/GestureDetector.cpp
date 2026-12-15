@@ -50,18 +50,18 @@ namespace
     // --- state ---
 
     int         activeFingerId        = TouchPanel::NO_FINGER;
-    Vector2     activeFingerPosition  = Vector2::Zero;
+    Vector2     activeFingerPosition  = Vector2::getZeroProperty();
     bool        callBelatedPinchComplete = false;
     TimePoint   eventTimestamp        = {};
     std::vector<int> fingerIds;
     bool        justDoubleTapped      = false;
-    Vector2     lastUpdatePosition    = Vector2::Zero;
-    Vector2     pressPosition         = Vector2::Zero;
+    Vector2     lastUpdatePosition    = Vector2::getZeroProperty();
+    Vector2     pressPosition         = Vector2::getZeroProperty();
     int         secondFingerId        = TouchPanel::NO_FINGER;
-    Vector2     secondFingerPosition  = Vector2::Zero;
+    Vector2     secondFingerPosition  = Vector2::getZeroProperty();
     GestureState state                = GestureState::NONE;
     TimePoint   updateTimestamp       = {};
-    Vector2     velocity              = Vector2::Zero;
+    Vector2     velocity              = Vector2::getZeroProperty();
     // Every held finger's latest location, so a pinch's replacement second finger starts from
     // where it is rather than where the departed finger was (HND-TQ-10).
     std::vector<std::pair<int, Vector2>> fingerPositions;
@@ -123,8 +123,8 @@ namespace
             TouchPanel::EnqueueGesture(GestureSample(
                 GestureType::PinchComplete,
                 GetGestureTimestamp(),
-                Vector2::Zero, Vector2::Zero,
-                Vector2::Zero, Vector2::Zero,
+                Vector2::getZeroProperty(), Vector2::getZeroProperty(),
+                Vector2::getZeroProperty(), Vector2::getZeroProperty(),
                 activeFingerId, secondFingerId
             ));
         }
@@ -168,7 +168,7 @@ namespace
                 GestureType::Pinch,
                 GetGestureTimestamp(),
                 activeFingerPosition, secondFingerPosition,
-                delta, Vector2::Zero,
+                delta, Vector2::getZeroProperty(),
                 activeFingerId, secondFingerId
             ));
         }
@@ -179,7 +179,7 @@ namespace
                 GestureType::Pinch,
                 GetGestureTimestamp(),
                 activeFingerPosition, secondFingerPosition,
-                Vector2::Zero, delta,
+                Vector2::getZeroProperty(), delta,
                 activeFingerId, secondFingerId
             ));
         }
@@ -225,8 +225,8 @@ namespace CNA::Internal::Input
                         TouchPanel::EnqueueGesture(GestureSample(
                             GestureType::DoubleTap,
                             GetGestureTimestamp(),
-                            touchPosition, Vector2::Zero,
-                            Vector2::Zero, Vector2::Zero,
+                            touchPosition, Vector2::getZeroProperty(),
+                            Vector2::getZeroProperty(), Vector2::getZeroProperty(),
                             fingerId, TouchPanel::NO_FINGER
                         ));
                         justDoubleTapped = true;
@@ -275,8 +275,8 @@ namespace CNA::Internal::Input
                             TouchPanel::EnqueueGesture(GestureSample(
                                 GestureType::Tap,
                                 GetGestureTimestamp(),
-                                touchPosition, Vector2::Zero,
-                                Vector2::Zero, Vector2::Zero,
+                                touchPosition, Vector2::getZeroProperty(),
+                                Vector2::getZeroProperty(), Vector2::getZeroProperty(),
                                 fingerId, TouchPanel::NO_FINGER
                             ));
                         }
@@ -297,13 +297,13 @@ namespace CNA::Internal::Input
                 TouchPanel::EnqueueGesture(GestureSample(
                     GestureType::Flick,
                     GetGestureTimestamp(),
-                    Vector2::Zero, Vector2::Zero,
-                    velocity, Vector2::Zero,
+                    Vector2::getZeroProperty(), Vector2::getZeroProperty(),
+                    velocity, Vector2::getZeroProperty(),
                     fingerId, TouchPanel::NO_FINGER
                 ));
             }
-            velocity             = Vector2::Zero;
-            lastUpdatePosition   = Vector2::Zero;
+            velocity             = Vector2::getZeroProperty();
+            lastUpdatePosition   = Vector2::getZeroProperty();
             updateTimestamp      = TimePoint{};
         }
 
@@ -318,8 +318,8 @@ namespace CNA::Internal::Input
                 TouchPanel::EnqueueGesture(GestureSample(
                     GestureType::DragComplete,
                     GetGestureTimestamp(),
-                    Vector2::Zero, Vector2::Zero,
-                    Vector2::Zero, Vector2::Zero,
+                    Vector2::getZeroProperty(), Vector2::getZeroProperty(),
+                    Vector2::getZeroProperty(), Vector2::getZeroProperty(),
                     fingerId, TouchPanel::NO_FINGER
                 ));
             }
@@ -331,8 +331,8 @@ namespace CNA::Internal::Input
             TouchPanel::EnqueueGesture(GestureSample(
                 GestureType::PinchComplete,
                 GetGestureTimestamp(),
-                Vector2::Zero, Vector2::Zero,
-                Vector2::Zero, Vector2::Zero,
+                Vector2::getZeroProperty(), Vector2::getZeroProperty(),
+                Vector2::getZeroProperty(), Vector2::getZeroProperty(),
                 TouchPanel::NO_FINGER, TouchPanel::NO_FINGER
             ));
         }
@@ -388,8 +388,8 @@ namespace CNA::Internal::Input
             TouchPanel::EnqueueGesture(GestureSample(
                 GestureType::HorizontalDrag,
                 GetGestureTimestamp(),
-                touchPosition, Vector2::Zero,
-                Vector2(delta.X, 0.0f), Vector2::Zero,
+                touchPosition, Vector2::getZeroProperty(),
+                Vector2(delta.X, 0.0f), Vector2::getZeroProperty(),
                 fingerId, TouchPanel::NO_FINGER
             ));
         }
@@ -398,8 +398,8 @@ namespace CNA::Internal::Input
             TouchPanel::EnqueueGesture(GestureSample(
                 GestureType::VerticalDrag,
                 GetGestureTimestamp(),
-                touchPosition, Vector2::Zero,
-                Vector2(0.0f, delta.Y), Vector2::Zero,
+                touchPosition, Vector2::getZeroProperty(),
+                Vector2(0.0f, delta.Y), Vector2::getZeroProperty(),
                 fingerId, TouchPanel::NO_FINGER
             ));
         }
@@ -408,8 +408,8 @@ namespace CNA::Internal::Input
             TouchPanel::EnqueueGesture(GestureSample(
                 GestureType::FreeDrag,
                 GetGestureTimestamp(),
-                touchPosition, Vector2::Zero,
-                delta, Vector2::Zero,
+                touchPosition, Vector2::getZeroProperty(),
+                delta, Vector2::getZeroProperty(),
                 fingerId, TouchPanel::NO_FINGER
             ));
         }
@@ -461,8 +461,8 @@ namespace CNA::Internal::Input
                 TouchPanel::EnqueueGesture(GestureSample(
                     GestureType::Hold,
                     GetGestureTimestamp(),
-                    activeFingerPosition, Vector2::Zero,
-                    Vector2::Zero, Vector2::Zero,
+                    activeFingerPosition, Vector2::getZeroProperty(),
+                    Vector2::getZeroProperty(), Vector2::getZeroProperty(),
                     activeFingerId, TouchPanel::NO_FINGER
                 ));
                 state = GestureState::HELD;
@@ -473,19 +473,19 @@ namespace CNA::Internal::Input
     void GestureDetector::ResetForTests()
     {
         activeFingerId           = TouchPanel::NO_FINGER;
-        activeFingerPosition     = Vector2::Zero;
+        activeFingerPosition     = Vector2::getZeroProperty();
         callBelatedPinchComplete = false;
         eventTimestamp           = TimePoint{};
         fingerIds.clear();
         fingerPositions.clear();
         justDoubleTapped         = false;
-        lastUpdatePosition       = Vector2::Zero;
-        pressPosition            = Vector2::Zero;
+        lastUpdatePosition       = Vector2::getZeroProperty();
+        pressPosition            = Vector2::getZeroProperty();
         secondFingerId           = TouchPanel::NO_FINGER;
-        secondFingerPosition     = Vector2::Zero;
+        secondFingerPosition     = Vector2::getZeroProperty();
         state                    = GestureState::NONE;
         updateTimestamp          = TimePoint{};
-        velocity                 = Vector2::Zero;
+        velocity                 = Vector2::getZeroProperty();
         // Return to the real-clock baseline. Without this, a test that enabled the manual test
         // clock and forgot to disable it (or was interrupted) would leak frozen-time mode into
         // later real-timing tests (e.g. the SDL-bridge Tap/Flick tests), making them order-

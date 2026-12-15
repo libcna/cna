@@ -225,9 +225,9 @@ namespace
         // A renderer that treats layerDepth only as a CPU sort key gives both quads equal depth and
         // incorrectly lets the later green sprite overwrite red.
         batch.Draw(red, Rectangle(0, 0, 8, 8), Rectangle(0, 0, 1, 1), Color::White,
-                   0.0f, Vector2::Zero, SpriteEffects::None, 0.1f);
+                   0.0f, Vector2::getZeroProperty(), SpriteEffects::None, 0.1f);
         batch.Draw(green, Rectangle(0, 0, 8, 8), Rectangle(0, 0, 1, 1), Color::White,
-                   0.0f, Vector2::Zero, SpriteEffects::None, 0.9f);
+                   0.0f, Vector2::getZeroProperty(), SpriteEffects::None, 0.9f);
         batch.End();
         device.SetRenderTarget(nullptr);
         return ReadCenter(target);
@@ -257,7 +257,7 @@ namespace
         batch.Begin(SpriteSortMode::Deferred, &BlendState::Opaque, &SamplerState::PointClamp,
                     &less, &RasterizerState::CullNone, nullptr, transform);
         batch.Draw(red, Rectangle(0, 0, 8, 8), Rectangle(0, 0, 1, 1), Color::White,
-                   0.0f, Vector2::Zero, SpriteEffects::None, 0.0f);
+                   0.0f, Vector2::getZeroProperty(), SpriteEffects::None, 0.0f);
         batch.End();
         device.SetRenderTarget(nullptr);
         return ReadCenter(target);
@@ -282,7 +282,7 @@ namespace
         batch.Begin(SpriteSortMode::Deferred, &BlendState::Opaque, &SamplerState::PointClamp,
                     &DepthStencilState::None, &RasterizerState::CullNone, nullptr, transform);
         batch.Draw(red, Rectangle(0, 0, 8, 8), Rectangle(0, 0, 1, 1), Color::White,
-                   0.0f, Vector2::Zero, SpriteEffects::None, 0.0f);
+                   0.0f, Vector2::getZeroProperty(), SpriteEffects::None, 0.0f);
         batch.End();
         device.SetRenderTarget(nullptr);
 
@@ -317,7 +317,7 @@ namespace
         batch.Begin(SpriteSortMode::Deferred, &BlendState::Opaque, &SamplerState::PointClamp,
                     &DepthStencilState::None, &RasterizerState::CullNone, nullptr, transform);
         batch.Draw(red, Rectangle(0, 0, 8, 8), Rectangle(0, 0, 1, 1), Color::White,
-                   0.0f, Vector2::Zero, SpriteEffects::None, 0.0f);
+                   0.0f, Vector2::getZeroProperty(), SpriteEffects::None, 0.0f);
         batch.End();
         device.SetRenderTarget(nullptr);
 
@@ -352,7 +352,7 @@ namespace
         batch.Begin(SpriteSortMode::Deferred, &BlendState::Opaque, &SamplerState::PointClamp,
                     &DepthStencilState::None, &RasterizerState::CullNone, nullptr, transform);
         batch.Draw(texture, Rectangle(0, 0, 8, 8), Rectangle(0, 0, 2, 1), Color::White,
-                   0.0f, Vector2::Zero, SpriteEffects::None, 0.0f);
+                   0.0f, Vector2::getZeroProperty(), SpriteEffects::None, 0.0f);
         batch.End();
         device.SetRenderTarget(nullptr);
 
@@ -392,7 +392,7 @@ namespace
         batch.Begin(SpriteSortMode::Deferred, &BlendState::Opaque, &SamplerState::PointClamp,
                     &less, &RasterizerState::CullNone);
         batch.Draw(red, Rectangle(0, 0, 8, 8), Rectangle(0, 0, 1, 1), Color::White,
-                   0.0f, Vector2::Zero, SpriteEffects::None, 0.5f);
+                   0.0f, Vector2::getZeroProperty(), SpriteEffects::None, 0.5f);
         batch.End();
         device.SetRenderTarget(nullptr);
         return ReadCenter(target);
@@ -458,7 +458,7 @@ namespace
                     &DepthStencilState::None, &RasterizerState::CullNone);
         batch.Draw(red, Rectangle(2, 2, 4, 4),
                    std::optional<Rectangle>(Rectangle(0, 0, 0, 2)), Color::White,
-                   0.0f, Vector2::Zero, SpriteEffects::None, 0.0f);
+                   0.0f, Vector2::getZeroProperty(), SpriteEffects::None, 0.0f);
         batch.End();
         device.SetRenderTarget(nullptr);
 

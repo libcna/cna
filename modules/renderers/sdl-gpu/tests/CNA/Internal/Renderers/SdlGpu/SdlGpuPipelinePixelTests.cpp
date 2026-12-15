@@ -259,11 +259,11 @@ TEST(SdlGpuPipelinePixels, CustomSpriteDepthWriteControlsOcclusion)
             DepthStencilState state; state.setDepthBufferWriteEnableProperty(write);
             sprites.Begin(SpriteSortMode::Deferred,&BlendState::Opaque,&SamplerState::PointClamp,
                           &state,&RasterizerState::CullNone,effect);
-            sprites.Draw(white,Rectangle(0,0,8,8),std::nullopt,Color::Red,0,Vector2::Zero,SpriteEffects::None,.25f);
+            sprites.Draw(white,Rectangle(0,0,8,8),std::nullopt,Color::Red,0,Vector2::getZeroProperty(),SpriteEffects::None,.25f);
             sprites.End();
             sprites.Begin(SpriteSortMode::Deferred,&BlendState::Opaque,&SamplerState::PointClamp,
                           &DepthStencilState::Default,&RasterizerState::CullNone,effect);
-            sprites.Draw(white,Rectangle(0,0,8,8),std::nullopt,Color::Lime,0,Vector2::Zero,SpriteEffects::None,.5f);
+            sprites.Draw(white,Rectangle(0,0,8,8),std::nullopt,Color::Lime,0,Vector2::getZeroProperty(),SpriteEffects::None,.5f);
             sprites.End();
             device.SetRenderTarget(static_cast<RenderTarget2D*>(nullptr));
             EXPECT_EQ(Pixel(target),write ? Color::Red : Color::Lime) << write << '/' << (effect ? "custom" : "stock");

@@ -441,9 +441,9 @@ TEST_F(GestureDetectorTest, FlickFiresWhenReleaseVelocityExceedsMinimumThreshold
     EXPECT_GE(sample.getDeltaProperty().Length(), MIN_FLICK_VELOCITY);
     // FNA GestureDetector.cs:504-507: (500 / (0.001 + 0.010)) * 0.45 = 20454.54545 px/s.
     EXPECT_NEAR(sample.getDeltaProperty().X, 20454.54545f, 0.01f);
-    EXPECT_EQ(sample.getPositionProperty(), Vector2::Zero);
-    EXPECT_EQ(sample.getPosition2Property(), Vector2::Zero);
-    EXPECT_EQ(sample.getDelta2Property(), Vector2::Zero);
+    EXPECT_EQ(sample.getPositionProperty(), Vector2::getZeroProperty());
+    EXPECT_EQ(sample.getPosition2Property(), Vector2::getZeroProperty());
+    EXPECT_EQ(sample.getDelta2Property(), Vector2::getZeroProperty());
     // P6-011(c): the Flick sample's Delta is the velocity vector — it carries direction, not just
     // magnitude. The swipe was purely +X, so velocity points +X with no vertical component.
     EXPECT_GT(sample.getDeltaProperty().X, 0.0f);
@@ -744,9 +744,9 @@ TEST_F(GestureDetectorTest, Tq019TapAt999MillisecondsCarriesReleasePosition)
     const auto sample = TouchPanel::ReadGesture();
     EXPECT_EQ(sample.getGestureTypeProperty(), GestureType::Tap);
     EXPECT_EQ(sample.getPositionProperty(), Vector2(31, 48));
-    EXPECT_EQ(sample.getPosition2Property(), Vector2::Zero);
-    EXPECT_EQ(sample.getDeltaProperty(), Vector2::Zero);
-    EXPECT_EQ(sample.getDelta2Property(), Vector2::Zero);
+    EXPECT_EQ(sample.getPosition2Property(), Vector2::getZeroProperty());
+    EXPECT_EQ(sample.getDeltaProperty(), Vector2::getZeroProperty());
+    EXPECT_EQ(sample.getDelta2Property(), Vector2::getZeroProperty());
     EXPECT_FALSE(TouchPanel::getIsGestureAvailableProperty());
 }
 
@@ -765,9 +765,9 @@ TEST_F(GestureDetectorTest, Tq019HoldBoundaryFiresOnceAndSuppressesTap)
     const auto sample = TouchPanel::ReadGesture();
     EXPECT_EQ(sample.getGestureTypeProperty(), GestureType::Hold);
     EXPECT_EQ(sample.getPositionProperty(), Vector2(13, 24));
-    EXPECT_EQ(sample.getPosition2Property(), Vector2::Zero);
-    EXPECT_EQ(sample.getDeltaProperty(), Vector2::Zero);
-    EXPECT_EQ(sample.getDelta2Property(), Vector2::Zero);
+    EXPECT_EQ(sample.getPosition2Property(), Vector2::getZeroProperty());
+    EXPECT_EQ(sample.getDeltaProperty(), Vector2::getZeroProperty());
+    EXPECT_EQ(sample.getDelta2Property(), Vector2::getZeroProperty());
     GestureDetector::AdvanceTestClockMilliseconds(1000);
     GestureDetector::OnUpdate();
     GestureDetector::OnReleased(102, Vector2(13, 24));
@@ -787,9 +787,9 @@ TEST_F(GestureDetectorTest, Tq019DoubleTapIncludes300MillisecondsAnd35PixelsWith
     const auto sample = TouchPanel::ReadGesture();
     EXPECT_EQ(sample.getGestureTypeProperty(), GestureType::DoubleTap);
     EXPECT_EQ(sample.getPositionProperty(), Vector2(121, 228));
-    EXPECT_EQ(sample.getPosition2Property(), Vector2::Zero);
-    EXPECT_EQ(sample.getDeltaProperty(), Vector2::Zero);
-    EXPECT_EQ(sample.getDelta2Property(), Vector2::Zero);
+    EXPECT_EQ(sample.getPosition2Property(), Vector2::getZeroProperty());
+    EXPECT_EQ(sample.getDeltaProperty(), Vector2::getZeroProperty());
+    EXPECT_EQ(sample.getDelta2Property(), Vector2::getZeroProperty());
     GestureDetector::OnReleased(104, Vector2(121, 228));
     EXPECT_FALSE(TouchPanel::getIsGestureAvailableProperty());
 }
@@ -831,8 +831,8 @@ TEST_F(GestureDetectorTest, Tq019DragThresholdIsRadialAndStrict)
     EXPECT_EQ(sample.getGestureTypeProperty(), GestureType::FreeDrag);
     EXPECT_EQ(sample.getPositionProperty(), Vector2(122, 128));
     EXPECT_EQ(sample.getDeltaProperty(), Vector2(1, 0)); // event delta, not displacement from press
-    EXPECT_EQ(sample.getPosition2Property(), Vector2::Zero);
-    EXPECT_EQ(sample.getDelta2Property(), Vector2::Zero);
+    EXPECT_EQ(sample.getPosition2Property(), Vector2::getZeroProperty());
+    EXPECT_EQ(sample.getDelta2Property(), Vector2::getZeroProperty());
     EXPECT_FALSE(TouchPanel::getIsGestureAvailableProperty());
 }
 
@@ -861,16 +861,16 @@ TEST_F(GestureDetectorTest, Tq019AxisDragWinsOverFreeAndStaysLocked)
         EXPECT_EQ(locked.getGestureTypeProperty(), type);
         EXPECT_EQ(locked.getPositionProperty(), Vector2(100, 100) + first + next);
         EXPECT_EQ(locked.getDeltaProperty(), horizontal ? Vector2(2, 0) : Vector2(0, 2));
-        EXPECT_EQ(locked.getPosition2Property(), Vector2::Zero);
-        EXPECT_EQ(locked.getDelta2Property(), Vector2::Zero);
+        EXPECT_EQ(locked.getPosition2Property(), Vector2::getZeroProperty());
+        EXPECT_EQ(locked.getDelta2Property(), Vector2::getZeroProperty());
         GestureDetector::OnReleased(110, Vector2(100, 100) + first + next);
         ASSERT_TRUE(TouchPanel::getIsGestureAvailableProperty());
         const auto complete = TouchPanel::ReadGesture();
         EXPECT_EQ(complete.getGestureTypeProperty(), GestureType::DragComplete);
-        EXPECT_EQ(complete.getPositionProperty(), Vector2::Zero);
-        EXPECT_EQ(complete.getPosition2Property(), Vector2::Zero);
-        EXPECT_EQ(complete.getDeltaProperty(), Vector2::Zero);
-        EXPECT_EQ(complete.getDelta2Property(), Vector2::Zero);
+        EXPECT_EQ(complete.getPositionProperty(), Vector2::getZeroProperty());
+        EXPECT_EQ(complete.getPosition2Property(), Vector2::getZeroProperty());
+        EXPECT_EQ(complete.getDeltaProperty(), Vector2::getZeroProperty());
+        EXPECT_EQ(complete.getDelta2Property(), Vector2::getZeroProperty());
         EXPECT_FALSE(TouchPanel::getIsGestureAvailableProperty());
     }
 }
@@ -922,7 +922,7 @@ TEST_F(GestureDetectorTest, Tq019FlickVelocityGateStraddles100AndPrecedesDragCom
         GestureDetector::EnableTestClock();
         TouchPanel::setEnabledGesturesProperty(GestureType::Flick | GestureType::FreeDrag |
                                                GestureType::DragComplete);
-        GestureDetector::OnPressed(113, Vector2::Zero);
+        GestureDetector::OnPressed(113, Vector2::getZeroProperty());
         GestureDetector::OnMoved(113, Vector2(100, 0), Vector2(100, 0));
         ASSERT_TRUE(TouchPanel::getIsGestureAvailableProperty());
         EXPECT_EQ(TouchPanel::ReadGesture().getGestureTypeProperty(), GestureType::FreeDrag);
@@ -940,9 +940,9 @@ TEST_F(GestureDetectorTest, Tq019FlickVelocityGateStraddles100AndPrecedesDragCom
             EXPECT_EQ(flick.getGestureTypeProperty(), GestureType::Flick);
             EXPECT_NEAR(flick.getDeltaProperty().X, 103.5f, 0.001f);
             EXPECT_FLOAT_EQ(flick.getDeltaProperty().Y, 0.0f);
-            EXPECT_EQ(flick.getPositionProperty(), Vector2::Zero);
-            EXPECT_EQ(flick.getPosition2Property(), Vector2::Zero);
-            EXPECT_EQ(flick.getDelta2Property(), Vector2::Zero);
+            EXPECT_EQ(flick.getPositionProperty(), Vector2::getZeroProperty());
+            EXPECT_EQ(flick.getPosition2Property(), Vector2::getZeroProperty());
+            EXPECT_EQ(flick.getDelta2Property(), Vector2::getZeroProperty());
         }
         ASSERT_TRUE(TouchPanel::getIsGestureAvailableProperty());
         EXPECT_EQ(TouchPanel::ReadGesture().getGestureTypeProperty(), GestureType::DragComplete);
@@ -966,7 +966,7 @@ TEST_F(GestureDetectorTest, Tq019PinchSecondaryMotionHasIndependentDeltaAndIgnor
     EXPECT_EQ(second.getGestureTypeProperty(), GestureType::Pinch);
     EXPECT_EQ(second.getPositionProperty(), Vector2(100, 200));
     EXPECT_EQ(second.getPosition2Property(), Vector2(293, 411));
-    EXPECT_EQ(second.getDeltaProperty(), Vector2::Zero);
+    EXPECT_EQ(second.getDeltaProperty(), Vector2::getZeroProperty());
     EXPECT_EQ(second.getDelta2Property(), Vector2(-7, 11));
     EXPECT_EQ(second.getFingerIdEXTProperty(), 114);
     EXPECT_EQ(second.getFingerId2EXTProperty(), 115);
@@ -977,15 +977,15 @@ TEST_F(GestureDetectorTest, Tq019PinchSecondaryMotionHasIndependentDeltaAndIgnor
     EXPECT_EQ(first.getPositionProperty(), Vector2(113, 195));
     EXPECT_EQ(first.getPosition2Property(), Vector2(293, 411));
     EXPECT_EQ(first.getDeltaProperty(), Vector2(13, -5));
-    EXPECT_EQ(first.getDelta2Property(), Vector2::Zero);
+    EXPECT_EQ(first.getDelta2Property(), Vector2::getZeroProperty());
     GestureDetector::OnReleased(115, Vector2(293, 411));
     ASSERT_TRUE(TouchPanel::getIsGestureAvailableProperty());
     const auto complete = TouchPanel::ReadGesture();
     EXPECT_EQ(complete.getGestureTypeProperty(), GestureType::PinchComplete);
-    EXPECT_EQ(complete.getPositionProperty(), Vector2::Zero);
-    EXPECT_EQ(complete.getPosition2Property(), Vector2::Zero);
-    EXPECT_EQ(complete.getDeltaProperty(), Vector2::Zero);
-    EXPECT_EQ(complete.getDelta2Property(), Vector2::Zero);
+    EXPECT_EQ(complete.getPositionProperty(), Vector2::getZeroProperty());
+    EXPECT_EQ(complete.getPosition2Property(), Vector2::getZeroProperty());
+    EXPECT_EQ(complete.getDeltaProperty(), Vector2::getZeroProperty());
+    EXPECT_EQ(complete.getDelta2Property(), Vector2::getZeroProperty());
     GestureDetector::OnReleased(114, Vector2(113, 195));
     EXPECT_FALSE(TouchPanel::getIsGestureAvailableProperty());
 }
@@ -1013,7 +1013,7 @@ TEST_F(GestureDetectorTest, AReplacementSecondFingerStartsFromItsOwnLatestLocati
     EXPECT_EQ(moved.getPositionProperty(), Vector2(110, 205));
     EXPECT_EQ(moved.getPosition2Property(), Vector2(510, 620));
     EXPECT_EQ(moved.getDeltaProperty(), Vector2(10, 5));
-    EXPECT_EQ(moved.getDelta2Property(), Vector2::Zero);
+    EXPECT_EQ(moved.getDelta2Property(), Vector2::getZeroProperty());
     EXPECT_EQ(moved.getFingerIdEXTProperty(), 120);
     EXPECT_EQ(moved.getFingerId2EXTProperty(), 122);
     GestureDetector::OnReleased(122, Vector2(510, 620));
@@ -1053,10 +1053,10 @@ TEST_F(GestureDetectorTest, Tq019DisablingPinchDefersCompleteUntilAllThreeFinger
     ASSERT_TRUE(TouchPanel::getIsGestureAvailableProperty());
     const auto complete = TouchPanel::ReadGesture();
     EXPECT_EQ(complete.getGestureTypeProperty(), GestureType::PinchComplete);
-    EXPECT_EQ(complete.getPositionProperty(), Vector2::Zero);
-    EXPECT_EQ(complete.getPosition2Property(), Vector2::Zero);
-    EXPECT_EQ(complete.getDeltaProperty(), Vector2::Zero);
-    EXPECT_EQ(complete.getDelta2Property(), Vector2::Zero);
+    EXPECT_EQ(complete.getPositionProperty(), Vector2::getZeroProperty());
+    EXPECT_EQ(complete.getPosition2Property(), Vector2::getZeroProperty());
+    EXPECT_EQ(complete.getDeltaProperty(), Vector2::getZeroProperty());
+    EXPECT_EQ(complete.getDelta2Property(), Vector2::getZeroProperty());
     EXPECT_EQ(complete.getFingerIdEXTProperty(), TouchPanel::NO_FINGER);
     EXPECT_EQ(complete.getFingerId2EXTProperty(), TouchPanel::NO_FINGER);
     EXPECT_FALSE(TouchPanel::getIsGestureAvailableProperty());
@@ -1083,7 +1083,7 @@ TEST_F(GestureDetectorTest, Tq019FlickIncludesExactly100PixelsPerSecond)
     // FNA GestureDetector.cs:252-253 uses >= 100. Smoothing: 100/(.001+.449)*.45 = 100.
     // IEEE binary32 rounded reciprocal and multiply evaluate to exactly 100.
     TouchPanel::setEnabledGesturesProperty(GestureType::Flick);
-    GestureDetector::OnPressed(122, Vector2::Zero);
+    GestureDetector::OnPressed(122, Vector2::getZeroProperty());
     GestureDetector::OnMoved(122, Vector2(100, 0), Vector2(100, 0));
     GestureDetector::OnUpdate();
     GestureDetector::AdvanceTestClockMilliseconds(449);
@@ -1107,7 +1107,7 @@ TEST_F(GestureDetectorTest, Tq019FlickDistanceIsStrictEvenWhenVelocityIsHigh)
         GestureDetector::ResetForTests();
         GestureDetector::EnableTestClock();
         TouchPanel::setEnabledGesturesProperty(GestureType::Flick);
-        GestureDetector::OnPressed(123, Vector2::Zero);
+        GestureDetector::OnPressed(123, Vector2::getZeroProperty());
         GestureDetector::OnMoved(123, Vector2(100, 0), Vector2(100, 0));
         GestureDetector::OnUpdate();
         GestureDetector::AdvanceTestClockMilliseconds(10);

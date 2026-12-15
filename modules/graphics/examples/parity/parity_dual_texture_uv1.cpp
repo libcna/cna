@@ -183,7 +183,7 @@ protected:
                            Vector2(0.25f, 0.5f)).empty(),
                 "the canonical dual-texture declaration is drawn again");
         const std::string refusal =
-            drawColumn(2, single, kSingleStride, Vector2(0.75f, 0.5f), false, Vector2::Zero);
+            drawColumn(2, single, kSingleStride, Vector2(0.75f, 0.5f), false, Vector2::getZeroProperty());
         std::printf("[INFO] refusal = \"%s\"\n", refusal.c_str());
         Require(refusal.find("TextureCoordinate1 is missing") != std::string::npos,
                 "a declaration without TEXCOORD1 is refused naming TextureCoordinate1");

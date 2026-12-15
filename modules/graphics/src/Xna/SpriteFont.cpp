@@ -139,10 +139,10 @@ namespace Microsoft::Xna::Framework::Graphics
     {
         if (text.empty())
         {
-            return Vector2::Zero;
+            return Vector2::getZeroProperty();
         }
 
-        Vector2 result = Vector2::Zero;
+        Vector2 result = Vector2::getZeroProperty();
         float curLineWidth = 0.0f;
         float finalLineHeight = static_cast<float>(lineSpacing_);
         bool firstInLine = true;

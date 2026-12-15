@@ -72,14 +72,14 @@ protected:
         {
         case 0: batch.DrawString(font, text, Vector2(10, 20), Color::White); break;
         case 1: batch.DrawString(font, text, Vector2(10, 20), Color::White,
-                    0, Vector2::Zero, 1.0f, effects, 0); break;
+                    0, Vector2::getZeroProperty(), 1.0f, effects, 0); break;
         case 2: batch.DrawString(font, text, Vector2(10, 20), Color::White,
-                    0, Vector2::Zero, Vector2::One, effects, 0); break;
+                    0, Vector2::getZeroProperty(), Vector2::getOneProperty(), effects, 0); break;
         case 3: batch.DrawString(font, builder, Vector2(10, 20), Color::White); break;
         case 4: batch.DrawString(font, builder, Vector2(10, 20), Color::White,
-                    0, Vector2::Zero, 1.0f, effects, 0); break;
+                    0, Vector2::getZeroProperty(), 1.0f, effects, 0); break;
         case 5: batch.DrawString(font, builder, Vector2(10, 20), Color::White,
-                    0, Vector2::Zero, Vector2::One, effects, 0); break;
+                    0, Vector2::getZeroProperty(), Vector2::getOneProperty(), effects, 0); break;
         }
     }
 };
@@ -107,7 +107,7 @@ TEST_P(SpriteBatchTextEntryTest, EmptyAndControlOnlyTextDoNotOpenOrRequireBegin)
     EXPECT_FLOAT_EQ(rec->drawCalls[0].destinationHeight, 6);
     EXPECT_FLOAT_EQ(rec->drawCalls[0].rotation, 0);
     EXPECT_FLOAT_EQ(rec->drawCalls[0].layerDepth, 0);
-    EXPECT_EQ(rec->drawCalls[0].origin, Vector2::Zero);
+    EXPECT_EQ(rec->drawCalls[0].origin, Vector2::getZeroProperty());
     EXPECT_EQ(rec->drawCalls[0].effects, SpriteEffects::None);
 }
 

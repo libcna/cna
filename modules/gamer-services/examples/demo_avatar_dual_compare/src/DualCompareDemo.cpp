@@ -108,7 +108,7 @@ void DualCompareDemo::Draw(const GameTime& gameTime)
         float y = 16.0f;
         for (const char* line : lines)
         {
-            spriteBatch_->DrawString(*font_, line, Vector2(16.0f, y), Color::Black, 0.0f, Vector2::Zero, 1.5f, SpriteEffects::None, 0.0f);
+            spriteBatch_->DrawString(*font_, line, Vector2(16.0f, y), Color::Black, 0.0f, Vector2::getZeroProperty(), 1.5f, SpriteEffects::None, 0.0f);
             y += 13.0f;
         }
         spriteBatch_->End();

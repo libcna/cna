@@ -113,7 +113,7 @@ TEST(GeometryValuesCompatibilityTest, IdentityFrustumPlaneBitsAndTextMatchXna)
 TEST(GeometryValuesCompatibilityTest, FloatTextHidesNegativeZeroWithoutMutatingValues)
 {
     const float nz = std::bit_cast<float>(std::uint32_t{0x80000000});
-    EXPECT_EQ(Vector2(nz).ToString(),Vector2::Zero.ToString());
+    EXPECT_EQ(Vector2(nz).ToString(),Vector2::getZeroProperty().ToString());
     const Vector3 vector(nz);
     EXPECT_EQ(vector.ToString(),Vector3::Zero.ToString());
     EXPECT_EQ(std::bit_cast<std::uint32_t>(vector.X),std::uint32_t{0x80000000});

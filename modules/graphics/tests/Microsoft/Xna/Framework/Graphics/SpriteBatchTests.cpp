@@ -773,7 +773,7 @@ TEST(SpriteBatchTest, DrawRectRectColorRotOriEffLayerBeforeBeginThrows)
     Rectangle dest{0, 0, 32, 32};
     Rectangle src{0, 0, 32, 32};
     EXPECT_THROW(
-        batch.Draw(tex, dest, src, Color::White, 0.0f, Vector2::Zero,
+        batch.Draw(tex, dest, src, Color::White, 0.0f, Vector2::getZeroProperty(),
                    SpriteEffects::None, 0.0f),
         System::InvalidOperationException);
 }
@@ -797,7 +797,7 @@ TEST(SpriteBatchTest, DrawStringStdStringBeforeBeginThrows)
     SpriteBatch batch;
     SpriteFont font = makeOrderingFont();
     EXPECT_THROW(
-        batch.DrawString(font, std::string("hi"), Vector2::Zero, Color::White),
+        batch.DrawString(font, std::string("hi"), Vector2::getZeroProperty(), Color::White),
         System::InvalidOperationException);
 }
 
@@ -806,8 +806,8 @@ TEST(SpriteBatchTest, DrawStringScalarScaleBeforeBeginThrows)
     SpriteBatch batch;
     SpriteFont font = makeOrderingFont();
     EXPECT_THROW(
-        batch.DrawString(font, std::string("hi"), Vector2::Zero, Color::White,
-                         0.0f, Vector2::Zero, 1.0f, SpriteEffects::None, 0.0f),
+        batch.DrawString(font, std::string("hi"), Vector2::getZeroProperty(), Color::White,
+                         0.0f, Vector2::getZeroProperty(), 1.0f, SpriteEffects::None, 0.0f),
         System::InvalidOperationException);
 }
 
@@ -816,8 +816,8 @@ TEST(SpriteBatchTest, DrawStringVec2ScaleBeforeBeginThrows)
     SpriteBatch batch;
     SpriteFont font = makeOrderingFont();
     EXPECT_THROW(
-        batch.DrawString(font, std::string("hi"), Vector2::Zero, Color::White,
-                         0.0f, Vector2::Zero, Vector2(1.0f, 1.0f),
+        batch.DrawString(font, std::string("hi"), Vector2::getZeroProperty(), Color::White,
+                         0.0f, Vector2::getZeroProperty(), Vector2(1.0f, 1.0f),
                          SpriteEffects::None, 0.0f),
         System::InvalidOperationException);
 }
@@ -830,14 +830,14 @@ TEST(SpriteBatchTest, DrawVec2ColorBeforeBeginThrows)
 {
     SpriteBatch batch;
     Texture2D tex;
-    EXPECT_THROW(batch.Draw(tex, Vector2::Zero, Color::White), System::InvalidOperationException);
+    EXPECT_THROW(batch.Draw(tex, Vector2::getZeroProperty(), Color::White), System::InvalidOperationException);
 }
 
 TEST(SpriteBatchTest, DrawVec2OptSrcColorBeforeBeginThrows)
 {
     SpriteBatch batch;
     Texture2D tex;
-    EXPECT_THROW(batch.Draw(tex, Vector2::Zero, std::optional<Rectangle>{}, Color::White),
+    EXPECT_THROW(batch.Draw(tex, Vector2::getZeroProperty(), std::optional<Rectangle>{}, Color::White),
                  System::InvalidOperationException);
 }
 
@@ -846,8 +846,8 @@ TEST(SpriteBatchTest, DrawVec2OptSrcColorRotOriScaleEffLayerBeforeBeginThrows)
     SpriteBatch batch;
     Texture2D tex;
     EXPECT_THROW(
-        batch.Draw(tex, Vector2::Zero, std::optional<Rectangle>{}, Color::White,
-                   0.0f, Vector2::Zero, 1.0f, SpriteEffects::None, 0.0f),
+        batch.Draw(tex, Vector2::getZeroProperty(), std::optional<Rectangle>{}, Color::White,
+                   0.0f, Vector2::getZeroProperty(), 1.0f, SpriteEffects::None, 0.0f),
         System::InvalidOperationException);
 }
 
@@ -856,8 +856,8 @@ TEST(SpriteBatchTest, DrawVec2OptSrcColorRotOriVec2ScaleEffLayerBeforeBeginThrow
     SpriteBatch batch;
     Texture2D tex;
     EXPECT_THROW(
-        batch.Draw(tex, Vector2::Zero, std::optional<Rectangle>{}, Color::White,
-                   0.0f, Vector2::Zero, Vector2(1.0f, 1.0f), SpriteEffects::None, 0.0f),
+        batch.Draw(tex, Vector2::getZeroProperty(), std::optional<Rectangle>{}, Color::White,
+                   0.0f, Vector2::getZeroProperty(), Vector2(1.0f, 1.0f), SpriteEffects::None, 0.0f),
         System::InvalidOperationException);
 }
 
@@ -884,7 +884,7 @@ TEST(SpriteBatchTest, DrawRectOptSrcColorRotOriEffLayerBeforeBeginThrows)
     Texture2D tex;
     EXPECT_THROW(
         batch.Draw(tex, Rectangle(0, 0, 32, 32), std::optional<Rectangle>{}, Color::White,
-                   0.0f, Vector2::Zero, SpriteEffects::None, 0.0f),
+                   0.0f, Vector2::getZeroProperty(), SpriteEffects::None, 0.0f),
         System::InvalidOperationException);
 }
 
@@ -898,7 +898,7 @@ TEST(SpriteBatchTest, DrawStringStringBuilderBeforeBeginThrows)
     SpriteFont font = makeOrderingFont();
     System::Text::StringBuilder sb;
     sb.Append("hi");
-    EXPECT_THROW(batch.DrawString(font, sb, Vector2::Zero, Color::White),
+    EXPECT_THROW(batch.DrawString(font, sb, Vector2::getZeroProperty(), Color::White),
                  System::InvalidOperationException);
 }
 
@@ -909,8 +909,8 @@ TEST(SpriteBatchTest, DrawStringStringBuilderScalarScaleBeforeBeginThrows)
     System::Text::StringBuilder sb;
     sb.Append("hi");
     EXPECT_THROW(
-        batch.DrawString(font, sb, Vector2::Zero, Color::White,
-                         0.0f, Vector2::Zero, 1.0f, SpriteEffects::None, 0.0f),
+        batch.DrawString(font, sb, Vector2::getZeroProperty(), Color::White,
+                         0.0f, Vector2::getZeroProperty(), 1.0f, SpriteEffects::None, 0.0f),
         System::InvalidOperationException);
 }
 
@@ -921,8 +921,8 @@ TEST(SpriteBatchTest, DrawStringStringBuilderVec2ScaleBeforeBeginThrows)
     System::Text::StringBuilder sb;
     sb.Append("hi");
     EXPECT_THROW(
-        batch.DrawString(font, sb, Vector2::Zero, Color::White,
-                         0.0f, Vector2::Zero, Vector2(1.0f, 1.0f), SpriteEffects::None, 0.0f),
+        batch.DrawString(font, sb, Vector2::getZeroProperty(), Color::White,
+                         0.0f, Vector2::getZeroProperty(), Vector2(1.0f, 1.0f), SpriteEffects::None, 0.0f),
         System::InvalidOperationException);
 }
 
@@ -943,7 +943,7 @@ TEST(SpriteBatchTest, OrderingErrorsUseXnaInvalidOperationException)
     Texture2D texture;
 
     EXPECT_THROW(batch.End(), System::InvalidOperationException);
-    EXPECT_THROW(batch.Draw(texture, Vector2::Zero, Color::White),
+    EXPECT_THROW(batch.Draw(texture, Vector2::getZeroProperty(), Color::White),
                  System::InvalidOperationException);
 
     batch.Begin();
@@ -1019,7 +1019,7 @@ TEST(SpriteBatchLifecycleTest, DisposedImmediateEndReleasesAccounting)
     EXPECT_THROW(other.Begin(), System::InvalidOperationException);
     try
     {
-        batch.Draw(texture, Vector2::Zero, Color::White);
+        batch.Draw(texture, Vector2::getZeroProperty(), Color::White);
         FAIL() << "A disposed Immediate batch must not submit native draws";
     }
     catch (const System::ObjectDisposedException& error)
@@ -1031,7 +1031,7 @@ TEST(SpriteBatchLifecycleTest, DisposedImmediateEndReleasesAccounting)
     EXPECT_NO_THROW(other.Begin(SpriteSortMode::Immediate, BlendState::AlphaBlend));
     EXPECT_NO_THROW(other.End());
     EXPECT_NO_THROW(batch.Begin());
-    EXPECT_NO_THROW(batch.Draw(texture, Vector2::Zero, Color::White));
+    EXPECT_NO_THROW(batch.Draw(texture, Vector2::getZeroProperty(), Color::White));
     EXPECT_THROW(batch.End(), System::ObjectDisposedException);
 }
 
@@ -1045,9 +1045,9 @@ TEST(SpriteBatchLifecycleTest, DisposedDeferredQueueRetainsTextureAndAccounting)
     {
         Texture2D texture(device, 1, 1);
         retained = texture.GetRendererWeak();
-        batch.Draw(texture, Vector2::Zero, Color::White);
+        batch.Draw(texture, Vector2::getZeroProperty(), Color::White);
         batch.Dispose();
-        EXPECT_NO_THROW(batch.Draw(texture, Vector2::Zero, Color::White));
+        EXPECT_NO_THROW(batch.Draw(texture, Vector2::getZeroProperty(), Color::White));
     }
     EXPECT_FALSE(retained.expired());
     EXPECT_THROW(batch.Begin(), System::InvalidOperationException);
@@ -1458,11 +1458,11 @@ TEST(SpriteBatchSortModeTest, FrontToBackSortsByAscendingLayerDepth)
     // human-readable marker for which recorded call came from which Draw() call.
     batch.Begin(SpriteSortMode::FrontToBack, BlendState::AlphaBlend);
     batch.Draw(tex, Rectangle(50, 0, 1, 1), Rectangle(0, 0, 1, 1), Color::White,
-               0.0f, Vector2::Zero, SpriteEffects::None, 0.5f);
+               0.0f, Vector2::getZeroProperty(), SpriteEffects::None, 0.5f);
     batch.Draw(tex, Rectangle(10, 0, 1, 1), Rectangle(0, 0, 1, 1), Color::White,
-               0.0f, Vector2::Zero, SpriteEffects::None, 0.1f);
+               0.0f, Vector2::getZeroProperty(), SpriteEffects::None, 0.1f);
     batch.Draw(tex, Rectangle(90, 0, 1, 1), Rectangle(0, 0, 1, 1), Color::White,
-               0.0f, Vector2::Zero, SpriteEffects::None, 0.9f);
+               0.0f, Vector2::getZeroProperty(), SpriteEffects::None, 0.9f);
     batch.End();
 
     ASSERT_EQ(rec->drawCalls.size(), 3u);
@@ -1497,11 +1497,11 @@ TEST(SpriteBatchSortModeTest, BackToFrontSortsByDescendingLayerDepth)
 
     batch.Begin(SpriteSortMode::BackToFront, BlendState::AlphaBlend);
     batch.Draw(tex, Rectangle(50, 0, 1, 1), Rectangle(0, 0, 1, 1), Color::White,
-               0.0f, Vector2::Zero, SpriteEffects::None, 0.5f);
+               0.0f, Vector2::getZeroProperty(), SpriteEffects::None, 0.5f);
     batch.Draw(tex, Rectangle(10, 0, 1, 1), Rectangle(0, 0, 1, 1), Color::White,
-               0.0f, Vector2::Zero, SpriteEffects::None, 0.1f);
+               0.0f, Vector2::getZeroProperty(), SpriteEffects::None, 0.1f);
     batch.Draw(tex, Rectangle(90, 0, 1, 1), Rectangle(0, 0, 1, 1), Color::White,
-               0.0f, Vector2::Zero, SpriteEffects::None, 0.9f);
+               0.0f, Vector2::getZeroProperty(), SpriteEffects::None, 0.9f);
     batch.End();
 
     ASSERT_EQ(rec->drawCalls.size(), 3u);
@@ -1533,7 +1533,7 @@ TEST(SpriteBatchSortModeTest, EqualDepthsMatchXnaArraySortOrdering)
         for (int marker = 1; marker <= 3; ++marker)
         {
             batch.Draw(texture, Rectangle(marker, 0, 1, 1), Rectangle(0, 0, 1, 1),
-                       Color::White, 0.0f, Vector2::Zero, SpriteEffects::None, 0.5f);
+                       Color::White, 0.0f, Vector2::getZeroProperty(), SpriteEffects::None, 0.5f);
         }
         batch.End();
 
@@ -1611,7 +1611,7 @@ namespace
         SpriteBatch batch(std::move(renderer));
         batch.Begin();
         batch.DrawString(font, std::string("A"), Vector2(10.0f, 20.0f), Color::White,
-                         0.0f, Vector2::Zero, 1.0f, effects, 0.0f);
+                         0.0f, Vector2::getZeroProperty(), 1.0f, effects, 0.0f);
         batch.End();
         return rec->drawCalls;
     }
@@ -1660,7 +1660,7 @@ TEST(SpriteBatchTest, DrawStringUnknownCharWithNoDefaultThrowsArgumentException)
     batch.Begin();
     expectCharacterArgumentException([&]
     {
-        batch.DrawString(font, std::string("B"), Vector2::Zero, Color::White);
+        batch.DrawString(font, std::string("B"), Vector2::getZeroProperty(), Color::White);
     });
     batch.End();
 }
@@ -1677,7 +1677,7 @@ TEST(SpriteBatchTest, DrawStringInvalidContentDefaultThrowsForCharacter)
     batch.Begin();
     expectCharacterArgumentException([&]
     {
-        batch.DrawString(font, std::string("B"), Vector2::Zero, Color::White);
+        batch.DrawString(font, std::string("B"), Vector2::getZeroProperty(), Color::White);
     });
     EXPECT_NO_THROW(batch.End());
 }
@@ -1729,8 +1729,8 @@ TEST(SpriteBatchSubPixelDestinationTest, DrawStringKeepsAFractionalScale)
     const SpriteFont font = makeSingleGlyphFontWithRenderer(texRenderer);
 
     batch.Begin();
-    batch.DrawString(font, std::string("A"), Vector2::Zero, Color::White,
-                     0.0f, Vector2::Zero, 1.5f, SpriteEffects::None, 0.0f);
+    batch.DrawString(font, std::string("A"), Vector2::getZeroProperty(), Color::White,
+                     0.0f, Vector2::getZeroProperty(), 1.5f, SpriteEffects::None, 0.0f);
     batch.End();
 
     ASSERT_EQ(rec->drawCalls.size(), 1u);
@@ -1778,9 +1778,9 @@ TEST(SpriteBatchSubPixelDestinationTest, FractionalScaleKeepsItsFractionalDestin
 
     batch.Begin();
     batch.Draw(texture, Vector2(1.5f, 2.5f), std::nullopt, Color::White,
-               0.0f, Vector2::Zero, 0.75f, SpriteEffects::None, 0.0f);
+               0.0f, Vector2::getZeroProperty(), 0.75f, SpriteEffects::None, 0.0f);
     batch.Draw(texture, Vector2(1.5f, 2.5f), std::nullopt, Color::White,
-               0.0f, Vector2::Zero, Vector2(0.25f, 1.75f), SpriteEffects::None, 0.0f);
+               0.0f, Vector2::getZeroProperty(), Vector2(0.25f, 1.75f), SpriteEffects::None, 0.0f);
     batch.End();
 
     ASSERT_EQ(rec->drawCalls.size(), 2u);
@@ -1951,12 +1951,12 @@ TEST(SpriteBatchNumericInputTest, EveryVectorPositionDrawFamilyCarriesFloatExtre
                source, Color::White);
     batch.Draw(texture,
                Vector2(-std::numeric_limits<float>::infinity(), 0.0f),
-               source, Color::White, 0.0f, Vector2::Zero, 1.0f,
+               source, Color::White, 0.0f, Vector2::getZeroProperty(), 1.0f,
                SpriteEffects::None, 0.0f);
     EXPECT_NO_THROW(
         batch.Draw(texture,
                    Vector2(0.0f, std::numeric_limits<float>::max()),
-                   source, Color::White, 0.0f, Vector2::Zero, Vector2::One,
+                   source, Color::White, 0.0f, Vector2::getZeroProperty(), Vector2::getOneProperty(),
                    SpriteEffects::None, 0.0f);
     );
     batch.End();
@@ -1973,9 +1973,9 @@ TEST(SpriteBatchNumericInputTest, EveryVectorPositionDrawFamilyCarriesFloatExtre
     batch.Draw(texture, Vector2(1.75f, -2.75f), Color::White);
     batch.Draw(texture, Vector2(3.75f, -4.75f), source, Color::White);
     batch.Draw(texture, Vector2(5.75f, -6.75f), source, Color::White,
-               0.0f, Vector2::Zero, 1.0f, SpriteEffects::None, 0.0f);
+               0.0f, Vector2::getZeroProperty(), 1.0f, SpriteEffects::None, 0.0f);
     batch.Draw(texture, Vector2(7.75f, -8.75f), source, Color::White,
-               0.0f, Vector2::Zero, Vector2::One, SpriteEffects::None, 0.0f);
+               0.0f, Vector2::getZeroProperty(), Vector2::getOneProperty(), SpriteEffects::None, 0.0f);
     batch.End();
 
     ASSERT_EQ(rec->drawCalls.size(), 4u);
@@ -2006,40 +2006,40 @@ TEST(SpriteBatchNumericInputTest, ScalarAndVectorScaleCarryTheCompleteFloatDomai
 
     batch.Begin();
     // Every Single scale is XNA-valid and reaches the vertex path.
-    batch.Draw(texture, Vector2::Zero, source, Color::White,
-               0.0f, Vector2::Zero, std::numeric_limits<float>::quiet_NaN(),
+    batch.Draw(texture, Vector2::getZeroProperty(), source, Color::White,
+               0.0f, Vector2::getZeroProperty(), std::numeric_limits<float>::quiet_NaN(),
                SpriteEffects::None, 0.0f);
-    batch.Draw(texture, Vector2::Zero, source, Color::White,
-               0.0f, Vector2::Zero, std::numeric_limits<float>::infinity(),
+    batch.Draw(texture, Vector2::getZeroProperty(), source, Color::White,
+               0.0f, Vector2::getZeroProperty(), std::numeric_limits<float>::infinity(),
                SpriteEffects::None, 0.0f);
-    batch.Draw(texture, Vector2::Zero, source, Color::White,
-               0.0f, Vector2::Zero, -std::numeric_limits<float>::infinity(),
+    batch.Draw(texture, Vector2::getZeroProperty(), source, Color::White,
+               0.0f, Vector2::getZeroProperty(), -std::numeric_limits<float>::infinity(),
                SpriteEffects::None, 0.0f);
-    batch.Draw(texture, Vector2::Zero, source, Color::White,
-               0.0f, Vector2::Zero, Vector2(1.0f, std::numeric_limits<float>::quiet_NaN()),
+    batch.Draw(texture, Vector2::getZeroProperty(), source, Color::White,
+               0.0f, Vector2::getZeroProperty(), Vector2(1.0f, std::numeric_limits<float>::quiet_NaN()),
                SpriteEffects::None, 0.0f);
-    batch.Draw(texture, Vector2::Zero, source, Color::White,
-               0.0f, Vector2::Zero,
+    batch.Draw(texture, Vector2::getZeroProperty(), source, Color::White,
+               0.0f, Vector2::getZeroProperty(),
                Vector2(std::numeric_limits<float>::infinity(), 1.0f),
                SpriteEffects::None, 0.0f);
     // float::max() as a scale is finite, but the 16-pixel source multiplies it to infinity.
-    batch.Draw(texture, Vector2::Zero, source, Color::White,
-               0.0f, Vector2::Zero, std::numeric_limits<float>::max(),
+    batch.Draw(texture, Vector2::getZeroProperty(), source, Color::White,
+               0.0f, Vector2::getZeroProperty(), std::numeric_limits<float>::max(),
                SpriteEffects::None, 0.0f);
     EXPECT_NO_THROW(
-        batch.Draw(texture, Vector2::Zero, source, Color::White,
-                   0.0f, Vector2::Zero, Vector2(1.0f, belowScalarNegativeLimit),
+        batch.Draw(texture, Vector2::getZeroProperty(), source, Color::White,
+                   0.0f, Vector2::getZeroProperty(), Vector2(1.0f, belowScalarNegativeLimit),
                    SpriteEffects::None, 0.0f);
     );
 
-    batch.Draw(texture, Vector2::Zero, source, Color::White,
-               0.0f, Vector2::Zero, std::numeric_limits<float>::denorm_min(),
+    batch.Draw(texture, Vector2::getZeroProperty(), source, Color::White,
+               0.0f, Vector2::getZeroProperty(), std::numeric_limits<float>::denorm_min(),
                SpriteEffects::None, 0.0f);
-    batch.Draw(texture, Vector2::Zero, source, Color::White,
-               0.0f, Vector2::Zero, scalarPositiveLimit,
+    batch.Draw(texture, Vector2::getZeroProperty(), source, Color::White,
+               0.0f, Vector2::getZeroProperty(), scalarPositiveLimit,
                SpriteEffects::None, 0.0f);
-    batch.Draw(texture, Vector2::Zero, source, Color::White,
-               0.0f, Vector2::Zero, scalarNegativeLimit,
+    batch.Draw(texture, Vector2::getZeroProperty(), source, Color::White,
+               0.0f, Vector2::getZeroProperty(), scalarNegativeLimit,
                SpriteEffects::None, 0.0f);
 
     const Color tint(1, 2, 3, 4);
@@ -2104,15 +2104,15 @@ TEST(SpriteBatchNumericInputTest, EveryDrawStringFamilyCarriesNonFiniteValuesThr
 
     batch.Begin();
     batch.DrawString(font, std::string("A"), Vector2(nan, 0.0f), Color::White);
-    batch.DrawString(font, std::string("A"), Vector2::Zero, Color::White,
-                     0.0f, Vector2::Zero, inf, SpriteEffects::None, 0.0f);
-    batch.DrawString(font, std::string("A"), Vector2::Zero, Color::White,
-                     0.0f, Vector2::Zero, Vector2(1.0f, -inf), SpriteEffects::None, 0.0f);
+    batch.DrawString(font, std::string("A"), Vector2::getZeroProperty(), Color::White,
+                     0.0f, Vector2::getZeroProperty(), inf, SpriteEffects::None, 0.0f);
+    batch.DrawString(font, std::string("A"), Vector2::getZeroProperty(), Color::White,
+                     0.0f, Vector2::getZeroProperty(), Vector2(1.0f, -inf), SpriteEffects::None, 0.0f);
     batch.DrawString(font, builder, Vector2(0.0f, inf), Color::White);
-    batch.DrawString(font, builder, Vector2::Zero, Color::White,
-                     nan, Vector2::Zero, 1.0f, SpriteEffects::None, 0.0f);
-    batch.DrawString(font, builder, Vector2::Zero, Color::White,
-                     0.0f, Vector2(inf, 0.0f), Vector2::One, SpriteEffects::None, 0.0f);
+    batch.DrawString(font, builder, Vector2::getZeroProperty(), Color::White,
+                     nan, Vector2::getZeroProperty(), 1.0f, SpriteEffects::None, 0.0f);
+    batch.DrawString(font, builder, Vector2::getZeroProperty(), Color::White,
+                     0.0f, Vector2(inf, 0.0f), Vector2::getOneProperty(), SpriteEffects::None, 0.0f);
     batch.End();
 
     ASSERT_EQ(rec->drawCalls.size(), 6u);
@@ -2148,8 +2148,8 @@ TEST(SpriteBatchNumericInputTest, DrawStringCarriesFiniteValuesOutsideInt32)
                          Color::White);
     );
     EXPECT_NO_THROW(
-        batch.DrawString(font, builder, Vector2::Zero, Color::White,
-                         0.0f, Vector2::Zero, std::numeric_limits<float>::max(),
+        batch.DrawString(font, builder, Vector2::getZeroProperty(), Color::White,
+                         0.0f, Vector2::getZeroProperty(), std::numeric_limits<float>::max(),
                          SpriteEffects::None, 0.0f);
     );
     batch.End();
@@ -2162,17 +2162,17 @@ TEST(SpriteBatchNumericInputTest, DrawStringCarriesFiniteValuesOutsideInt32)
     // The same batch remains balanced and reusable.
     batch.Begin();
     batch.DrawString(font, std::string("A"), Vector2(10.25f, -4.25f), Color::White);
-    batch.DrawString(font, std::string("A"), Vector2::Zero, Color::White,
-                     0.0f, Vector2::Zero, std::numeric_limits<float>::denorm_min(),
+    batch.DrawString(font, std::string("A"), Vector2::getZeroProperty(), Color::White,
+                     0.0f, Vector2::getZeroProperty(), std::numeric_limits<float>::denorm_min(),
                      SpriteEffects::None, 0.0f);
-    batch.DrawString(font, std::string("A"), Vector2::Zero, Color::White,
-                     0.0f, Vector2::Zero, Vector2(-1.5f, 0.5f),
+    batch.DrawString(font, std::string("A"), Vector2::getZeroProperty(), Color::White,
+                     0.0f, Vector2::getZeroProperty(), Vector2(-1.5f, 0.5f),
                      SpriteEffects::FlipHorizontally, 0.25f);
     batch.DrawString(font, builder, Vector2(20.25f, 30.25f), Color::White);
-    batch.DrawString(font, builder, Vector2::Zero, Color::White,
-                     0.0f, Vector2::Zero, 1.25f, SpriteEffects::None, 0.5f);
-    batch.DrawString(font, builder, Vector2::Zero, Color::White,
-                     0.0f, Vector2::Zero, Vector2(1.25f, -1.5f),
+    batch.DrawString(font, builder, Vector2::getZeroProperty(), Color::White,
+                     0.0f, Vector2::getZeroProperty(), 1.25f, SpriteEffects::None, 0.5f);
+    batch.DrawString(font, builder, Vector2::getZeroProperty(), Color::White,
+                     0.0f, Vector2::getZeroProperty(), Vector2(1.25f, -1.5f),
                      SpriteEffects::FlipVertically, 0.75f);
     batch.End();
 
@@ -2221,11 +2221,11 @@ TEST(SpriteBatchNumericInputTest, NonFiniteLayerDepthsMatchXnaArraySort)
 
             batch.Begin(mode, BlendState::AlphaBlend);
             batch.Draw(texture, Vector2(0.0f, 0.0f), std::nullopt, Color::White,
-                       0.0f, Vector2::Zero, 1.0f, SpriteEffects::None, 0.0f);
+                       0.0f, Vector2::getZeroProperty(), 1.0f, SpriteEffects::None, 0.0f);
             batch.Draw(texture, Vector2(1.0f, 0.0f), std::nullopt, Color::White,
-                       0.0f, Vector2::Zero, 1.0f, SpriteEffects::None, nan);
+                       0.0f, Vector2::getZeroProperty(), 1.0f, SpriteEffects::None, nan);
             batch.Draw(texture, Vector2(2.0f, 0.0f), std::nullopt, Color::White,
-                       0.0f, Vector2::Zero, 1.0f, SpriteEffects::None, 1.0f);
+                       0.0f, Vector2::getZeroProperty(), 1.0f, SpriteEffects::None, 1.0f);
             batch.End();
 
             ASSERT_EQ(rec->drawCalls.size(), 3u);
@@ -2257,7 +2257,7 @@ TEST(SpriteBatchNumericInputTest, NonFiniteLayerDepthsMatchXnaArraySort)
                                   : (index % 4 == 2) ? inf
                                                      : static_cast<float>(index) / kCount;
                 batch.Draw(texture, Vector2(static_cast<float>(index), 0.0f), std::nullopt,
-                           Color::White, 0.0f, Vector2::Zero, 1.0f,
+                           Color::White, 0.0f, Vector2::getZeroProperty(), 1.0f,
                            SpriteEffects::None, depth);
             }
             batch.End();
@@ -2294,20 +2294,20 @@ TEST(SpriteBatchNumericInputTest, DrawStringCarriesValuesAcrossFormerInt32Bounda
         std::nextafter(negativeLimit, -std::numeric_limits<float>::infinity());
 
     batch.Begin();
-    batch.DrawString(font, std::string("A"), Vector2::Zero, Color::White,
-                     0.0f, Vector2::Zero, positiveLimit,
+    batch.DrawString(font, std::string("A"), Vector2::getZeroProperty(), Color::White,
+                     0.0f, Vector2::getZeroProperty(), positiveLimit,
                      SpriteEffects::None, 0.0f);
-    batch.DrawString(font, std::string("A"), Vector2::Zero, Color::White,
-                     0.0f, Vector2::Zero, negativeLimit,
+    batch.DrawString(font, std::string("A"), Vector2::getZeroProperty(), Color::White,
+                     0.0f, Vector2::getZeroProperty(), negativeLimit,
                      SpriteEffects::None, 0.0f);
     EXPECT_NO_THROW(
-        batch.DrawString(font, std::string("A"), Vector2::Zero, Color::White,
-                         0.0f, Vector2::Zero, 2147483648.0f,
+        batch.DrawString(font, std::string("A"), Vector2::getZeroProperty(), Color::White,
+                         0.0f, Vector2::getZeroProperty(), 2147483648.0f,
                          SpriteEffects::None, 0.0f);
     );
     EXPECT_NO_THROW(
-        batch.DrawString(font, std::string("A"), Vector2::Zero, Color::White,
-                         0.0f, Vector2::Zero, belowNegativeLimit,
+        batch.DrawString(font, std::string("A"), Vector2::getZeroProperty(), Color::White,
+                         0.0f, Vector2::getZeroProperty(), belowNegativeLimit,
                          SpriteEffects::None, 0.0f);
     );
     batch.End();

@@ -65,7 +65,7 @@ namespace
         {
             getGraphicsDeviceProperty().Clear(Color::CornflowerBlue);
             batch_->Begin();
-            batch_->Draw(*texture_, Vector2::Zero, Color::White);
+            batch_->Draw(*texture_, Vector2::getZeroProperty(), Color::White);
             batch_->DrawString(*font_, "score", Vector2(8.0f, 8.0f), Color::White);
             batch_->End();
             Game::Draw(gameTime);

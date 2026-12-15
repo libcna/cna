@@ -387,7 +387,7 @@ TEST(EffectTest, CompiledTypedValueSettersValidateReflectedShape)
     auto* direction = lighting->getStructureMembersProperty()["Direction"];
     ASSERT_NE(direction, nullptr);
 
-    EXPECT_THROW(gain->SetValue(Vector2::One), System::InvalidCastException);
+    EXPECT_THROW(gain->SetValue(Vector2::getOneProperty()), System::InvalidCastException);
     EXPECT_THROW(gain->SetValue(Vector4::One), System::InvalidCastException);
     EXPECT_THROW(tint->SetValue(Vector3::One), System::InvalidCastException);
     EXPECT_THROW(transform->SetValue(Vector4::One), System::InvalidCastException);
@@ -636,7 +636,7 @@ TEST(EffectTest, CompiledArrayGettersReturnRequestedLengthAndPackedValues)
     ASSERT_EQ(quaternions.size(), 2u);
     EXPECT_EQ(vector2s[0], Vector2(1.0f, 2.0f));
     EXPECT_EQ(vector2s[1], Vector2(3.0f, 4.0f));
-    EXPECT_EQ(vector2s[2], Vector2::Zero);
+    EXPECT_EQ(vector2s[2], Vector2::getZeroProperty());
     EXPECT_EQ(vector3s[0], Vector3(1.0f, 2.0f, 3.0f));
     EXPECT_EQ(vector3s[1], Vector3(4.0f, 0.0f, 0.0f));
     EXPECT_EQ(vector4s[0], Vector4(1.0f, 2.0f, 3.0f, 4.0f));

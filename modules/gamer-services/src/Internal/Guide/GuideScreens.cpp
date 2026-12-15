@@ -359,7 +359,7 @@ void portrait(Ui& ui,const std::vector<unsigned char>& avatar,const Box& box,Fra
     }
     auto* texture=ui.portraits.request(avatar,framing,static_cast<int>(std::lround(box.w)),static_cast<int>(std::lround(box.h)),live);
     if(texture) {
-        ui.batch.Draw(*texture,Xna::Vector2(box.x,box.y),std::nullopt,Xna::Color::White,0.0f,Xna::Vector2::Zero,
+        ui.batch.Draw(*texture,Xna::Vector2(box.x,box.y),std::nullopt,Xna::Color::White,0.0f,Xna::Vector2::getZeroProperty(),
             Xna::Vector2(box.w/static_cast<float>(texture->getWidthProperty()),box.h/static_cast<float>(texture->getHeightProperty())),
             Xna::Graphics::SpriteEffects::None,0.0f);
     } else {

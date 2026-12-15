@@ -133,7 +133,7 @@ class BrowserCampaignTest final : public Game
         const auto draw = [this](int x, Color tint, float z, const DepthStencilState& depth) {
             Begin(depth);
             batch_->Draw(*texel_, Rectangle(x, 0, 4, 4), Rectangle(0, 0, 1, 1), tint,
-                         0.0f, Vector2::Zero, SpriteEffects::None, z);
+                         0.0f, Vector2::getZeroProperty(), SpriteEffects::None, z);
             batch_->End();
         };
         for (int x : {0, 4, 8}) draw(x, Color::Red, 0.25f, DepthStencilState::Default);

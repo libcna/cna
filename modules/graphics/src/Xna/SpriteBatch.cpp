@@ -815,7 +815,7 @@ namespace Microsoft::Xna::Framework::Graphics
                    static_cast<float>(w), static_cast<float>(h),
                    Rectangle(0, 0, w, h),
                    Color(255, 255, 255, 255),
-                   0.0f, Vector2::Zero, SpriteEffects::None, 0.0f);
+                   0.0f, Vector2::getZeroProperty(), SpriteEffects::None, 0.0f);
     }
 
     void SpriteBatch::Draw(const Texture2D& texture,
@@ -826,7 +826,7 @@ namespace Microsoft::Xna::Framework::Graphics
         if (!begun) throw System::InvalidOperationException("Begin must be called successfully before a Draw can be called.");
         if (!renderer_ && !getIsDisposedProperty() && graphicsDevice_ == nullptr) return;
         pushSprite(texture, destinationRectangle, sourceRectangle,
-                   color, 0.0f, Vector2::Zero, SpriteEffects::None, 0.0f);
+                   color, 0.0f, Vector2::getZeroProperty(), SpriteEffects::None, 0.0f);
     }
 
     void SpriteBatch::Draw(const Texture2D& texture,
@@ -862,7 +862,7 @@ namespace Microsoft::Xna::Framework::Graphics
                    position.X, position.Y,
                    static_cast<float>(w), static_cast<float>(h),
                    Rectangle(0, 0, w, h),
-                   color, 0.0f, Vector2::Zero, SpriteEffects::None, 0.0f);
+                   color, 0.0f, Vector2::getZeroProperty(), SpriteEffects::None, 0.0f);
     }
 
     void SpriteBatch::Draw(const Texture2D& texture, Vector2 position,
@@ -878,7 +878,7 @@ namespace Microsoft::Xna::Framework::Graphics
         pushSprite(texture,
                    position.X, position.Y,
                    static_cast<float>(dw), static_cast<float>(dh),
-                   src, color, 0.0f, Vector2::Zero, SpriteEffects::None, 0.0f);
+                   src, color, 0.0f, Vector2::getZeroProperty(), SpriteEffects::None, 0.0f);
     }
 
     void SpriteBatch::Draw(const Texture2D& texture, Vector2 position,
@@ -927,7 +927,7 @@ namespace Microsoft::Xna::Framework::Graphics
         const int w = texture.getWidthProperty();
         const int h = texture.getHeightProperty();
         pushSprite(texture, destinationRectangle, Rectangle(0, 0, w, h),
-                   color, 0.0f, Vector2::Zero, SpriteEffects::None, 0.0f);
+                   color, 0.0f, Vector2::getZeroProperty(), SpriteEffects::None, 0.0f);
     }
 
     void SpriteBatch::Draw(const Texture2D& texture,
@@ -940,7 +940,7 @@ namespace Microsoft::Xna::Framework::Graphics
         const int h = texture.getHeightProperty();
         const Rectangle src = sourceRectangle.has_value() ? sourceRectangle.value() : Rectangle(0, 0, w, h);
         pushSprite(texture, destinationRectangle, src,
-                   color, 0.0f, Vector2::Zero, SpriteEffects::None, 0.0f);
+                   color, 0.0f, Vector2::getZeroProperty(), SpriteEffects::None, 0.0f);
     }
 
     void SpriteBatch::Draw(const Texture2D& texture,
@@ -970,7 +970,7 @@ namespace Microsoft::Xna::Framework::Graphics
                                  Vector2 position,
                                  Color color)
     {
-        DrawString(spriteFont, text, position, color, 0.0f, Vector2::Zero,
+        DrawString(spriteFont, text, position, color, 0.0f, Vector2::getZeroProperty(),
                    Vector2(1.0f, 1.0f), SpriteEffects::None, 0.0f);
     }
 
@@ -1120,7 +1120,7 @@ namespace Microsoft::Xna::Framework::Graphics
             const float destinationHeight = static_cast<float>(cGlyph.Height) * scale.Y;
 
             pushSprite(texture, destinationX, destinationY, destinationWidth, destinationHeight,
-                       cGlyph, color, rotation, Vector2::Zero, effects, layerDepth);
+                       cGlyph, color, rotation, Vector2::getZeroProperty(), effects, layerDepth);
 
             curOffset.X += cKern.Y + cKern.Z;
         }

@@ -503,8 +503,8 @@ TEST_F(GamePadPlatformTest, Tq025DisconnectedSlotsReturnCompleteRestSnapshots)
             const auto state = GamePad::GetState(player, mode);
             EXPECT_FALSE(state.getIsConnectedProperty());
             EXPECT_EQ(state.getPacketNumberProperty(), 0);
-            EXPECT_EQ(state.getThumbSticksProperty().getLeftProperty(), Vector2::Zero);
-            EXPECT_EQ(state.getThumbSticksProperty().getRightProperty(), Vector2::Zero);
+            EXPECT_EQ(state.getThumbSticksProperty().getLeftProperty(), Vector2::getZeroProperty());
+            EXPECT_EQ(state.getThumbSticksProperty().getRightProperty(), Vector2::getZeroProperty());
             EXPECT_FLOAT_EQ(state.getTriggersProperty().getLeftProperty(), 0.0f);
             EXPECT_FLOAT_EQ(state.getTriggersProperty().getRightProperty(), 0.0f);
             EXPECT_EQ(state.getButtonsProperty().getAProperty(), ButtonState::Released);

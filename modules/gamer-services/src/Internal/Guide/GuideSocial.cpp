@@ -641,7 +641,7 @@ public:
             texture_=std::make_unique<Xna::Graphics::Texture2D>(Xna::Graphics::Texture2D::CreateFromPixels(*ui.batch.getGraphicsDeviceProperty(),
                 image_->width,image_->height,image_->rgba));
         if(texture_&&!hidden()) {
-            ui.batch.Draw(*texture_,Xna::Vector2(tile.x,tile.y),std::nullopt,row_.earned?Xna::Color::White:Xna::Color(110,110,110,255),0.0f,Xna::Vector2::Zero,
+            ui.batch.Draw(*texture_,Xna::Vector2(tile.x,tile.y),std::nullopt,row_.earned?Xna::Color::White:Xna::Color(110,110,110,255),0.0f,Xna::Vector2::getZeroProperty(),
                 Xna::Vector2(tile.w/static_cast<float>(texture_->getWidthProperty()),tile.h/static_cast<float>(texture_->getHeightProperty())),
                 Xna::Graphics::SpriteEffects::None,0.0f);
         } else {

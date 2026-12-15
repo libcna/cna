@@ -193,18 +193,18 @@ TEST(GraphicsProfileDrawStateFormatTest, SpriteBatchEnforcesFilteringAtItsRealFl
 
     batch.Begin(SpriteSortMode::Immediate, &BlendState::Opaque, &SamplerState::PointClamp,
                 nullptr, nullptr);
-    EXPECT_NO_THROW(batch.Draw(texture, Vector2::Zero, Color::White));
+    EXPECT_NO_THROW(batch.Draw(texture, Vector2::getZeroProperty(), Color::White));
     batch.End();
 
     batch.Begin(SpriteSortMode::Immediate, &BlendState::Opaque, &SamplerState::LinearClamp,
                 nullptr, nullptr);
-    EXPECT_THROW(batch.Draw(texture, Vector2::Zero, Color::White),
+    EXPECT_THROW(batch.Draw(texture, Vector2::getZeroProperty(), Color::White),
                  System::NotSupportedException);
     batch.End();
 
     batch.Begin(SpriteSortMode::Deferred, &BlendState::Opaque, &SamplerState::LinearClamp,
                 nullptr, nullptr);
-    EXPECT_NO_THROW(batch.Draw(texture, Vector2::Zero, Color::White));
+    EXPECT_NO_THROW(batch.Draw(texture, Vector2::getZeroProperty(), Color::White));
     EXPECT_THROW(batch.End(), System::NotSupportedException);
 
     // Microsoft XNA retains the pair and the GraphicsDevice batch count when deferred validation
@@ -235,7 +235,7 @@ TEST(GraphicsProfileDrawStateFormatTest, SpriteBatchCarriesFloatExtremesToTheRea
     EXPECT_NO_THROW(batch.Draw(
         texture,
         Vector2(std::numeric_limits<float>::max(), -std::numeric_limits<float>::max()),
-        std::nullopt, Color::White, 0.0f, Vector2::Zero,
+        std::nullopt, Color::White, 0.0f, Vector2::getZeroProperty(),
         std::numeric_limits<float>::max(), SpriteEffects::None, 0.0f));
     EXPECT_NO_THROW(batch.Draw(texture, Rectangle(0, 0, 1, 1), Color::White));
     EXPECT_NO_THROW(batch.End());
@@ -257,7 +257,7 @@ TEST(GraphicsProfileDrawStateFormatTest, SpriteBatchRejectsBlendOnNonBlendableTa
     batch.Begin(SpriteSortMode::Immediate, &BlendState::AlphaBlend, &SamplerState::PointClamp,
                 nullptr, nullptr);
 
-    EXPECT_THROW(batch.Draw(texture, Vector2::Zero, Color::White),
+    EXPECT_THROW(batch.Draw(texture, Vector2::getZeroProperty(), Color::White),
                  System::NotSupportedException);
     batch.End();
 }
@@ -287,7 +287,7 @@ TEST(GraphicsProfileDrawStateFormatTest, ReachNpotTextureRequiresClampOnBothAxes
     SpriteBatch batch(draw.device);
     batch.Begin(SpriteSortMode::Immediate, &BlendState::Opaque, &SamplerState::PointWrap,
                 nullptr, nullptr);
-    EXPECT_THROW(batch.Draw(texture, Vector2::Zero, Color::White),
+    EXPECT_THROW(batch.Draw(texture, Vector2::getZeroProperty(), Color::White),
                  System::NotSupportedException);
     batch.End();
 }

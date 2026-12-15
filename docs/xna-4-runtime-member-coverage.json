@@ -27048,8 +27048,8 @@
         "operator": false,
         "assembly": "Microsoft.Xna.Framework",
         "xna_signature": "Microsoft.Xna.Framework.Vector2.One",
-        "cna_symbol": "modules/math/include/Microsoft/Xna/Framework/Vector2.hpp::One",
-        "notes": "CNA public field represents the documented property.",
+        "cna_symbol": "modules/math/include/Microsoft/Xna/Framework/Vector2.hpp::getOneProperty()",
+        "notes": "XNA property represented by CNA accessor convention.",
         "metadata": {
           "kind": "property",
           "value_type": "Microsoft.Xna.Framework.Vector2",
@@ -28356,8 +28356,8 @@
         "operator": false,
         "assembly": "Microsoft.Xna.Framework",
         "xna_signature": "Microsoft.Xna.Framework.Vector2.UnitX",
-        "cna_symbol": "modules/math/include/Microsoft/Xna/Framework/Vector2.hpp::UnitX",
-        "notes": "CNA public field represents the documented property.",
+        "cna_symbol": "modules/math/include/Microsoft/Xna/Framework/Vector2.hpp::getUnitXProperty()",
+        "notes": "XNA property represented by CNA accessor convention.",
         "metadata": {
           "kind": "property",
           "value_type": "Microsoft.Xna.Framework.Vector2",
@@ -28389,8 +28389,8 @@
         "operator": false,
         "assembly": "Microsoft.Xna.Framework",
         "xna_signature": "Microsoft.Xna.Framework.Vector2.UnitY",
-        "cna_symbol": "modules/math/include/Microsoft/Xna/Framework/Vector2.hpp::UnitY",
-        "notes": "CNA public field represents the documented property.",
+        "cna_symbol": "modules/math/include/Microsoft/Xna/Framework/Vector2.hpp::getUnitYProperty()",
+        "notes": "XNA property represented by CNA accessor convention.",
         "metadata": {
           "kind": "property",
           "value_type": "Microsoft.Xna.Framework.Vector2",
@@ -28488,8 +28488,8 @@
         "operator": false,
         "assembly": "Microsoft.Xna.Framework",
         "xna_signature": "Microsoft.Xna.Framework.Vector2.Zero",
-        "cna_symbol": "modules/math/include/Microsoft/Xna/Framework/Vector2.hpp::Zero",
-        "notes": "CNA public field represents the documented property.",
+        "cna_symbol": "modules/math/include/Microsoft/Xna/Framework/Vector2.hpp::getZeroProperty()",
+        "notes": "XNA property represented by CNA accessor convention.",
         "metadata": {
           "kind": "property",
           "value_type": "Microsoft.Xna.Framework.Vector2",

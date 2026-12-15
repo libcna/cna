@@ -3012,7 +3012,7 @@ namespace CNA::Internal::Renderers::WebGPU
         const Rectangle source{0, 0, texture.GetWidth(), texture.GetHeight()};
         Draw(texture, x, y, static_cast<float>(texture.GetWidth()),
              static_cast<float>(texture.GetHeight()), source, Color::White, 0.0f,
-             Vector2::Zero, SpriteEffects::None, 0.0f);
+             Vector2::getZeroProperty(), SpriteEffects::None, 0.0f);
     }
 
     void WebGPUSpriteBatchRenderer::Draw(const ITextureRenderer& texture,
@@ -3020,7 +3020,7 @@ namespace CNA::Internal::Renderers::WebGPU
                                          const Rectangle& sourceRectangle,
                                          const Color& color)
     {
-        Draw(texture, destinationRectangle, sourceRectangle, color, 0.0f, Vector2::Zero,
+        Draw(texture, destinationRectangle, sourceRectangle, color, 0.0f, Vector2::getZeroProperty(),
              SpriteEffects::None, 0.0f);
     }
 

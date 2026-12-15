@@ -32,7 +32,7 @@ TEST(Tq075GamePadStateTest, UndefinedAndZeroQueriesKeepTheFullRequestedMask)
     const auto unknown = static_cast<Buttons>(0x80000000u);
     const auto zero = static_cast<Buttons>(0);
     for (const auto& state : {GamePadState(),
-             GamePadState(Vector2::Zero, Vector2::Zero, 0, 0, {Buttons::A, unknown})}) {
+             GamePadState(Vector2::getZeroProperty(), Vector2::getZeroProperty(), 0, 0, {Buttons::A, unknown})}) {
         EXPECT_TRUE(state.IsButtonDown(zero));
         EXPECT_FALSE(state.IsButtonUp(zero));
         EXPECT_FALSE(state.IsButtonDown(unknown));
@@ -49,7 +49,7 @@ TEST(Tq075GamePadStateTest, EmptyListProjectsNullArrayAndConstructorsKeepClamped
     // Refresh five-arg ctor IL_002b..0045 treats null and empty arrays identically.
     // C++ initializer_list has no nullable object; {} is its no-buttons projection.
     // Public ctors set connected=true/packet=0 (both IL_0000..000d); clamp only, no dead zone.
-    const GamePadState empty(Vector2::Zero, Vector2::Zero, 0, 0, {});
+    const GamePadState empty(Vector2::getZeroProperty(), Vector2::getZeroProperty(), 0, 0, {});
     EXPECT_TRUE(empty.getIsConnectedProperty());
     EXPECT_EQ(empty.getPacketNumberProperty(), 0);
     EXPECT_EQ(empty.getButtonsProperty(), GamePadButtons());

@@ -4839,9 +4839,9 @@ TEST(EasyGLCompiledEffectDrawTest, SpriteBatchLayerDepthReachesInheritedStockVer
     batch.Begin(SpriteSortMode::Deferred, &BlendState::Opaque, &SamplerState::PointClamp,
                 &DepthStencilState::Default, &RasterizerState::CullNone, &effect);
     batch.Draw(nearTexture, Rectangle(0, 0, 8, 8), Rectangle(0, 0, 1, 1), Color::White,
-               0.0f, Microsoft::Xna::Framework::Vector2::Zero, SpriteEffects::None, 0.1f);
+               0.0f, Microsoft::Xna::Framework::Vector2::getZeroProperty(), SpriteEffects::None, 0.1f);
     batch.Draw(farTexture, Rectangle(0, 0, 8, 8), Rectangle(0, 0, 1, 1), Color::White,
-               0.0f, Microsoft::Xna::Framework::Vector2::Zero, SpriteEffects::None, 0.9f);
+               0.0f, Microsoft::Xna::Framework::Vector2::getZeroProperty(), SpriteEffects::None, 0.9f);
     batch.End();
     device.SetRenderTarget(static_cast<RenderTarget2D*>(nullptr));
 

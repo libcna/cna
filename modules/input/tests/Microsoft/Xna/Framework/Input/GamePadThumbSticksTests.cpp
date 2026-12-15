@@ -25,8 +25,8 @@ TEST_F(GamePadThumbSticksTest, DefaultConstructorIsAtRest)
 {
     const GamePadThumbSticks sticks;
 
-    EXPECT_EQ(sticks.getLeftProperty(), Vector2::Zero);
-    EXPECT_EQ(sticks.getRightProperty(), Vector2::Zero);
+    EXPECT_EQ(sticks.getLeftProperty(), Vector2::getZeroProperty());
+    EXPECT_EQ(sticks.getRightProperty(), Vector2::getZeroProperty());
 }
 
 TEST_F(GamePadThumbSticksTest, TwoArgConstructorAppliesSquareClamp)
@@ -62,12 +62,12 @@ TEST_F(GamePadThumbSticksTest, Tq027GetHashCodeXorsFourStoredFloatWords)
     EXPECT_EQ(sticks.GetHashCode(), -2134900736); // signed 0x80c00000.
     EXPECT_EQ(GamePadThumbSticks().GetHashCode(), 0x7fffffff);
     for (const auto& value : {
-             GamePadThumbSticks(Vector2(0.25f, 0), Vector2::Zero),
-             GamePadThumbSticks(Vector2(0, 0.25f), Vector2::Zero),
-             GamePadThumbSticks(Vector2::Zero, Vector2(0.25f, 0)),
-             GamePadThumbSticks(Vector2::Zero, Vector2(0, 0.25f))})
+             GamePadThumbSticks(Vector2(0.25f, 0), Vector2::getZeroProperty()),
+             GamePadThumbSticks(Vector2(0, 0.25f), Vector2::getZeroProperty()),
+             GamePadThumbSticks(Vector2::getZeroProperty(), Vector2(0.25f, 0)),
+             GamePadThumbSticks(Vector2::getZeroProperty(), Vector2(0, 0.25f))})
         EXPECT_EQ(value.GetHashCode(), 0x3e800000);
-    EXPECT_EQ(GamePadThumbSticks(Vector2(0.25f, 0.25f), Vector2::Zero).GetHashCode(), 0x7fffffff);
+    EXPECT_EQ(GamePadThumbSticks(Vector2(0.25f, 0.25f), Vector2::getZeroProperty()).GetHashCode(), 0x7fffffff);
 }
 
 // --- Dead-zone modes: only reachable via GamePad::GetState's private 3-arg ctor ---
@@ -140,7 +140,7 @@ TEST_F(GamePadThumbSticksTest, CircularModeZeroesValuesWithinDeadZoneRadius)
     // Length(0.1, 0.1) ~= 0.1414, below LeftDeadZone (~0.2395).
     const auto state = GamePad::GetState(PlayerIndex::One, GamePadDeadZone::Circular);
 
-    EXPECT_EQ(state.getThumbSticksProperty().getLeftProperty(), Vector2::Zero);
+    EXPECT_EQ(state.getThumbSticksProperty().getLeftProperty(), Vector2::getZeroProperty());
 
     input.Reset();
 }
@@ -252,8 +252,8 @@ TEST_F(GamePadThumbSticksTest, Tq002SignedDeadZoneEndpointsAreZeroInBothModes)
         for (const auto mode : {GamePadDeadZone::IndependentAxes, GamePadDeadZone::Circular})
         {
             const auto sticks = GamePad::GetState(PlayerIndex::One, mode).getThumbSticksProperty();
-            EXPECT_EQ(sticks.getLeftProperty(), Vector2::Zero);
-            EXPECT_EQ(sticks.getRightProperty(), Vector2::Zero);
+            EXPECT_EQ(sticks.getLeftProperty(), Vector2::getZeroProperty());
+            EXPECT_EQ(sticks.getRightProperty(), Vector2::getZeroProperty());
         }
     }
 }
@@ -264,10 +264,10 @@ TEST_F(GamePadThumbSticksTest, Tq025EqualityChecksEachStickComponent)
     // XNA GamePadThumbSticks.op_Equality IL_0000..002a compares both Vector2 values.
     const GamePadThumbSticks origin;
     const GamePadThumbSticks values[] = {
-        {Vector2(0.125f, 0.0f), Vector2::Zero},
-        {Vector2(0.0f, -0.125f), Vector2::Zero},
-        {Vector2::Zero, Vector2(0.125f, 0.0f)},
-        {Vector2::Zero, Vector2(0.0f, -0.125f)}};
+        {Vector2(0.125f, 0.0f), Vector2::getZeroProperty()},
+        {Vector2(0.0f, -0.125f), Vector2::getZeroProperty()},
+        {Vector2::getZeroProperty(), Vector2(0.125f, 0.0f)},
+        {Vector2::getZeroProperty(), Vector2(0.0f, -0.125f)}};
     for (const auto& value : values)
     {
         EXPECT_FALSE(value.Equals(origin));

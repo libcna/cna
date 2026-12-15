@@ -277,9 +277,9 @@ void Game1::DrawWebGpu2DValidationScene()
                       Vector2{static_cast<float>(upperLeft.Width) / 2.0f, static_cast<float>(upperLeft.Height) / 2.0f},
                       SpriteEffects::None, 0.0f);
     spriteBatch->Draw(playerTexture, Rectangle{530, 45, 180, 140}, upperLeft, Color{80, 210, 255, 255},
-                      0.0f, Vector2::Zero, SpriteEffects::FlipHorizontally, 0.0f);
+                      0.0f, Vector2::getZeroProperty(), SpriteEffects::FlipHorizontally, 0.0f);
     spriteBatch->Draw(playerTexture, Rectangle{530, 215, 180, 140}, upperLeft, Color{160, 255, 100, 255},
-                      0.0f, Vector2::Zero, SpriteEffects::FlipVertically, 0.0f);
+                      0.0f, Vector2::getZeroProperty(), SpriteEffects::FlipVertically, 0.0f);
     spriteBatch->Draw(playerTexture, Rectangle{40, 390, 210, 130}, repeated, Color::White);
     spriteBatch->End();
 

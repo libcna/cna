@@ -158,8 +158,8 @@ TEST_F(KeyboardGamepadTest, DiagonalsNormalizeOppositeKeysCancelAndDeadZonesStil
     const float radius = static_cast<float>(std::sqrt(1073605122.0));
     EXPECT_NEAR(radial.getLeftProperty().Length(), (radius - 7849.0f) / 24918.0f, 2e-7f);
     Press({KeyCode::W, KeyCode::S, KeyCode::A, KeyCode::D, KeyCode::Up, KeyCode::Down, KeyCode::Left, KeyCode::Right});
-    EXPECT_EQ(Read().getThumbSticksProperty().getLeftProperty(), Vector2::Zero);
-    EXPECT_EQ(Read().getThumbSticksProperty().getRightProperty(), Vector2::Zero);
+    EXPECT_EQ(Read().getThumbSticksProperty().getLeftProperty(), Vector2::getZeroProperty());
+    EXPECT_EQ(Read().getThumbSticksProperty().getRightProperty(), Vector2::getZeroProperty());
 }
 
 TEST_F(KeyboardGamepadTest, FocusLossAndModeChangesClearInputButRepeatedEnableDoesNot)
@@ -170,7 +170,7 @@ TEST_F(KeyboardGamepadTest, FocusLossAndModeChangesClearInputButRepeatedEnableDo
     EXPECT_TRUE(Read().IsButtonDown(Buttons::A));
     Press({KeyCode::K, KeyCode::W, KeyCode::C}, false);
     EXPECT_TRUE(Read().IsButtonUp(Buttons::A));
-    EXPECT_EQ(Read().getThumbSticksProperty().getLeftProperty(), Vector2::Zero);
+    EXPECT_EQ(Read().getThumbSticksProperty().getLeftProperty(), Vector2::getZeroProperty());
     EXPECT_FLOAT_EQ(Read().getTriggersProperty().getRightProperty(), 0);
     EXPECT_EQ(KeyboardGamepad::GetHeldButtons(), static_cast<std::uint32_t>(Buttons::A));
     Press({KeyCode::K});
@@ -237,7 +237,7 @@ TEST_F(KeyboardGamepadTest, GuideReadsOnlyPhysicalInputAndDismissalSuppressesHel
     Press({KeyCode::Escape, KeyCode::W, KeyCode::C}, false);
     EXPECT_TRUE(Read().getIsConnectedProperty());
     EXPECT_TRUE(Read().IsButtonUp(Buttons::Back));
-    EXPECT_EQ(Read().getThumbSticksProperty().getLeftProperty(), Vector2::Zero);
+    EXPECT_EQ(Read().getThumbSticksProperty().getLeftProperty(), Vector2::getZeroProperty());
     EXPECT_FALSE(CNA::Internal::Input::systemGamePadState(PlayerIndex::One).getIsConnectedProperty());
     CNA::Internal::Input::setSystemOwnsInput(false);
     Press({KeyCode::Escape, KeyCode::K});

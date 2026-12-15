@@ -113,7 +113,7 @@ class HomogeneousSpriteGame final : public Game
                     &RasterizerState::CullNone, effect_.get(), beginMatrix);
         batch.Draw(texture, rect, Rectangle(0, 0, texture.getWidthProperty(),
                                           texture.getHeightProperty()), Color::White,
-                   0.0f, Vector2::Zero, flip, z);
+                   0.0f, Vector2::getZeroProperty(), flip, z);
         batch.End();
     }
 

@@ -132,7 +132,7 @@ void GalleryDemo::Draw(const GameTime& gameTime)
         const float textWidth = font_->MeasureString(label).X * scale;
         spriteBatch_->Draw(*whitePixel_, Rectangle(static_cast<int>(at.X - textWidth / 2 - 4), static_cast<int>(at.Y - 2),
                                                    static_cast<int>(textWidth + 8), 14), Color(0, 0, 0, 140));
-        spriteBatch_->DrawString(*font_, label, Vector2(at.X - textWidth / 2, at.Y), Color::White, 0.0f, Vector2::Zero, scale,
+        spriteBatch_->DrawString(*font_, label, Vector2(at.X - textWidth / 2, at.Y), Color::White, 0.0f, Vector2::getZeroProperty(), scale,
                                  SpriteEffects::None, 0.0f);
     }
     if (showHelp_)
@@ -142,7 +142,7 @@ void GalleryDemo::Draw(const GameTime& gameTime)
         float y = 16.0f;
         for (const char* line : lines)
         {
-            spriteBatch_->DrawString(*font_, line, Vector2(16.0f, y), Color::Black, 0.0f, Vector2::Zero, 1.5f, SpriteEffects::None, 0.0f);
+            spriteBatch_->DrawString(*font_, line, Vector2(16.0f, y), Color::Black, 0.0f, Vector2::getZeroProperty(), 1.5f, SpriteEffects::None, 0.0f);
             y += 13.0f;
         }
     }

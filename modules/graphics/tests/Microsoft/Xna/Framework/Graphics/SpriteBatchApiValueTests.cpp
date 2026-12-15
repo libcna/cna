@@ -56,7 +56,7 @@ TEST(SpriteBatchApiValueTest, SevenDrawOverloadsPreservePermissiveArgumentsAndDe
         EXPECT_EQ(call.destinationY, i < 4 ? 9.25f : 9.0f);
         EXPECT_EQ(call.destinationWidth, widths[i]);
         EXPECT_EQ(call.destinationHeight, heights[i]);
-        EXPECT_EQ(call.origin, transformed ? origin : Vector2::Zero);
+        EXPECT_EQ(call.origin, transformed ? origin : Vector2::getZeroProperty());
         EXPECT_EQ(call.rotation, transformed ? 0.25f : 0.0f);
         EXPECT_EQ(call.effects, transformed ? both : SpriteEffects::None);
         EXPECT_EQ(call.layerDepth, depths[i]);
@@ -75,8 +75,8 @@ TEST(SpriteBatchApiValueTest, SourceDimensionsAreNotClippedOrNormalised)
     const Rectangle sources[] = {Rectangle(20, 30, 0, 6), Rectangle(20, 30, -4, -2)};
     batch.Begin();
     for (const auto& source : sources)
-        batch.Draw(texture, Vector2::Zero, std::optional<Rectangle>(source), Color::White,
-                   0, Vector2::Zero, Vector2(-2, 3), SpriteEffects::None, 0);
+        batch.Draw(texture, Vector2::getZeroProperty(), std::optional<Rectangle>(source), Color::White,
+                   0, Vector2::getZeroProperty(), Vector2(-2, 3), SpriteEffects::None, 0);
     batch.End();
     ASSERT_EQ(rec->drawCalls.size(), 2u);
     EXPECT_EQ(rec->drawCalls[0].sourceRectangle, sources[0]);

@@ -96,11 +96,11 @@ protected:
 
         // Scalar scale overload: 20x20 source * 3.0f -> 60x60 destination.
         sb_->Draw(*tex_, Vector2(50.0f, 50.0f), std::optional<Rectangle>{}, Color::White,
-                  0.0f, Vector2::Zero, 3.0f, SpriteEffects::None, 0.0f);
+                  0.0f, Vector2::getZeroProperty(), 3.0f, SpriteEffects::None, 0.0f);
 
         // Vector2 (non-uniform) scale overload: 20x20 source * (2,4) -> 40x80 destination.
         sb_->Draw(*tex_, Vector2(200.0f, 50.0f), std::optional<Rectangle>{}, Color::White,
-                  0.0f, Vector2::Zero, Vector2(2.0f, 4.0f), SpriteEffects::None, 0.0f);
+                  0.0f, Vector2::getZeroProperty(), Vector2(2.0f, 4.0f), SpriteEffects::None, 0.0f);
 
         sb_->End();
 

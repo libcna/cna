@@ -98,7 +98,7 @@ TEST(SpriteBatchBoundaryTest, PositionOverloadsResolveNullSourceAndScaleAxes)
         EXPECT_FLOAT_EQ(call.destinationHeight,heights[i]);
         EXPECT_EQ(call.sourceRectangle,i<4 ? Rectangle(0,0,32,16) : Rectangle(4,6,8,4));
         EXPECT_EQ(call.color,tint);
-        EXPECT_EQ(call.origin,transformed ? origin : Vector2::Zero);
+        EXPECT_EQ(call.origin,transformed ? origin : Vector2::getZeroProperty());
         EXPECT_FLOAT_EQ(call.rotation,transformed ? 0.25f : 0);
         EXPECT_EQ(call.effects,transformed ? SpriteEffects::FlipVertically : SpriteEffects::None);
         EXPECT_FLOAT_EQ(call.layerDepth,transformed ? 0.625f : 0);

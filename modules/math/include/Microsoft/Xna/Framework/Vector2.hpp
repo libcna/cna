@@ -16,6 +16,7 @@ namespace Microsoft::Xna::Framework
     /** @brief Describes a two-component floating point vector. */
     struct Vector2
     {
+    private:
         /** @brief Vector with both components set to zero. */
         static const Vector2 Zero;
 
@@ -28,29 +29,69 @@ namespace Microsoft::Xna::Framework
         /** @brief Unit vector on the Y axis. */
         static const Vector2 UnitY;
 
+    public:
         /** @brief X component. */
         float X;
 
         /** @brief Y component. */
         float Y;
 
-        /** @brief Creates a zero vector. */
-        Vector2();
+        /**
+         * @brief Creates a zero vector.
+         * @review{Robert Vokac;2026-12-15;ok}
+         */
+        constexpr Vector2() noexcept : X(0.0f), Y(0.0f)
+        {
+        }
 
         /**
          * @brief Creates a vector from two component values.
          *
          * @param x The X component.
          * @param y The Y component.
+         * @review{Robert Vokac;2026-12-15;ok}
          */
-        constexpr Vector2(float x, float y) : X(x), Y(y) {}
+        constexpr Vector2(float x, float y) noexcept : X(x), Y(y)
+        {
+        }
 
         /**
          * @brief Creates a vector whose components are both set to the same value.
          *
          * @param value The value to assign to both components.
+         * @review{Robert Vokac;2026-12-15;ok}
          */
-        explicit Vector2(float value);
+        constexpr explicit Vector2(float value) noexcept : X(value), Y(value)
+        {
+        }
+
+        /**
+         * @brief Returns vector with both components set to zero.
+         * @return Vector2(0.0f,0.0f)
+         * @review{Robert Vokac;2026-12-15;ok}
+         */
+        static Vector2 getZeroProperty() noexcept;
+
+        /**
+         * @brief Returns vector with both components set to one.
+         * @return Vector2(1.0f,1.0f)
+         * @review{Robert Vokac;2026-12-15;ok}
+         */
+        static Vector2 getOneProperty() noexcept;
+
+        /**
+         * @brief Returns unit vector on the X axis.
+         * @return Vector2(1.0f,0.0f)
+         * @review{Robert Vokac;2026-12-15;ok}
+         */
+        static Vector2 getUnitXProperty() noexcept;
+
+        /**
+         * @brief Returns unit vector on the Y axis.
+         * @return Vector2(0.0f,1.0f)
+         * @review{Robert Vokac;2026-12-15;ok}
+         */
+        static Vector2 getUnitYProperty() noexcept;
 
         /**
          * @brief Compares this Vector2 with a boxed object for equality.
@@ -108,6 +149,7 @@ namespace Microsoft::Xna::Framework
          * @param value1 Source vector.
          * @param value2 Source vector.
          * @return Sum of the vectors.
+         * @review{Robert Vokac;2026-12-15;ok}
          */
         [[nodiscard]] static Vector2 Add(Vector2 value1, Vector2 value2);
 
@@ -117,6 +159,7 @@ namespace Microsoft::Xna::Framework
          * @param value1 Source vector.
          * @param value2 Source vector.
          * @param result Output vector that receives the sum.
+         * @review{Robert Vokac;2026-12-15;ok}
          */
         static void Add(const Vector2& value1, const Vector2& value2, Vector2& result);
 
@@ -129,6 +172,8 @@ namespace Microsoft::Xna::Framework
          * @param amount1 Barycentric scalar b2 that represents a weighting toward vertex 2.
          * @param amount2 Barycentric scalar b3 that represents a weighting toward vertex 3.
          * @return The Cartesian translation of the barycentric coordinates.
+         *
+         * @review{Robert Vokac;2026-12-15;ok}
          */
         [[nodiscard]] static Vector2 Barycentric(Vector2 value1, Vector2 value2, Vector2 value3, float amount1,
                                                  float amount2);
@@ -142,6 +187,8 @@ namespace Microsoft::Xna::Framework
          * @param amount1 Barycentric scalar b2.
          * @param amount2 Barycentric scalar b3.
          * @param result Output vector that receives the result.
+         *
+         * @review{Robert Vokac;2026-12-15;ok}
          */
         static void Barycentric(const Vector2& value1, const Vector2& value2, const Vector2& value3, float amount1,
                                 float amount2, Vector2& result);

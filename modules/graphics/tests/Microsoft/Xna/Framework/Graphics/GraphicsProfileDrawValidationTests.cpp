@@ -59,9 +59,9 @@ namespace
         void Draw()
         {
             const std::array<VertexPositionTexture, 3> vertices{
-                VertexPositionTexture(Vector3(-1, -1, 0), Vector2::Zero),
-                VertexPositionTexture(Vector3(1, -1, 0), Vector2::Zero),
-                VertexPositionTexture(Vector3(-1, 1, 0), Vector2::Zero)};
+                VertexPositionTexture(Vector3(-1, -1, 0), Vector2::getZeroProperty()),
+                VertexPositionTexture(Vector3(1, -1, 0), Vector2::getZeroProperty()),
+                VertexPositionTexture(Vector3(-1, 1, 0), Vector2::getZeroProperty())};
             device->DrawUserPrimitives(PrimitiveType::TriangleList, vertices.data(), 0, 1);
         }
         std::unique_ptr<GraphicsDevice> device;
@@ -254,9 +254,9 @@ TEST_P(GraphicsProfileDrawValidationTest, NpotRefusalsReachBufferedIndexedInstan
     // XNA VerifyCanDraw IL_01ad-01db is shared by all five public draw routes.
     // A legal Clamp control must paint a known texel after each refused Wrap draw.
     const std::array<VertexPositionTexture, 3> data{
-        VertexPositionTexture(Vector3(-1, -1, 0), Vector2::Zero),
-        VertexPositionTexture(Vector3(1, -1, 0), Vector2::Zero),
-        VertexPositionTexture(Vector3(-1, 1, 0), Vector2::Zero)};
+        VertexPositionTexture(Vector3(-1, -1, 0), Vector2::getZeroProperty()),
+        VertexPositionTexture(Vector3(1, -1, 0), Vector2::getZeroProperty()),
+        VertexPositionTexture(Vector3(-1, 1, 0), Vector2::getZeroProperty())};
     const std::array<std::uint16_t, 3> indexData{0, 1, 2};
     VertexBuffer vertices(*device, VertexPositionTexture::getVertexDeclarationStatic(), 3, BufferUsage::None);
     vertices.SetData(data.data(), 3);

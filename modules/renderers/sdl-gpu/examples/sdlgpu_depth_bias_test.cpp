@@ -352,7 +352,7 @@ class SdlGpuDepthBiasTest final : public Game
             *greenTexture_,
             Rectangle(0, 0, target.getWidthProperty(), target.getHeightProperty()),
             Rectangle(0, 0, 1, 1),
-            Color::White, 0.0f, Vector2::Zero,
+            Color::White, 0.0f, Vector2::getZeroProperty(),
             SpriteEffects::None, layerDepth);
         sprites.End();
 

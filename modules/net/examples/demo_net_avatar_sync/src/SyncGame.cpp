@@ -375,7 +375,7 @@ void SyncGame::Draw(const GameTime& /*gameTime*/)
         for (const char* line : kHelpLines)
         {
             spriteBatch_->DrawString(*font_, line, Vector2(panel.X + kPadding, y), Color(0, 0, 0, 255),
-                                      0.0f, Vector2::Zero, kTextScale, SpriteEffects::None, 0.0f);
+                                      0.0f, Vector2::getZeroProperty(), kTextScale, SpriteEffects::None, 0.0f);
             y += kLineHeight;
         }
         spriteBatch_->End();

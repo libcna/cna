@@ -74,7 +74,7 @@ namespace Microsoft::Xna::Framework::Input::Touch
         if (prevState_ == TouchLocationState::Invalid)
         {
             previousLocation = TouchLocation(-1, TouchLocationState::Invalid,
-                                             Microsoft::Xna::Framework::Vector2::Zero);
+                                             Microsoft::Xna::Framework::Vector2::getZeroProperty());
             return false;
         }
         previousLocation = TouchLocation(id_, prevState_, prevPosition_);

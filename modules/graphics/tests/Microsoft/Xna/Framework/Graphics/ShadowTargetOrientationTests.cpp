@@ -57,9 +57,9 @@ TYPED_TEST(ShadowTargetOrientation, RenderedUpperHalfOccluderShadowsOnlyUpperHal
     std::array<SkinnedVertex, 6> floor;
     for (std::size_t i = 0; i < positions.size(); ++i)
     {
-        caster[i] = {positions[i], Vector3(0, 0, 1), Vector2::Zero};
+        caster[i] = {positions[i], Vector3(0, 0, 1), Vector2::getZeroProperty()};
         floor[i] = {{positions[i].X, positions[i].Y * 2 - 1, 0.5f},
-                    Vector3(0, 0, 1), Vector4(1, 0, 0, 1), Vector2::Zero,
+                    Vector3(0, 0, 1), Vector4(1, 0, 0, 1), Vector2::getZeroProperty(),
                     Vector4(1, 0, 0, 0), {0, 0, 0, 0}};
     }
     BasicEffect writer(device);

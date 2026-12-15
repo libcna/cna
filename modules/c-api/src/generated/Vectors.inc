@@ -55,7 +55,7 @@ CNA_Result cna_vector2_get_zero(
         if (out_value == nullptr) {
             return CNA::C::Detail::InvalidArgument("cna_vector2_get_zero: out_value is null.");
         }
-        *out_value = CNA::C::Detail::ToC(Vector2::Zero);
+        *out_value = CNA::C::Detail::ToC(Vector2::getZeroProperty());
         return CNA_RESULT_SUCCESS;
     });
 }
@@ -67,7 +67,7 @@ CNA_Result cna_vector2_get_one(
         if (out_value == nullptr) {
             return CNA::C::Detail::InvalidArgument("cna_vector2_get_one: out_value is null.");
         }
-        *out_value = CNA::C::Detail::ToC(Vector2::One);
+        *out_value = CNA::C::Detail::ToC(Vector2::getOneProperty());
         return CNA_RESULT_SUCCESS;
     });
 }
@@ -79,7 +79,7 @@ CNA_Result cna_vector2_get_unit_x(
         if (out_value == nullptr) {
             return CNA::C::Detail::InvalidArgument("cna_vector2_get_unit_x: out_value is null.");
         }
-        *out_value = CNA::C::Detail::ToC(Vector2::UnitX);
+        *out_value = CNA::C::Detail::ToC(Vector2::getUnitXProperty());
         return CNA_RESULT_SUCCESS;
     });
 }
@@ -91,7 +91,7 @@ CNA_Result cna_vector2_get_unit_y(
         if (out_value == nullptr) {
             return CNA::C::Detail::InvalidArgument("cna_vector2_get_unit_y: out_value is null.");
         }
-        *out_value = CNA::C::Detail::ToC(Vector2::UnitY);
+        *out_value = CNA::C::Detail::ToC(Vector2::getUnitYProperty());
         return CNA_RESULT_SUCCESS;
     });
 }

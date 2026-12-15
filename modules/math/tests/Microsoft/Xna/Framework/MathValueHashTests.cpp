@@ -36,8 +36,8 @@ namespace
 TEST(MathValueHashTest, Vector2CanonicalizesEveryZeroSign)
 {
     for (unsigned mask = 0; mask < 4; ++mask)
-        ExpectHashEquivalent(Vector2::Zero, Vector2(Zero(mask, 1), Zero(mask, 2)));
-    ExpectHashEquivalent(Vector2::UnitX, Vector2(1, -0.0f));
+        ExpectHashEquivalent(Vector2::getZeroProperty(), Vector2(Zero(mask, 1), Zero(mask, 2)));
+    ExpectHashEquivalent(Vector2::getUnitXProperty(), Vector2(1, -0.0f));
     EXPECT_EQ(Vector2(1, -0.0f).GetHashCode(), 1065353216);
 }
 

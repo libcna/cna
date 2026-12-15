@@ -15,13 +15,13 @@ TEST(GamePadStateTest, DefaultConstructorProducesDisconnectedStateAtRest)
     EXPECT_EQ(state.getPacketNumberProperty(), 0);
     EXPECT_FALSE(state.IsButtonDown(Buttons::A));
     EXPECT_TRUE(state.IsButtonUp(Buttons::A));
-    EXPECT_EQ(state.getThumbSticksProperty().getLeftProperty(), Vector2::Zero);
+    EXPECT_EQ(state.getThumbSticksProperty().getLeftProperty(), Vector2::getZeroProperty());
     EXPECT_FLOAT_EQ(state.getTriggersProperty().getLeftProperty(), 0.0f);
 }
 
 TEST(GamePadStateTest, FourArgConstructorMarksConnectedAndPacksExplicitButtons)
 {
-    const GamePadThumbSticks sticks(Vector2::Zero, Vector2::Zero);
+    const GamePadThumbSticks sticks(Vector2::getZeroProperty(), Vector2::getZeroProperty());
     const GamePadTriggers triggers(0.0f, 0.0f);
     const GamePadButtons buttons(Buttons::A | Buttons::Start);
     const GamePadDPad dpad;
@@ -36,7 +36,7 @@ TEST(GamePadStateTest, FourArgConstructorMarksConnectedAndPacksExplicitButtons)
 
 TEST(GamePadStateTest, FourArgConstructorPacksTriggersPastThresholdAsButtons)
 {
-    const GamePadThumbSticks sticks(Vector2::Zero, Vector2::Zero);
+    const GamePadThumbSticks sticks(Vector2::getZeroProperty(), Vector2::getZeroProperty());
     const GamePadTriggers triggers(GamePad::TriggerThreshold + 0.1f, 0.0f);
     const GamePadButtons buttons(static_cast<Buttons>(0));
     const GamePadDPad dpad;
@@ -52,7 +52,7 @@ TEST(GamePadStateTest, FourArgConstructorPacksTriggersPastThresholdAsButtons)
 // previously untested on its own.
 TEST(GamePadStateTest, FourArgConstructorPacksRightTriggerPastThresholdAsButton)
 {
-    const GamePadThumbSticks sticks(Vector2::Zero, Vector2::Zero);
+    const GamePadThumbSticks sticks(Vector2::getZeroProperty(), Vector2::getZeroProperty());
     const GamePadTriggers triggers(0.0f, GamePad::TriggerThreshold + 0.1f);
     const GamePadButtons buttons(static_cast<Buttons>(0));
     const GamePadDPad dpad;
@@ -148,7 +148,7 @@ TEST(GamePadStateTest, FiveArgConstructorBuildsEquivalentPackedState)
 {
     const GamePadState state(
         Vector2(GamePad::LeftDeadZone + 0.1f, 0.0f),
-        Vector2::Zero,
+        Vector2::getZeroProperty(),
         GamePad::TriggerThreshold + 0.1f,
         0.0f,
         {Buttons::Start, Buttons::DPadUp});
@@ -162,7 +162,7 @@ TEST(GamePadStateTest, FiveArgConstructorBuildsEquivalentPackedState)
 
 TEST(GamePadStateTest, IsButtonDownRequiresAllRequestedFlagsToBePressed)
 {
-    const GamePadState state(Vector2::Zero, Vector2::Zero, 0.0f, 0.0f, {Buttons::A});
+    const GamePadState state(Vector2::getZeroProperty(), Vector2::getZeroProperty(), 0.0f, 0.0f, {Buttons::A});
 
     EXPECT_TRUE(state.IsButtonDown(Buttons::A));
     EXPECT_FALSE(state.IsButtonDown(Buttons::A | Buttons::B));
@@ -173,21 +173,21 @@ TEST(GamePadStateTest, IsButtonDownRequiresAllRequestedFlagsToBePressed)
 // requested bit is set (NOT simply "all up"). So a partially-down combined query is Up. CNA is byte-identical.
 TEST(GamePadStateTest, IsButtonUpIsTrueUnlessAllRequestedButtonsAreDown)
 {
-    const GamePadState aDown(Vector2::Zero, Vector2::Zero, 0.0f, 0.0f, {Buttons::A});
+    const GamePadState aDown(Vector2::getZeroProperty(), Vector2::getZeroProperty(), 0.0f, 0.0f, {Buttons::A});
     EXPECT_FALSE(aDown.IsButtonUp(Buttons::A));               // A is down -> not up
     EXPECT_TRUE(aDown.IsButtonUp(Buttons::B));                // B unpressed -> up
     EXPECT_TRUE(aDown.IsButtonUp(Buttons::A | Buttons::B));   // A down but B up -> not all down -> up
 
-    const GamePadState bothDown(Vector2::Zero, Vector2::Zero, 0.0f, 0.0f, {Buttons::A, Buttons::B});
+    const GamePadState bothDown(Vector2::getZeroProperty(), Vector2::getZeroProperty(), 0.0f, 0.0f, {Buttons::A, Buttons::B});
     EXPECT_FALSE(bothDown.IsButtonUp(Buttons::A | Buttons::B)); // all requested down -> not up
     EXPECT_FALSE(bothDown.IsButtonUp(Buttons::A));
 }
 
 TEST(GamePadStateTest, EqualityOperatorsForEqualAndDifferingInstances)
 {
-    const GamePadState a(Vector2::Zero, Vector2::Zero, 0.0f, 0.0f, {Buttons::A});
-    const GamePadState sameAsA(Vector2::Zero, Vector2::Zero, 0.0f, 0.0f, {Buttons::A});
-    const GamePadState differentButtons(Vector2::Zero, Vector2::Zero, 0.0f, 0.0f, {Buttons::B});
+    const GamePadState a(Vector2::getZeroProperty(), Vector2::getZeroProperty(), 0.0f, 0.0f, {Buttons::A});
+    const GamePadState sameAsA(Vector2::getZeroProperty(), Vector2::getZeroProperty(), 0.0f, 0.0f, {Buttons::A});
+    const GamePadState differentButtons(Vector2::getZeroProperty(), Vector2::getZeroProperty(), 0.0f, 0.0f, {Buttons::B});
     const GamePadState disconnected;
 
     EXPECT_TRUE(a.Equals(sameAsA));
@@ -204,8 +204,8 @@ TEST(GamePadStateTest, EqualityOperatorsForEqualAndDifferingInstances)
 
 TEST(GamePadStateTest, EqualityConsidersPacketNumber)
 {
-    GamePadState a(Vector2::Zero, Vector2::Zero, 0.0f, 0.0f, {Buttons::A});
-    GamePadState differentPacket(Vector2::Zero, Vector2::Zero, 0.0f, 0.0f, {Buttons::A});
+    GamePadState a(Vector2::getZeroProperty(), Vector2::getZeroProperty(), 0.0f, 0.0f, {Buttons::A});
+    GamePadState differentPacket(Vector2::getZeroProperty(), Vector2::getZeroProperty(), 0.0f, 0.0f, {Buttons::A});
     differentPacket.setPacketNumberProperty(5);
 
     EXPECT_FALSE(a.Equals(differentPacket));
@@ -220,7 +220,7 @@ TEST(GamePadStateTest, EqualityConsidersPacketNumber)
 // threshold driven) Buttons field never itself changes between the states being compared.
 TEST(GamePadStateTest, EqualityConsidersDPadThumbSticksAndTriggersIndependently)
 {
-    const GamePadThumbSticks zeroSticks(Vector2::Zero, Vector2::Zero);
+    const GamePadThumbSticks zeroSticks(Vector2::getZeroProperty(), Vector2::getZeroProperty());
     const GamePadTriggers zeroTriggers(0.0f, 0.0f);
     const GamePadButtons onlyA(Buttons::A);
     const GamePadDPad released(ButtonState::Released, ButtonState::Released,
@@ -236,7 +236,7 @@ TEST(GamePadStateTest, EqualityConsidersDPadThumbSticksAndTriggersIndependently)
     EXPECT_TRUE(baseline != differentDPad);
 
     // Below the dead zone, so no thumbstick button is synthesized: differs only in ThumbSticks.Left.
-    const GamePadThumbSticks differentSticks(Vector2(GamePad::LeftDeadZone - 0.1f, 0.0f), Vector2::Zero);
+    const GamePadThumbSticks differentSticks(Vector2(GamePad::LeftDeadZone - 0.1f, 0.0f), Vector2::getZeroProperty());
     const GamePadState differentThumbSticks(differentSticks, zeroTriggers, onlyA, released);
     EXPECT_FALSE(baseline.Equals(differentThumbSticks));
     EXPECT_TRUE(baseline != differentThumbSticks);
@@ -252,20 +252,20 @@ TEST(GamePadStateTest, Tq027GetHashCodeXorsAllSixFields)
 {
     // XNA GamePadState.GetHashCode IL_0000..005f XORs four value hashes, connection, packet.
     // A -> 1, rest sticks/triggers/DPad -> INT_MAX each; connected -> 1, packet -> 3.
-    GamePadState state(Vector2::Zero, Vector2::Zero, 0.0f, 0.0f, {Buttons::A});
+    GamePadState state(Vector2::getZeroProperty(), Vector2::getZeroProperty(), 0.0f, 0.0f, {Buttons::A});
     state.setPacketNumberProperty(3);
     EXPECT_EQ(state.GetHashCode(), 0x7ffffffc); // INT_MAX ^ 1 ^ 1 ^ 3.
-    GamePadState sameAsState(Vector2::Zero, Vector2::Zero, 0.0f, 0.0f, {Buttons::A});
+    GamePadState sameAsState(Vector2::getZeroProperty(), Vector2::getZeroProperty(), 0.0f, 0.0f, {Buttons::A});
     sameAsState.setPacketNumberProperty(3);
     EXPECT_EQ(state.GetHashCode(), sameAsState.GetHashCode());
     EXPECT_EQ(GamePadState().GetHashCode(), 0); // four INT_MAX cancel; disconnected, packet 0.
-    EXPECT_EQ(GamePadState(Vector2::Zero, Vector2::Zero, 0, 0, {}).GetHashCode(), 1);
-    EXPECT_EQ(GamePadState(Vector2::Zero, Vector2::Zero, 0, 0, {Buttons::A}).GetHashCode(), 0x7fffffff);
-    EXPECT_EQ(GamePadState(Vector2::Zero, Vector2::Zero, 0, 0, {Buttons::DPadUp}).GetHashCode(), 0x7fffffff);
-    EXPECT_EQ(GamePadState(Vector2(0.25f, 0), Vector2::Zero, 0, 0, {}).GetHashCode(), 0x417ffffe);
-    EXPECT_EQ(GamePadState(Vector2::Zero, Vector2(0, 0.25f), 0, 0, {}).GetHashCode(), 0x417ffffe);
-    EXPECT_EQ(GamePadState(Vector2::Zero, Vector2::Zero, 0.25f, 0, {}).GetHashCode(), 0x417ffffe);
-    EXPECT_EQ(GamePadState(Vector2::Zero, Vector2::Zero, 0, 0.25f, {}).GetHashCode(), 0x417ffffe);
+    EXPECT_EQ(GamePadState(Vector2::getZeroProperty(), Vector2::getZeroProperty(), 0, 0, {}).GetHashCode(), 1);
+    EXPECT_EQ(GamePadState(Vector2::getZeroProperty(), Vector2::getZeroProperty(), 0, 0, {Buttons::A}).GetHashCode(), 0x7fffffff);
+    EXPECT_EQ(GamePadState(Vector2::getZeroProperty(), Vector2::getZeroProperty(), 0, 0, {Buttons::DPadUp}).GetHashCode(), 0x7fffffff);
+    EXPECT_EQ(GamePadState(Vector2(0.25f, 0), Vector2::getZeroProperty(), 0, 0, {}).GetHashCode(), 0x417ffffe);
+    EXPECT_EQ(GamePadState(Vector2::getZeroProperty(), Vector2(0, 0.25f), 0, 0, {}).GetHashCode(), 0x417ffffe);
+    EXPECT_EQ(GamePadState(Vector2::getZeroProperty(), Vector2::getZeroProperty(), 0.25f, 0, {}).GetHashCode(), 0x417ffffe);
+    EXPECT_EQ(GamePadState(Vector2::getZeroProperty(), Vector2::getZeroProperty(), 0, 0.25f, {}).GetHashCode(), 0x417ffffe);
 }
 
 // XNA 4.0's IL overrides ToString with "{IsConnected:<bool>}" and reports no other field; FNA
@@ -273,8 +273,8 @@ TEST(GamePadStateTest, Tq027GetHashCodeXorsAllSixFields)
 TEST(GamePadStateTest, ToStringReportsOnlyTheConnectionInXnaFormat)
 {
     const GamePadState disconnected;
-    const GamePadState connected(Vector2::Zero, Vector2::Zero, 0.0f, 0.0f, {Buttons::A});
-    const GamePadState otherConnected(Vector2::One, Vector2::Zero, 1.0f, 0.0f, {Buttons::B});
+    const GamePadState connected(Vector2::getZeroProperty(), Vector2::getZeroProperty(), 0.0f, 0.0f, {Buttons::A});
+    const GamePadState otherConnected(Vector2::getOneProperty(), Vector2::getZeroProperty(), 1.0f, 0.0f, {Buttons::B});
 
     EXPECT_EQ(disconnected.ToString(), "{IsConnected:False}");
     EXPECT_EQ(connected.ToString(), "{IsConnected:True}");
@@ -370,12 +370,12 @@ TEST(GamePadStateTest, Tq025VirtualFlagsCannotOverrideAnalogStateOrPolluteButton
     // XNA GamePadButtons ctor IL_0000..00f6 retains physical buttons only;
     // GamePadState four-arg ctor IL_001c..0021 preserves that value. IsButtonDown
     // IL_0017..02bd computes virtual flags from the analog state, never the input mask.
-    const GamePadState forced(Vector2::Zero, Vector2::Zero, 0.0f, 0.0f,
+    const GamePadState forced(Vector2::getZeroProperty(), Vector2::getZeroProperty(), 0.0f, 0.0f,
         {Buttons::A, Buttons::LeftTrigger, Buttons::RightThumbstickUp});
     EXPECT_FALSE(forced.IsButtonDown(Buttons::LeftTrigger));
     EXPECT_FALSE(forced.IsButtonDown(Buttons::RightThumbstickUp));
     EXPECT_EQ(forced.getButtonsProperty(), GamePadButtons(Buttons::A));
-    const GamePadState analog(Vector2::One, Vector2::One, 1.0f, 1.0f, {Buttons::A});
+    const GamePadState analog(Vector2::getOneProperty(), Vector2::getOneProperty(), 1.0f, 1.0f, {Buttons::A});
     EXPECT_TRUE(analog.IsButtonDown(Buttons::LeftTrigger | Buttons::RightTrigger |
                                   Buttons::LeftThumbstickUp | Buttons::RightThumbstickRight));
     EXPECT_EQ(analog.getButtonsProperty(), GamePadButtons(Buttons::A));

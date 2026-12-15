@@ -6,10 +6,10 @@
 cna_vector2_init = { value = "Vector2()" }
 cna_vector2_init_xy = { value = "Vector2(x, y)" }
 cna_vector2_init_scalar = { value = "Vector2(value)" }
-cna_vector2_get_zero = { value = "Vector2::Zero" }
-cna_vector2_get_one = { value = "Vector2::One" }
-cna_vector2_get_unit_x = { value = "Vector2::UnitX" }
-cna_vector2_get_unit_y = { value = "Vector2::UnitY" }
+cna_vector2_get_zero = { value = "Vector2::getZeroProperty()" }
+cna_vector2_get_one = { value = "Vector2::getOneProperty()" }
+cna_vector2_get_unit_x = { value = "Vector2::getUnitXProperty()" }
+cna_vector2_get_unit_y = { value = "Vector2::getUnitYProperty()" }
 cna_vector2_equals = { value = "left.Equals(right)" }
 cna_vector2_not_equals = { value = "left != right" }
 cna_vector2_get_hash_code = { value = "value.GetHashCode()" }

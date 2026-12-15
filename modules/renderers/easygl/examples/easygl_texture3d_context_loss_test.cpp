@@ -36,9 +36,9 @@ class Texture3DContextLossTest final : public CNA::Examples::PixelTestGame
             (y + 0.5f) / std::max(1, texture.getHeightProperty() >> level),
             (z + 0.5f) / std::max(1, texture.getDepthProperty() >> level));
         const VertexPositionTexture quad[] = {
-            {Vector3(-1, -1, 0), Vector2::Zero}, {Vector3(-1, 1, 0), Vector2::Zero},
-            {Vector3(1, 1, 0), Vector2::Zero}, {Vector3(-1, -1, 0), Vector2::Zero},
-            {Vector3(1, 1, 0), Vector2::Zero}, {Vector3(1, -1, 0), Vector2::Zero}};
+            {Vector3(-1, -1, 0), Vector2::getZeroProperty()}, {Vector3(-1, 1, 0), Vector2::getZeroProperty()},
+            {Vector3(1, 1, 0), Vector2::getZeroProperty()}, {Vector3(-1, -1, 0), Vector2::getZeroProperty()},
+            {Vector3(1, 1, 0), Vector2::getZeroProperty()}, {Vector3(1, -1, 0), Vector2::getZeroProperty()}};
         device.DrawUserPrimitives(PrimitiveType::TriangleList, quad, 0, 2);
         const auto& viewport = device.getViewportProperty();
         const Rectangle centre(viewport.getWidthProperty() / 2,

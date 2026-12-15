@@ -3961,7 +3961,7 @@ namespace CNA::TestSupport
                         nullptr, nullptr, &effect);
             batch.Draw(spriteTexture, Rectangle(0, 0, kSize, kSize),
                        std::optional<Rectangle>(source), Color::White,
-                       0.0f, Vector2::Zero, effects, 0.0f);
+                       0.0f, Vector2::getZeroProperty(), effects, 0.0f);
             batch.End();
             device.SetRenderTarget(static_cast<RenderTarget2D*>(nullptr));
             Color pixel(0, 0, 0, 0);

@@ -20,12 +20,12 @@ TEST(TouchLocationTest, Tq019NoPreviousHistoryUsesXnaSentinelForEveryCurrentStat
         EXPECT_FALSE(current.TryGetPreviousLocation(previous));
         EXPECT_EQ(previous.getIdProperty(), -1);
         EXPECT_EQ(previous.getStateProperty(), TouchLocationState::Invalid);
-        EXPECT_EQ(previous.getPositionProperty(), Vector2::Zero);
+        EXPECT_EQ(previous.getPositionProperty(), Vector2::getZeroProperty());
         TouchLocation older(98, TouchLocationState::Released, Vector2(77, 66));
         EXPECT_FALSE(previous.TryGetPreviousLocation(older));
         EXPECT_EQ(older.getIdProperty(), -1);
         EXPECT_EQ(older.getStateProperty(), TouchLocationState::Invalid);
-        EXPECT_EQ(older.getPositionProperty(), Vector2::Zero);
+        EXPECT_EQ(older.getPositionProperty(), Vector2::getZeroProperty());
     }
 }
 
@@ -48,7 +48,7 @@ TEST(TouchLocationTest, Tq019PreviousHistorySuccessUsesStoredStateForEveryCurren
             EXPECT_FALSE(previous.TryGetPreviousLocation(older));
             EXPECT_EQ(older.getIdProperty(), -1);
             EXPECT_EQ(older.getStateProperty(), TouchLocationState::Invalid);
-            EXPECT_EQ(older.getPositionProperty(), Vector2::Zero);
+            EXPECT_EQ(older.getPositionProperty(), Vector2::getZeroProperty());
         }
     }
 }
@@ -66,7 +66,7 @@ TEST(TouchLocationTest, Tq019PreviousHistoryCanOverwriteItsOwnSource)
     EXPECT_FALSE(location.TryGetPreviousLocation(location));
     EXPECT_EQ(location.getIdProperty(), -1);
     EXPECT_EQ(location.getStateProperty(), TouchLocationState::Invalid);
-    EXPECT_EQ(location.getPositionProperty(), Vector2::Zero);
+    EXPECT_EQ(location.getPositionProperty(), Vector2::getZeroProperty());
 }
 
 TEST(TouchLocationTest, Tq019TypedAndObjectEqualsOmitStatesWhileOperatorsRetainThem)
@@ -119,11 +119,11 @@ TEST(TouchCollectionTest, Tq019MissingIdWritesDefaultXnaValueForEmptyAndNonempty
         EXPECT_FALSE(collection.FindById(100, missing));
         EXPECT_EQ(missing.getIdProperty(), 0);
         EXPECT_EQ(missing.getStateProperty(), TouchLocationState::Invalid);
-        EXPECT_EQ(missing.getPositionProperty(), Vector2::Zero);
+        EXPECT_EQ(missing.getPositionProperty(), Vector2::getZeroProperty());
         TouchLocation previous(98, TouchLocationState::Moved, Vector2(70, 80));
         EXPECT_FALSE(missing.TryGetPreviousLocation(previous));
         EXPECT_EQ(previous.getIdProperty(), -1);
         EXPECT_EQ(previous.getStateProperty(), TouchLocationState::Invalid);
-        EXPECT_EQ(previous.getPositionProperty(), Vector2::Zero);
+        EXPECT_EQ(previous.getPositionProperty(), Vector2::getZeroProperty());
     }
 }

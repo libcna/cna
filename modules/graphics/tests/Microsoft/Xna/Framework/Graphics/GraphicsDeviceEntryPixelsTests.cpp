@@ -60,9 +60,9 @@ namespace
     template<class V> V Vertex(float x, float y)
     {
         if constexpr (std::is_same_v<V, VertexPositionColor>) return V(Vector3(x,y,0), Color::White);
-        else if constexpr (std::is_same_v<V, VertexPositionTexture>) return V(Vector3(x,y,0), Vector2::Zero);
-        else if constexpr (std::is_same_v<V, VertexPositionColorTexture>) return V(Vector3(x,y,0), Color::White, Vector2::Zero);
-        else return V(Vector3(x,y,0), Vector3(0,0,1), Vector2::Zero);
+        else if constexpr (std::is_same_v<V, VertexPositionTexture>) return V(Vector3(x,y,0), Vector2::getZeroProperty());
+        else if constexpr (std::is_same_v<V, VertexPositionColorTexture>) return V(Vector3(x,y,0), Color::White, Vector2::getZeroProperty());
+        else return V(Vector3(x,y,0), Vector3(0,0,1), Vector2::getZeroProperty());
     }
     template<class F> void AssertRedDraw(GraphicsDevice& device, RenderTarget2D& target, F draw)
     {

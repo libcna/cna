@@ -39,7 +39,7 @@ namespace
         EXPECT_FLOAT_EQ(call.destinationHeight, source.Height * sy);
         EXPECT_EQ(call.color, color);
         EXPECT_FLOAT_EQ(call.rotation, rotation);
-        EXPECT_EQ(call.origin, Vector2::Zero);
+        EXPECT_EQ(call.origin, Vector2::getZeroProperty());
         EXPECT_EQ(call.effects, effects);
         EXPECT_FLOAT_EQ(call.layerDepth, depth);
     }
@@ -103,8 +103,8 @@ TEST(SpriteTextLayoutTest, EmptyAndControlOnlyTextSubmitNoGlyphs)
         SpriteBatch batch(std::move(renderer));
         const SpriteFont font = LayoutFont();
         batch.Begin(mode, BlendState::AlphaBlend);
-        batch.DrawString(font, std::string(""), Vector2::Zero, Color::White);
-        batch.DrawString(font, System::Text::StringBuilder("\r\n\n\r"), Vector2::Zero, Color::White);
+        batch.DrawString(font, std::string(""), Vector2::getZeroProperty(), Color::White);
+        batch.DrawString(font, System::Text::StringBuilder("\r\n\n\r"), Vector2::getZeroProperty(), Color::White);
         EXPECT_TRUE(rec->drawCalls.empty());
         batch.End();
         EXPECT_TRUE(rec->drawCalls.empty());
@@ -155,11 +155,11 @@ TEST(SpriteTextLayoutTest, MissingCharacterPreservesPrefixUnlessFlipPremeasures)
         try
         {
             if (builder)
-                batch.DrawString(font, System::Text::StringBuilder("A?"), Vector2::Zero,
-                                 Color::White, 0, Vector2::Zero, 1.0f, effects, 0);
+                batch.DrawString(font, System::Text::StringBuilder("A?"), Vector2::getZeroProperty(),
+                                 Color::White, 0, Vector2::getZeroProperty(), 1.0f, effects, 0);
             else
-                batch.DrawString(font, std::string("A?"), Vector2::Zero,
-                                 Color::White, 0, Vector2::Zero, 1.0f, effects, 0);
+                batch.DrawString(font, std::string("A?"), Vector2::getZeroProperty(),
+                                 Color::White, 0, Vector2::getZeroProperty(), 1.0f, effects, 0);
             FAIL() << "Expected missing-character refusal";
         }
         catch (const System::ArgumentException& error)

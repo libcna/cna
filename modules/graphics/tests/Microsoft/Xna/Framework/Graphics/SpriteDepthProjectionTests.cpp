@@ -64,7 +64,7 @@ protected:
     void Draw(SpriteBatch& batch, Color color, float depth)
     {
         batch.Draw(texture, Rectangle(16, 16, 224, 224), std::nullopt, color,
-                   0.0f, Vector2::Zero, SpriteEffects::None, depth);
+                   0.0f, Vector2::getZeroProperty(), SpriteEffects::None, depth);
     }
     void Sprite(Color color, float depth, const Matrix& transform = Matrix::getIdentityProperty())
     {

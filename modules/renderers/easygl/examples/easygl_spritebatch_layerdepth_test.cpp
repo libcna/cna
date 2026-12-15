@@ -101,9 +101,9 @@ protected:
         // Deliberately submitted in the OPPOSITE order from the correct FrontToBack draw order,
         // so this test discriminates depth-based sorting from raw submission order.
         sb_->Draw(*blueTex_, Rectangle(130, 100, 60, 60), Rectangle(0, 0, 1, 1), Color::White,
-                  0.0f, Vector2::Zero, SpriteEffects::None, 0.9f);
+                  0.0f, Vector2::getZeroProperty(), SpriteEffects::None, 0.9f);
         sb_->Draw(*redTex_,  Rectangle(100, 100, 60, 60), Rectangle(0, 0, 1, 1), Color::White,
-                  0.0f, Vector2::Zero, SpriteEffects::None, 0.1f);
+                  0.0f, Vector2::getZeroProperty(), SpriteEffects::None, 0.1f);
 
         sb_->End();
 

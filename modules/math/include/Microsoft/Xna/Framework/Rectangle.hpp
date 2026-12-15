@@ -16,6 +16,7 @@ namespace Microsoft::Xna::Framework
     struct Rectangle
     {
         /** @brief Rectangle with X = 0, Y = 0, Width = 0 and Height = 0. */
+        //todo: must be private
         static const Rectangle Empty;
 
         /** @brief X coordinate of the top-left corner. */

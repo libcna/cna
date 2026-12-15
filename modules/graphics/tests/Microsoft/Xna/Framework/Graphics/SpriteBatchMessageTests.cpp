@@ -35,10 +35,10 @@ TEST(SpriteBatchMessageTest, PairErrorsUseRefreshResourceStrings)
                     {u'A'}, 8, 0.0f, {Vector3(0, 4, 0)}, std::nullopt);
     ExpectOrderingMessage([&] { batch.End(); },
         "Begin must be called successfully before End can be called.");
-    ExpectOrderingMessage([&] { batch.Draw(texture, Vector2::Zero, Color::White); },
+    ExpectOrderingMessage([&] { batch.Draw(texture, Vector2::getZeroProperty(), Color::White); },
         "Begin must be called successfully before a Draw can be called.");
     ExpectOrderingMessage([&] { batch.DrawString(font, std::string("A"),
-                                               Vector2::Zero, Color::White); },
+                                               Vector2::getZeroProperty(), Color::White); },
         "Begin must be called successfully before a Draw can be called.");
     batch.Begin();
     ExpectOrderingMessage([&] { batch.Begin(); },

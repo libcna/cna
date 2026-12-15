@@ -317,7 +317,7 @@ void AvatarDemo::Draw(const GameTime& gameTime)
         float y = panel.Y + kPad;
         for (const char* line : kHelpLines)
         {
-            spriteBatch_->DrawString(*font_, line, Vector2(panel.X + kPad, y), Color(0, 0, 0, 255), 0.0f, Vector2::Zero, kScale,
+            spriteBatch_->DrawString(*font_, line, Vector2(panel.X + kPad, y), Color(0, 0, 0, 255), 0.0f, Vector2::getZeroProperty(), kScale,
                                      SpriteEffects::None, 0.0f);
             y += kLine;
         }

@@ -95,9 +95,9 @@ protected:
         sprites.Begin(SpriteSortMode::Deferred, BlendState::Opaque, &point, nullptr, &noScissor);
         sprites.Draw(atlas, Rectangle(0, 0, 16, 16), Rectangle(0, 0, 2, 2), Color::White);
         sprites.Draw(atlas, Rectangle(16, 0, 16, 16), Rectangle(0, 0, 2, 2), Color::White,
-                     0.0f, Vector2::Zero, SpriteEffects::FlipHorizontally, 0.0f);
+                     0.0f, Vector2::getZeroProperty(), SpriteEffects::FlipHorizontally, 0.0f);
         sprites.Draw(atlas, Rectangle(32, 0, 16, 16), Rectangle(0, 0, 2, 2), Color::White,
-                     0.0f, Vector2::Zero, SpriteEffects::FlipVertically, 0.0f);
+                     0.0f, Vector2::getZeroProperty(), SpriteEffects::FlipVertically, 0.0f);
         // A single-texel crop proves the source rectangle addresses the atlas, not its origin.
         sprites.Draw(atlas, Rectangle(48, 0, 16, 16), Rectangle(1, 1, 1, 1), Color::White);
         sprites.End();

@@ -80,13 +80,13 @@ class HomogeneousEffectTest final : public CNA::Examples::PixelTestGame {
             // Dividing depth twice incorrectly lets the x=10 fragment through.
             batch.Begin(mode, BlendState::Opaque, &sampler, &state, &raster);
             batch.Draw(white, Rectangle(0, 0, kSize, kSize), Rectangle(0, 0, 1, 1),
-                       Color::Magenta, 0.0f, Vector2::Zero, SpriteEffects::None, 0.375f);
+                       Color::Magenta, 0.0f, Vector2::getZeroProperty(), SpriteEffects::None, 0.375f);
             batch.End();
         }
         if (insetViewport) device.setViewportProperty(Viewport(16, 0, 48, kSize));
         batch.Begin(mode, BlendState::Opaque, &sampler, &state, &raster, &effect, matrix);
         batch.Draw(white, destination, Rectangle(0, 0, 1, 1), Color::White, 0.0f,
-                   Vector2::Zero, SpriteEffects::None, depth);
+                   Vector2::getZeroProperty(), SpriteEffects::None, depth);
         batch.End();
         device.SetRenderTarget(nullptr);
         for (const auto& probe : probes) {

@@ -81,7 +81,7 @@ protected:
             batch.Begin(mode, BlendState::Opaque, &point, &DepthStencilState::Default,
                         &RasterizerState::CullNone, nullptr, transform);
             batch.Draw(white, Rectangle(0, 0, kSize, kSize), std::nullopt, color, 0.0f,
-                       Vector2::Zero, SpriteEffects::None, depth);
+                       Vector2::getZeroProperty(), SpriteEffects::None, depth);
             batch.End();
         };
         for (const SpriteSortMode mode : {SpriteSortMode::Immediate, SpriteSortMode::Deferred})

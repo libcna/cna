@@ -76,7 +76,7 @@ class ProjectiveMatrixTest final : public Game
                 batch.Begin(mode, &BlendState::Opaque, &SamplerState::PointClamp,
                             &DepthStencilState::None, &RasterizerState::CullNone, nullptr, matrix);
                 batch.Draw(texture, Rectangle(0, 0, kSize, kSize), Rectangle(0, 0, 8, 8),
-                           Color::White, 0.0f, Vector2::Zero, SpriteEffects::None, depth);
+                           Color::White, 0.0f, Vector2::getZeroProperty(), SpriteEffects::None, depth);
                 batch.End();
                 device.SetRenderTarget(static_cast<RenderTarget2D*>(nullptr));
                 Pixels pixels{};

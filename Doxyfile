@@ -2861,3 +2861,5 @@ MSCGEN_TOOL            =
 # command).
 
 MSCFILE_DIRS           =
+
+ALIASES += "review{3;}=\par Review:^^Author: \1^^Date: \2^^Comment: \3"

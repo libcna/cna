@@ -401,7 +401,7 @@ namespace Microsoft::Xna::Framework::Input::Touch
                 touches_[slot] = TouchLocation(
                     NO_FINGER,
                     TouchLocationState::Invalid,
-                    Vector2::Zero
+                    Vector2::getZeroProperty()
                 );
             }
 

@@ -8,10 +8,10 @@ namespace Microsoft::Xna::Framework::Input::Touch
     GestureSample::GestureSample()
         : gestureType_(GestureType::None),
           timestamp_(System::TimeSpan::Zero),
-          position_(Microsoft::Xna::Framework::Vector2::Zero),
-          position2_(Microsoft::Xna::Framework::Vector2::Zero),
-          delta_(Microsoft::Xna::Framework::Vector2::Zero),
-          delta2_(Microsoft::Xna::Framework::Vector2::Zero),
+          position_(Microsoft::Xna::Framework::Vector2::getZeroProperty()),
+          position2_(Microsoft::Xna::Framework::Vector2::getZeroProperty()),
+          delta_(Microsoft::Xna::Framework::Vector2::getZeroProperty()),
+          delta2_(Microsoft::Xna::Framework::Vector2::getZeroProperty()),
           fingerIdEXT_(NO_FINGER),
           fingerId2EXT_(NO_FINGER)
     {

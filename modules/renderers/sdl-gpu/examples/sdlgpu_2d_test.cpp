@@ -121,7 +121,7 @@ protected:
         spriteBatch_->Draw(*texture_, Rectangle(170, 42, 64, 64), Rectangle(0, 0, 4, 4), Color::White,
                            MathHelper::PiOver4, Vector2(2.0f, 2.0f), SpriteEffects::None, 0.0f);
         spriteBatch_->Draw(*texture_, Rectangle(250, 42, 64, 64), Rectangle(0, 0, 4, 4), Color::White,
-                           0.0f, Vector2::Zero,
+                           0.0f, Vector2::getZeroProperty(),
                            static_cast<SpriteEffects>(static_cast<int>(SpriteEffects::FlipHorizontally) |
                                                        static_cast<int>(SpriteEffects::FlipVertically)),
                            0.0f);

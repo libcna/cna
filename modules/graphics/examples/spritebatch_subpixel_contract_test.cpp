@@ -171,13 +171,13 @@ protected:
         const std::vector<Color> directUniformScale = Render(
             Matrix::getIdentityProperty(), [this](SpriteBatch& batch)
             {
-                batch.Draw(*texture_, Vector2::Zero, std::nullopt, Color::White, 0.0f,
-                           Vector2::Zero, uniformScale, SpriteEffects::None, 0.0f);
+                batch.Draw(*texture_, Vector2::getZeroProperty(), std::nullopt, Color::White, 0.0f,
+                           Vector2::getZeroProperty(), uniformScale, SpriteEffects::None, 0.0f);
             });
         const std::vector<Color> transformedUniformScale = Render(
             Matrix::CreateScale(uniformScale, uniformScale, 1.0f), [this](SpriteBatch& batch)
             {
-                batch.Draw(*texture_, Vector2::Zero, Color::White);
+                batch.Draw(*texture_, Vector2::getZeroProperty(), Color::White);
             });
         CheckEquivalent("scalar fractional scale", directUniformScale, transformedUniformScale);
 
@@ -185,13 +185,13 @@ protected:
         const std::vector<Color> directScale = Render(
             Matrix::getIdentityProperty(), [this, scale](SpriteBatch& batch)
             {
-                batch.Draw(*texture_, Vector2::Zero, std::nullopt, Color::White, 0.0f,
-                           Vector2::Zero, scale, SpriteEffects::None, 0.0f);
+                batch.Draw(*texture_, Vector2::getZeroProperty(), std::nullopt, Color::White, 0.0f,
+                           Vector2::getZeroProperty(), scale, SpriteEffects::None, 0.0f);
             });
         const std::vector<Color> transformedScale = Render(
             Matrix::CreateScale(scale.X, scale.Y, 1.0f), [this](SpriteBatch& batch)
             {
-                batch.Draw(*texture_, Vector2::Zero, Color::White);
+                batch.Draw(*texture_, Vector2::getZeroProperty(), Color::White);
             });
         CheckEquivalent("Vector2 fractional scale", directScale, transformedScale);
 
@@ -201,14 +201,14 @@ protected:
             Matrix::getIdentityProperty(), [this, fontPosition, fontScale](SpriteBatch& batch)
             {
                 batch.DrawString(*font_, "A", fontPosition, Color::White, 0.0f,
-                                 Vector2::Zero, fontScale, SpriteEffects::None, 0.0f);
+                                 Vector2::getZeroProperty(), fontScale, SpriteEffects::None, 0.0f);
             });
         const std::vector<Color> transformedFont = Render(
             Matrix::CreateScale(fontScale.X, fontScale.Y, 1.0f) *
                 Matrix::CreateTranslation(fontPosition.X, fontPosition.Y, 0.0f),
             [this](SpriteBatch& batch)
             {
-                batch.DrawString(*font_, "A", Vector2::Zero, Color::White);
+                batch.DrawString(*font_, "A", Vector2::getZeroProperty(), Color::White);
             });
         CheckEquivalent("DrawString fractional position and scale", directFont, transformedFont);
 
@@ -228,7 +228,7 @@ protected:
                 Matrix::CreateTranslation(fractionalPosition.X, fractionalPosition.Y, 0.0f),
             [&](SpriteBatch& batch)
             {
-                batch.Draw(*texture_, Vector2::Zero, source, fractionalTint, 0.0f,
+                batch.Draw(*texture_, Vector2::getZeroProperty(), source, fractionalTint, 0.0f,
                            fractionalOrigin, 1.0f, SpriteEffects::FlipHorizontally, 0.0f);
             }, SpriteSortMode::Immediate);
         CheckEquivalent("Immediate fractional source/origin/flip/alpha",
@@ -255,7 +255,7 @@ protected:
                     Matrix::CreateTranslation(position.X, position.Y, 0.0f),
                 [&](SpriteBatch& batch)
                 {
-                    batch.Draw(*texture_, Vector2::Zero, source, tint, 0.0f, origin, 1.0f,
+                    batch.Draw(*texture_, Vector2::getZeroProperty(), source, tint, 0.0f, origin, 1.0f,
                                SpriteEffects::FlipHorizontally, 0.0f);
                 }, SpriteSortMode::Immediate);
 

@@ -12,28 +12,35 @@ using Microsoft::Xna::Framework::Vector2;
 
 // --- Static constants ---
 
+// @review{Robert Vokac;2026-12-15;ok}
 TEST(Vector2Test, ZeroHasBothComponentsZero)
 {
-    EXPECT_FLOAT_EQ(Vector2::Zero.X, 0.0f);
-    EXPECT_FLOAT_EQ(Vector2::Zero.Y, 0.0f);
+    EXPECT_FLOAT_EQ(Vector2::getZeroProperty().X, 0.0f);
+    EXPECT_FLOAT_EQ(Vector2::getZeroProperty().Y, 0.0f);
 }
 
+// @review{Robert Vokac;2026-12-15;ok}
 TEST(Vector2Test, OneHasBothComponentsOne)
 {
-    EXPECT_FLOAT_EQ(Vector2::One.X, 1.0f);
-    EXPECT_FLOAT_EQ(Vector2::One.Y, 1.0f);
+    EXPECT_FLOAT_EQ(Vector2::getOneProperty().X, 1.0f);
+    EXPECT_FLOAT_EQ(Vector2::getOneProperty().Y, 1.0f);
 }
 
+// @review{Robert Vokac;2026-12-15;ok}
 TEST(Vector2Test, UnitXAndUnitY)
 {
-    EXPECT_FLOAT_EQ(Vector2::UnitX.X, 1.0f);
-    EXPECT_FLOAT_EQ(Vector2::UnitX.Y, 0.0f);
-    EXPECT_FLOAT_EQ(Vector2::UnitY.X, 0.0f);
-    EXPECT_FLOAT_EQ(Vector2::UnitY.Y, 1.0f);
+    EXPECT_FLOAT_EQ(Vector2::getUnitXProperty().X, 1.0f);
+    EXPECT_FLOAT_EQ(Vector2::getUnitXProperty().Y, 0.0f);
+    EXPECT_FLOAT_EQ(Vector2::getUnitYProperty().X, 0.0f);
+    EXPECT_FLOAT_EQ(Vector2::getUnitYProperty().Y, 1.0f);
 }
 
 // --- Construction ---
 
+static_assert(Vector2().X == 0);
+static_assert(Vector2().Y == 0);
+
+// @review{Robert Vokac;2026-12-15;ok}
 TEST(Vector2Test, DefaultConstructorIsZero)
 {
     Vector2 v;
@@ -41,6 +48,10 @@ TEST(Vector2Test, DefaultConstructorIsZero)
     EXPECT_FLOAT_EQ(v.Y, 0.0f);
 }
 
+static_assert(Vector2(5.0, 9.0).X == 5.0);
+static_assert(Vector2(3.0, 8.0).Y == 8.0);
+
+// @review{Robert Vokac;2026-12-15;ok}
 TEST(Vector2Test, TwoComponentConstructor)
 {
     Vector2 v(3.0f, 4.0f);
@@ -48,6 +59,10 @@ TEST(Vector2Test, TwoComponentConstructor)
     EXPECT_FLOAT_EQ(v.Y, 4.0f);
 }
 
+static_assert(Vector2(5.0).X == 5.0);
+static_assert(Vector2(5.0).Y == 5.0);
+
+// @review{Robert Vokac;2026-12-15;ok}
 TEST(Vector2Test, ScalarConstructorSetsBothComponents)
 {
     Vector2 v(7.0f);
@@ -117,7 +132,7 @@ TEST(Vector2Test, LengthSquaredOf3_4Is25)
 
 TEST(Vector2Test, ZeroVectorHasZeroLength)
 {
-    EXPECT_FLOAT_EQ(Vector2::Zero.Length(), 0.0f);
+    EXPECT_FLOAT_EQ(Vector2::getZeroProperty().Length(), 0.0f);
 }
 
 // --- Normalize ---
@@ -149,6 +164,7 @@ TEST(Vector2Test, NormalizeOutRef)
 
 // --- Arithmetic ---
 
+// @review{Robert Vokac;2026-12-15;ok}
 TEST(Vector2Test, AddTwoVectors)
 {
     Vector2 a(1.0f, 2.0f);
@@ -158,6 +174,7 @@ TEST(Vector2Test, AddTwoVectors)
     EXPECT_FLOAT_EQ(result.Y, 6.0f);
 }
 
+// @review{Robert Vokac;2026-12-15;ok}
 TEST(Vector2Test, AddOutRef)
 {
     Vector2 a(1.0f, 2.0f);
@@ -272,7 +289,7 @@ TEST(Vector2Test, NegateOutRef)
 
 TEST(Vector2Test, DotOfOrthogonalVectorsIsZero)
 {
-    EXPECT_FLOAT_EQ(Vector2::Dot(Vector2::UnitX, Vector2::UnitY), 0.0f);
+    EXPECT_FLOAT_EQ(Vector2::Dot(Vector2::getUnitXProperty(), Vector2::getUnitYProperty()), 0.0f);
 }
 
 TEST(Vector2Test, DotOfParallelVectorsIsProduct)
@@ -291,25 +308,25 @@ TEST(Vector2Test, DotOutRef)
 
 TEST(Vector2Test, DistanceBetween3_4AndOriginIs5)
 {
-    EXPECT_FLOAT_EQ(Vector2::Distance(Vector2::Zero, Vector2(3.0f, 4.0f)), 5.0f);
+    EXPECT_FLOAT_EQ(Vector2::Distance(Vector2::getZeroProperty(), Vector2(3.0f, 4.0f)), 5.0f);
 }
 
 TEST(Vector2Test, DistanceOutRef)
 {
     float result = 0.0f;
-    Vector2::Distance(Vector2::Zero, Vector2(3.0f, 4.0f), result);
+    Vector2::Distance(Vector2::getZeroProperty(), Vector2(3.0f, 4.0f), result);
     EXPECT_FLOAT_EQ(result, 5.0f);
 }
 
 TEST(Vector2Test, DistanceSquaredBetween3_4AndOriginIs25)
 {
-    EXPECT_FLOAT_EQ(Vector2::DistanceSquared(Vector2::Zero, Vector2(3.0f, 4.0f)), 25.0f);
+    EXPECT_FLOAT_EQ(Vector2::DistanceSquared(Vector2::getZeroProperty(), Vector2(3.0f, 4.0f)), 25.0f);
 }
 
 TEST(Vector2Test, DistanceSquaredOutRef)
 {
     float result = 0.0f;
-    Vector2::DistanceSquared(Vector2::Zero, Vector2(3.0f, 4.0f), result);
+    Vector2::DistanceSquared(Vector2::getZeroProperty(), Vector2(3.0f, 4.0f), result);
     EXPECT_FLOAT_EQ(result, 25.0f);
 }
 
@@ -317,21 +334,21 @@ TEST(Vector2Test, DistanceSquaredOutRef)
 
 TEST(Vector2Test, LerpAtZeroReturnsFirstVector)
 {
-    Vector2 result = Vector2::Lerp(Vector2::Zero, Vector2::One, 0.0f);
+    Vector2 result = Vector2::Lerp(Vector2::getZeroProperty(), Vector2::getOneProperty(), 0.0f);
     EXPECT_FLOAT_EQ(result.X, 0.0f);
     EXPECT_FLOAT_EQ(result.Y, 0.0f);
 }
 
 TEST(Vector2Test, LerpAtOneReturnsSecondVector)
 {
-    Vector2 result = Vector2::Lerp(Vector2::Zero, Vector2::One, 1.0f);
+    Vector2 result = Vector2::Lerp(Vector2::getZeroProperty(), Vector2::getOneProperty(), 1.0f);
     EXPECT_FLOAT_EQ(result.X, 1.0f);
     EXPECT_FLOAT_EQ(result.Y, 1.0f);
 }
 
 TEST(Vector2Test, LerpAtHalfReturnsMidpoint)
 {
-    Vector2 result = Vector2::Lerp(Vector2::Zero, Vector2(4.0f, 2.0f), 0.5f);
+    Vector2 result = Vector2::Lerp(Vector2::getZeroProperty(), Vector2(4.0f, 2.0f), 0.5f);
     EXPECT_FLOAT_EQ(result.X, 2.0f);
     EXPECT_FLOAT_EQ(result.Y, 1.0f);
 }
@@ -339,7 +356,7 @@ TEST(Vector2Test, LerpAtHalfReturnsMidpoint)
 TEST(Vector2Test, LerpOutRef)
 {
     Vector2 result;
-    Vector2::Lerp(Vector2::Zero, Vector2(4.0f, 2.0f), 0.5f, result);
+    Vector2::Lerp(Vector2::getZeroProperty(), Vector2(4.0f, 2.0f), 0.5f, result);
     EXPECT_FLOAT_EQ(result.X, 2.0f);
     EXPECT_FLOAT_EQ(result.Y, 1.0f);
 }
@@ -348,14 +365,14 @@ TEST(Vector2Test, LerpOutRef)
 
 TEST(Vector2Test, SmoothStepAtZeroReturnsFirst)
 {
-    Vector2 result = Vector2::SmoothStep(Vector2::Zero, Vector2::One, 0.0f);
+    Vector2 result = Vector2::SmoothStep(Vector2::getZeroProperty(), Vector2::getOneProperty(), 0.0f);
     EXPECT_FLOAT_EQ(result.X, 0.0f);
     EXPECT_FLOAT_EQ(result.Y, 0.0f);
 }
 
 TEST(Vector2Test, SmoothStepAtOneReturnsSecond)
 {
-    Vector2 result = Vector2::SmoothStep(Vector2::Zero, Vector2::One, 1.0f);
+    Vector2 result = Vector2::SmoothStep(Vector2::getZeroProperty(), Vector2::getOneProperty(), 1.0f);
     EXPECT_FLOAT_EQ(result.X, 1.0f);
     EXPECT_FLOAT_EQ(result.Y, 1.0f);
 }
@@ -363,7 +380,7 @@ TEST(Vector2Test, SmoothStepAtOneReturnsSecond)
 TEST(Vector2Test, SmoothStepOutRef)
 {
     Vector2 result;
-    Vector2::SmoothStep(Vector2::Zero, Vector2::One, 0.0f, result);
+    Vector2::SmoothStep(Vector2::getZeroProperty(), Vector2::getOneProperty(), 0.0f, result);
     EXPECT_FLOAT_EQ(result.X, 0.0f);
     EXPECT_FLOAT_EQ(result.Y, 0.0f);
 }
@@ -422,7 +439,7 @@ TEST(Vector2Test, MaxOutRef)
 TEST(Vector2Test, ReflectAcrossXAxis)
 {
     // Incoming: (1,-1), normal: (0,1) → reflected: (1,1)
-    Vector2 result = Vector2::Reflect(Vector2(1.0f, -1.0f), Vector2::UnitY);
+    Vector2 result = Vector2::Reflect(Vector2(1.0f, -1.0f), Vector2::getUnitYProperty());
     EXPECT_NEAR(result.X, 1.0f, 1e-6f);
     EXPECT_NEAR(result.Y, 1.0f, 1e-6f);
 }
@@ -430,13 +447,14 @@ TEST(Vector2Test, ReflectAcrossXAxis)
 TEST(Vector2Test, ReflectOutRef)
 {
     Vector2 result;
-    Vector2::Reflect(Vector2(1.0f, -1.0f), Vector2::UnitY, result);
+    Vector2::Reflect(Vector2(1.0f, -1.0f), Vector2::getUnitYProperty(), result);
     EXPECT_NEAR(result.X, 1.0f, 1e-6f);
     EXPECT_NEAR(result.Y, 1.0f, 1e-6f);
 }
 
 // --- Barycentric ---
 
+// @review{Robert Vokac;2026-12-15;ok}
 TEST(Vector2Test, BarycentricAmount1OneReturnsV2)
 {
     // v1 + 1*(v2-v1) + 0*(v3-v1) = v2
@@ -446,6 +464,7 @@ TEST(Vector2Test, BarycentricAmount1OneReturnsV2)
     EXPECT_NEAR(result.Y, 0.0f, 1e-6f);
 }
 
+// @review{Robert Vokac;2026-12-15;ok}
 TEST(Vector2Test, BarycentricOutRef)
 {
     Vector2 result;
@@ -780,10 +799,10 @@ TEST(Vector2EdgeReferenceTest, DivisionAndClampHaveIndependentExactResults)
 
 TEST(Vector2EdgeReferenceTest, ZeroNormalizationProducesNaNInEveryOverload)
 {
-    Vector2 instance = Vector2::Zero, output;
+    Vector2 instance = Vector2::getZeroProperty(), output;
     instance.Normalize();
-    Vector2::Normalize(Vector2::Zero, output);
-    for (const Vector2 result : {Vector2::Normalize(Vector2::Zero), output, instance})
+    Vector2::Normalize(Vector2::getZeroProperty(), output);
+    for (const Vector2 result : {Vector2::Normalize(Vector2::getZeroProperty()), output, instance})
     {
         EXPECT_TRUE(std::isnan(result.X));
         EXPECT_TRUE(std::isnan(result.Y));
@@ -797,11 +816,11 @@ TEST(Vector2EdgeReferenceTest, LargeAndTinyAxisRetainMeasuredXnaMagnitude)
     {
         Vector2 value(magnitude, 0), output;
         EXPECT_EQ(value.Length(), magnitude);
-        EXPECT_EQ(Vector2::Normalize(value), Vector2::UnitX);
+        EXPECT_EQ(Vector2::Normalize(value), Vector2::getUnitXProperty());
         Vector2::Normalize(value, output);
-        EXPECT_EQ(output, Vector2::UnitX);
+        EXPECT_EQ(output, Vector2::getUnitXProperty());
         value.Normalize();
-        EXPECT_EQ(value, Vector2::UnitX);
+        EXPECT_EQ(value, Vector2::getUnitXProperty());
     }
 }
 
@@ -816,6 +835,6 @@ TEST(Vector2EdgeReferenceTest, EqualityHashAndShortDecimalFormatHaveExplicitExpe
     EXPECT_FALSE(value == unequal);
     EXPECT_TRUE(value != unequal);
     EXPECT_EQ(value.GetHashCode(), equal.GetHashCode());
-    EXPECT_EQ(Vector2(-0.0f, 0).GetHashCode(), Vector2::Zero.GetHashCode());
-    EXPECT_TRUE(Vector2(-0.0f, 0).Equals(Vector2::Zero));
+    EXPECT_EQ(Vector2(-0.0f, 0).GetHashCode(), Vector2::getZeroProperty().GetHashCode());
+    EXPECT_TRUE(Vector2(-0.0f, 0).Equals(Vector2::getZeroProperty()));
 }

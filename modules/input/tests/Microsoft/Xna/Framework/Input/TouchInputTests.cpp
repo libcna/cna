@@ -176,9 +176,9 @@ TEST(TouchInputTest, EnqueueGestureAndReadGestureFollowFifoOrder)
     }
 
     const GestureSample first(GestureType::Tap, System::TimeSpan::FromMilliseconds(1.0),
-                               Vector2(1.0f, 2.0f), Vector2::Zero, Vector2::Zero, Vector2::Zero);
+                               Vector2(1.0f, 2.0f), Vector2::getZeroProperty(), Vector2::getZeroProperty(), Vector2::getZeroProperty());
     const GestureSample second(GestureType::Hold, System::TimeSpan::FromMilliseconds(2.0),
-                                Vector2(3.0f, 4.0f), Vector2::Zero, Vector2::Zero, Vector2::Zero);
+                                Vector2(3.0f, 4.0f), Vector2::getZeroProperty(), Vector2::getZeroProperty(), Vector2::getZeroProperty());
 
     TouchPanel::EnqueueGesture(first);
     EXPECT_TRUE(TouchPanel::getIsGestureAvailableProperty());
@@ -207,7 +207,7 @@ TEST(TouchInputTest, IsGestureAvailableReflectsQueueState)
     EXPECT_FALSE(TouchPanel::getIsGestureAvailableProperty());   // empty queue
 
     TouchPanel::EnqueueGesture(GestureSample(GestureType::Tap, System::TimeSpan::Zero,
-                                             Vector2::Zero, Vector2::Zero, Vector2::Zero, Vector2::Zero));
+                                             Vector2::getZeroProperty(), Vector2::getZeroProperty(), Vector2::getZeroProperty(), Vector2::getZeroProperty()));
     EXPECT_TRUE(TouchPanel::getIsGestureAvailableProperty());    // has an entry
 
     (void)TouchPanel::ReadGesture();
@@ -276,7 +276,7 @@ TEST(TouchInputTest, ChangingEnabledGesturesDoesNotClearTheQueue)
     }
 
     TouchPanel::EnqueueGesture(GestureSample(GestureType::Tap, System::TimeSpan::Zero,
-                                             Vector2::Zero, Vector2::Zero, Vector2::Zero, Vector2::Zero));
+                                             Vector2::getZeroProperty(), Vector2::getZeroProperty(), Vector2::getZeroProperty(), Vector2::getZeroProperty()));
     ASSERT_TRUE(TouchPanel::getIsGestureAvailableProperty());
 
     TouchPanel::setEnabledGesturesProperty(GestureType::None);   // "disable" everything
@@ -490,7 +490,7 @@ TEST(TouchCollectionTest, FindByIdWritesInvalidSentinelOnOutParamWhenMissing)
     EXPECT_FALSE(collection.FindById(999, notFound));
     EXPECT_EQ(notFound.getIdProperty(), 0); // XNA FindById IL_0032-003a: initobj
     EXPECT_EQ(notFound.getStateProperty(), TouchLocationState::Invalid);
-    EXPECT_EQ(notFound.getPositionProperty(), Vector2::Zero);
+    EXPECT_EQ(notFound.getPositionProperty(), Vector2::getZeroProperty());
 }
 
 // Same not-found out-param contract when the collection itself is default-constructed/empty
@@ -503,14 +503,14 @@ TEST(TouchCollectionTest, FindByIdWritesInvalidSentinelOnOutParamForEmptyCollect
     EXPECT_FALSE(empty.FindById(1, notFound));
     EXPECT_EQ(notFound.getIdProperty(), 0); // XNA FindById IL_0032-003a: initobj
     EXPECT_EQ(notFound.getStateProperty(), TouchLocationState::Invalid);
-    EXPECT_EQ(notFound.getPositionProperty(), Vector2::Zero);
+    EXPECT_EQ(notFound.getPositionProperty(), Vector2::getZeroProperty());
 }
 
 TEST(TouchCollectionTest, CopyToAppendsAllElementsInOrder)
 {
     const TouchCollection collection(std::vector<TouchLocation>{
-        TouchLocation(1, TouchLocationState::Pressed, Vector2::Zero),
-        TouchLocation(2, TouchLocationState::Pressed, Vector2::Zero)
+        TouchLocation(1, TouchLocationState::Pressed, Vector2::getZeroProperty()),
+        TouchLocation(2, TouchLocationState::Pressed, Vector2::getZeroProperty())
     });
 
     std::vector<TouchLocation> destination;
@@ -527,8 +527,8 @@ TEST(TouchCollectionTest, CopyToFromEmptyCollectionIsANoOp)
 {
     const TouchCollection empty;
     std::vector<TouchLocation> destination{
-        TouchLocation(1, TouchLocationState::Pressed, Vector2::Zero),
-        TouchLocation(2, TouchLocationState::Pressed, Vector2::Zero)
+        TouchLocation(1, TouchLocationState::Pressed, Vector2::getZeroProperty()),
+        TouchLocation(2, TouchLocationState::Pressed, Vector2::getZeroProperty())
     };
 
     EXPECT_NO_THROW(empty.CopyTo(destination, 0));
@@ -543,7 +543,7 @@ TEST(TouchCollectionTest, CopyToThrowsOnOutOfRangeIndexInsteadOfUndefinedBehavio
     // Task 902: a negative or past-the-end arrayIndex previously formed an invalid iterator and
     // hit std::vector::insert UB. It must now throw System::ArgumentOutOfRangeException.
     const TouchCollection collection(std::vector<TouchLocation>{
-        TouchLocation(1, TouchLocationState::Pressed, Vector2::Zero)
+        TouchLocation(1, TouchLocationState::Pressed, Vector2::getZeroProperty())
     });
 
     std::vector<TouchLocation> destination(2); // size 2 -> valid indices are 0,1,2
@@ -556,11 +556,11 @@ TEST(TouchCollectionTest, CopyToThrowsOnOutOfRangeIndexInsteadOfUndefinedBehavio
 TEST(TouchCollectionTest, CopyToInsertsAtValidNonZeroIndex)
 {
     const TouchCollection collection(std::vector<TouchLocation>{
-        TouchLocation(9, TouchLocationState::Pressed, Vector2::Zero)
+        TouchLocation(9, TouchLocationState::Pressed, Vector2::getZeroProperty())
     });
     std::vector<TouchLocation> destination{
-        TouchLocation(1, TouchLocationState::Pressed, Vector2::Zero),
-        TouchLocation(2, TouchLocationState::Pressed, Vector2::Zero)
+        TouchLocation(1, TouchLocationState::Pressed, Vector2::getZeroProperty()),
+        TouchLocation(2, TouchLocationState::Pressed, Vector2::getZeroProperty())
     };
 
     collection.CopyTo(destination, 1);
@@ -575,7 +575,7 @@ TEST(TouchCollectionTest, IndexerThrowsOnOutOfRangeAccess)
 {
     // Task 904: out-of-range indexer access must throw System::ArgumentOutOfRangeException, not read OOB.
     const TouchCollection collection(std::vector<TouchLocation>{
-        TouchLocation(1, TouchLocationState::Pressed, Vector2::Zero)
+        TouchLocation(1, TouchLocationState::Pressed, Vector2::getZeroProperty())
     });
     EXPECT_NO_THROW((void)collection[0]);
     EXPECT_THROW((void)collection[1], System::ArgumentOutOfRangeException);
@@ -589,9 +589,9 @@ TEST(TouchCollectionTest, IndexerThrowsOnOutOfRangeAccess)
 
 TEST(TouchCollectionTest, IndexOfReturnsPositionOrNegativeOne)
 {
-    const TouchLocation first(1, TouchLocationState::Pressed, Vector2::Zero);
-    const TouchLocation second(2, TouchLocationState::Pressed, Vector2::Zero);
-    const TouchLocation missing(3, TouchLocationState::Pressed, Vector2::Zero);
+    const TouchLocation first(1, TouchLocationState::Pressed, Vector2::getZeroProperty());
+    const TouchLocation second(2, TouchLocationState::Pressed, Vector2::getZeroProperty());
+    const TouchLocation missing(3, TouchLocationState::Pressed, Vector2::getZeroProperty());
     const TouchCollection collection(std::vector<TouchLocation>{first, second});
 
     EXPECT_EQ(collection.IndexOf(first), 0);
@@ -627,8 +627,8 @@ TEST(TouchCollectionTest, RangeIterationYieldsElementsInInsertionOrder)
 TEST(TouchCollectionTest, Tq036NonConstCollectionIterationIsReadOnly)
 {
     TouchCollection collection(std::vector<TouchLocation>{
-        TouchLocation(5, TouchLocationState::Pressed, Vector2::Zero),
-        TouchLocation(6, TouchLocationState::Pressed, Vector2::Zero),
+        TouchLocation(5, TouchLocationState::Pressed, Vector2::getZeroProperty()),
+        TouchLocation(6, TouchLocationState::Pressed, Vector2::getZeroProperty()),
     });
 
     std::vector<int> ids;
@@ -687,7 +687,7 @@ TEST(TouchLocationTest, DefaultConstructorProducesInvalidLocation)
     const TouchLocation location;
     EXPECT_EQ(location.getIdProperty(), 0);
     EXPECT_EQ(location.getStateProperty(), TouchLocationState::Invalid);
-    EXPECT_EQ(location.getPositionProperty(), Vector2::Zero);
+    EXPECT_EQ(location.getPositionProperty(), Vector2::getZeroProperty());
 }
 
 TEST(TouchLocationTest, ThreeArgConstructorSetsIdStateAndPosition)
@@ -727,7 +727,7 @@ TEST(TouchLocationTest, TryGetPreviousLocationFalsePathWritesInvalidPreviousLoca
     // XNA TryGetPreviousLocation IL_0008-000a writes the failure ID independently of the current ID.
     EXPECT_EQ(previous.getIdProperty(), -1);
     EXPECT_EQ(previous.getStateProperty(), TouchLocationState::Invalid);
-    EXPECT_EQ(previous.getPositionProperty(), Vector2::Zero);
+    EXPECT_EQ(previous.getPositionProperty(), Vector2::getZeroProperty());
 }
 
 TEST(TouchLocationTest, EqualityOperatorsForEqualAndDifferingInstances)
@@ -866,10 +866,10 @@ TEST(GestureSampleTest, DefaultConstructorProducesZeroedNoneSample)
     const GestureSample sample;
     EXPECT_EQ(sample.getGestureTypeProperty(), GestureType::None);
     EXPECT_EQ(sample.getTimestampProperty(), System::TimeSpan::Zero);
-    EXPECT_EQ(sample.getPositionProperty(), Vector2::Zero);
-    EXPECT_EQ(sample.getPosition2Property(), Vector2::Zero);
-    EXPECT_EQ(sample.getDeltaProperty(), Vector2::Zero);
-    EXPECT_EQ(sample.getDelta2Property(), Vector2::Zero);
+    EXPECT_EQ(sample.getPositionProperty(), Vector2::getZeroProperty());
+    EXPECT_EQ(sample.getPosition2Property(), Vector2::getZeroProperty());
+    EXPECT_EQ(sample.getDeltaProperty(), Vector2::getZeroProperty());
+    EXPECT_EQ(sample.getDelta2Property(), Vector2::getZeroProperty());
     EXPECT_EQ(sample.getFingerIdEXTProperty(), TouchPanel::NO_FINGER);
     EXPECT_EQ(sample.getFingerId2EXTProperty(), TouchPanel::NO_FINGER);
 }
@@ -893,7 +893,7 @@ TEST(GestureSampleTest, PublicConstructorSetsFieldsAndDefaultsFingerIdsToNoFinge
 TEST(GestureSampleTest, InternalConstructorSetsExplicitFingerIds)
 {
     const GestureSample sample(GestureType::Pinch, System::TimeSpan::Zero,
-                                Vector2::Zero, Vector2::Zero, Vector2::Zero, Vector2::Zero,
+                                Vector2::getZeroProperty(), Vector2::getZeroProperty(), Vector2::getZeroProperty(), Vector2::getZeroProperty(),
                                 10, 20);
 
     EXPECT_EQ(sample.getFingerIdEXTProperty(), 10);
@@ -931,7 +931,7 @@ TEST(TouchLocationTest, Tq002PreviousLocationContainsExactlyOneHistoryStep)
     EXPECT_FALSE(previous.TryGetPreviousLocation(older));
     EXPECT_EQ(older.getIdProperty(), -1); // XNA TryGetPreviousLocation IL_0008-000a.
     EXPECT_EQ(older.getStateProperty(), TouchLocationState::Invalid);
-    EXPECT_EQ(older.getPositionProperty(), Vector2::Zero);
+    EXPECT_EQ(older.getPositionProperty(), Vector2::getZeroProperty());
 }
 
 TEST(TouchCollectionTest, Tq019ContainsAndIndexOfUseFullOperatorEqualityRatherThanOnlyId)

@@ -47,7 +47,7 @@ TEST(KeyboardGamepadPumpTest, GamePublishesBeforeUpdateAndClearsWhenKeyboardServ
                     fixture->SetKeyboardAvailable(false); break;
                 case 2:
                     EXPECT_TRUE(state.IsButtonUp(Buttons::A));
-                    EXPECT_EQ(state.getThumbSticksProperty().getLeftProperty(), Vector2::Zero);
+                    EXPECT_EQ(state.getThumbSticksProperty().getLeftProperty(), Vector2::getZeroProperty());
                     Exit(); break;
                 default: ADD_FAILURE() << "Pump did not exit"; Exit();
             }

@@ -65,7 +65,7 @@ class PbrVertexContractTest final : public Game
         static_assert(sizeof(PaddedVertex) == 48);
         std::array<PaddedVertex, 7> padded{};
         for (std::size_t i = 0; i < 6; ++i)
-            padded[i + 1] = {123, Vector2::Zero, 456, Vector3(0, 0, 1), positions[i], {789, 789}};
+            padded[i + 1] = {123, Vector2::getZeroProperty(), 456, Vector3(0, 0, 1), positions[i], {789, 789}};
         const VertexDeclaration declaration(
             48, {{28, VertexElementFormat::Vector3, VertexElementUsage::Position, 0},
                  {4, VertexElementFormat::Vector2, VertexElementUsage::TextureCoordinate, 0},
@@ -94,8 +94,8 @@ class PbrVertexContractTest final : public Game
         for (std::size_t i = 0; i < 6; ++i)
         {
             constexpr std::uint32_t color = 0xff80c040u;
-            coloredTangent[i] = {tangent[i], Vector2::Zero, color};
-            coloredPlain[i] = {positions[i], Vector3(0, 0, 1), Vector2::Zero, color};
+            coloredTangent[i] = {tangent[i], Vector2::getZeroProperty(), color};
+            coloredPlain[i] = {positions[i], Vector3(0, 0, 1), Vector2::getZeroProperty(), color};
         }
         const VertexDeclaration coloredTangentDeclaration(
             60, {{0, VertexElementFormat::Vector3, VertexElementUsage::Position, 0},

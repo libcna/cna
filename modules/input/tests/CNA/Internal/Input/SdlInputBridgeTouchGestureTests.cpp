@@ -177,9 +177,9 @@ TEST_F(PlatformInputBridgeTouchGestureTest, FingerMotionThroughProcessEventProdu
     // FNA GestureDetector.cs:504-507: 500/(.001+.010)*.45 = 20454.54545 px/s.
     EXPECT_NEAR(sample.getDeltaProperty().X, 20454.54545f, 0.01f);
     EXPECT_FLOAT_EQ(sample.getDeltaProperty().Y, 0.0f);
-    EXPECT_EQ(sample.getPositionProperty(), Microsoft::Xna::Framework::Vector2::Zero);
-    EXPECT_EQ(sample.getPosition2Property(), Microsoft::Xna::Framework::Vector2::Zero);
-    EXPECT_EQ(sample.getDelta2Property(), Microsoft::Xna::Framework::Vector2::Zero);
+    EXPECT_EQ(sample.getPositionProperty(), Microsoft::Xna::Framework::Vector2::getZeroProperty());
+    EXPECT_EQ(sample.getPosition2Property(), Microsoft::Xna::Framework::Vector2::getZeroProperty());
+    EXPECT_EQ(sample.getDelta2Property(), Microsoft::Xna::Framework::Vector2::getZeroProperty());
     EXPECT_FALSE(TouchPanel::getIsGestureAvailableProperty());
 }
 
@@ -309,10 +309,10 @@ TEST_F(PlatformInputBridgeTouchGestureTest, FingerCanceledMidDragRecoversAndAllo
     ASSERT_TRUE(TouchPanel::getIsGestureAvailableProperty());
     const auto complete = TouchPanel::ReadGesture();
     EXPECT_EQ(complete.getGestureTypeProperty(), GestureType::DragComplete);
-    EXPECT_EQ(complete.getPositionProperty(), Microsoft::Xna::Framework::Vector2::Zero);
-    EXPECT_EQ(complete.getPosition2Property(), Microsoft::Xna::Framework::Vector2::Zero);
-    EXPECT_EQ(complete.getDeltaProperty(), Microsoft::Xna::Framework::Vector2::Zero);
-    EXPECT_EQ(complete.getDelta2Property(), Microsoft::Xna::Framework::Vector2::Zero);
+    EXPECT_EQ(complete.getPositionProperty(), Microsoft::Xna::Framework::Vector2::getZeroProperty());
+    EXPECT_EQ(complete.getPosition2Property(), Microsoft::Xna::Framework::Vector2::getZeroProperty());
+    EXPECT_EQ(complete.getDeltaProperty(), Microsoft::Xna::Framework::Vector2::getZeroProperty());
+    EXPECT_EQ(complete.getDelta2Property(), Microsoft::Xna::Framework::Vector2::getZeroProperty());
     EXPECT_FALSE(TouchPanel::getIsGestureAvailableProperty());
 
     // Fresh, independent finger -> a clean Tap, proving the state machine wasn't left dragging.

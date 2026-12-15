@@ -179,7 +179,7 @@ class AnisotropicFilterContractTest : public Game
                       Matrix::getIdentityProperty());
         sprites.Draw(texture, Rectangle(0, 0, kTarget, kTarget),
                      Rectangle(0, 0, texture.getWidthProperty(), texture.getHeightProperty()),
-                     Color::White, 0.0f, Vector2::Zero, SpriteEffects::None, 0.0f);
+                     Color::White, 0.0f, Vector2::getZeroProperty(), SpriteEffects::None, 0.0f);
         sprites.End();
         device.SetRenderTarget(static_cast<RenderTarget2D*>(nullptr));
         return Read(target);

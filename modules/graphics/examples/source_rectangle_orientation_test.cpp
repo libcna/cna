@@ -256,7 +256,7 @@ class SourceRectangleOrientationTest final : public Game
         if (implicitFull)
             spriteBatch_->Draw(texture, destination, Color::White);
         else
-            spriteBatch_->Draw(texture, destination, source, Color::White, 0.0f, Vector2::Zero,
+            spriteBatch_->Draw(texture, destination, source, Color::White, 0.0f, Vector2::getZeroProperty(),
                                effects, 0.0f);
     }
 

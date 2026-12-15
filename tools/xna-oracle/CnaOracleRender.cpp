@@ -865,7 +865,7 @@ protected:
             SamplerState sampler = SamplerState::PointClamp;
             sampleBatch.Begin(SpriteSortMode::Deferred, BlendState::Opaque, &sampler, nullptr, nullptr);
             sampleBatch.Draw(*sampledTarget, Rectangle(0, 0, scene_.width, scene_.height),
-                             std::nullopt, Color::White, 0.0f, Vector2::Zero,
+                             std::nullopt, Color::White, 0.0f, Vector2::getZeroProperty(),
                              SpriteEffects::None, 0.0f);
             sampleBatch.End();
         }

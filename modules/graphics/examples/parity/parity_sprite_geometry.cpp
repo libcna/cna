@@ -152,7 +152,7 @@ protected:
         // same position, so the origin is the only difference between them.
         const float quarterTurn = MathHelper::PiOver2;
         batch.Draw(chart, spriteOrigin(0, 1) + Vector2(static_cast<float>(kSprite), 0.0f),
-                   std::optional<Rectangle>{}, Color::White, quarterTurn, Vector2::Zero,
+                   std::optional<Rectangle>{}, Color::White, quarterTurn, Vector2::getZeroProperty(),
                    Vector2(static_cast<float>(kSprite) / kTextureSize,
                            static_cast<float>(kSprite) / kTextureSize),
                    SpriteEffects::None, 0.0f);
@@ -168,14 +168,14 @@ protected:
         // Non-uniform scale: half as wide, full height. The sprite's left half of the cell is
         // painted and the right half is not, which no uniform scale produces.
         batch.Draw(chart, spriteOrigin(2, 1), std::optional<Rectangle>{}, Color::White, 0.0f,
-                   Vector2::Zero,
+                   Vector2::getZeroProperty(),
                    Vector2(static_cast<float>(kSprite) / 2.0f / kTextureSize,
                            static_cast<float>(kSprite) / kTextureSize),
                    SpriteEffects::None, 0.0f);
         // A half-pixel destination offset. See the header: this cell claims only that the sprite's
         // INTERIOR is unchanged and its coverage boundary moved by less than a pixel.
         batch.Draw(chart, spriteOrigin(3, 1) + Vector2(0.5f, 0.5f), std::optional<Rectangle>{},
-                   Color::White, 0.0f, Vector2::Zero,
+                   Color::White, 0.0f, Vector2::getZeroProperty(),
                    Vector2(static_cast<float>(kSprite) / kTextureSize,
                            static_cast<float>(kSprite) / kTextureSize),
                    SpriteEffects::None, 0.0f);
@@ -187,7 +187,7 @@ protected:
         for (int column = 0; column < 3; ++column)
         {
             batch.Draw(chart, spriteOrigin(column, 2), std::optional<Rectangle>{}, Color::White,
-                       0.0f, Vector2::Zero,
+                       0.0f, Vector2::getZeroProperty(),
                        Vector2(static_cast<float>(kSprite) / kTextureSize,
                                static_cast<float>(kSprite) / kTextureSize),
                        flips[static_cast<std::size_t>(column)], 0.0f);

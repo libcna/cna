@@ -114,7 +114,7 @@ TEST_F(TouchEdgeCaseTest, SetFingerReleaseOfHeldFingerProducesReleasedWithPrevio
     TouchPanel::Update();
 
     // Finger lifted: previous was Moved (not Invalid/Released) -> Released, position/previous preserved.
-    TouchPanel::SetFinger(0, TouchPanel::NO_FINGER, Vector2::Zero);
+    TouchPanel::SetFinger(0, TouchPanel::NO_FINGER, Vector2::getZeroProperty());
 
     const TouchCollection s = TouchPanel::GetState();
     ASSERT_EQ(s.getCountProperty(), 1);
@@ -130,7 +130,7 @@ TEST_F(TouchEdgeCaseTest, SetFingerReleaseOfHeldFingerProducesReleasedWithPrevio
 // (previous is Invalid) inserts Invalid data so the slot is excluded from GetState() (FNA:181-192).
 TEST_F(TouchEdgeCaseTest, SetFingerReleaseWithNoPriorFingerInsertsInvalidAndReportsNothing)
 {
-    TouchPanel::SetFinger(0, TouchPanel::NO_FINGER, Vector2::Zero); // previous Invalid -> stays Invalid
+    TouchPanel::SetFinger(0, TouchPanel::NO_FINGER, Vector2::getZeroProperty()); // previous Invalid -> stays Invalid
     EXPECT_EQ(TouchPanel::GetState().getCountProperty(), 0)
         << "an empty slot released again must not create a ghost touch";
 }
@@ -225,12 +225,12 @@ TEST_F(TouchEdgeCaseTest, MoreThanMaxTouchesAreCappedAtMaxTouchesByTouchPanelGet
 // 0 and MAX_TOUCHES-1 are the valid extremes and must NOT throw.
 TEST_F(TouchEdgeCaseTest, SetFingerRejectsOutOfRangeSlotIndexWithoutOutOfBoundsWrite)
 {
-    EXPECT_THROW(TouchPanel::SetFinger(-1, 1, Vector2::Zero), System::ArgumentOutOfRangeException);
-    EXPECT_THROW(TouchPanel::SetFinger(TouchPanel::MAX_TOUCHES, 1, Vector2::Zero), System::ArgumentOutOfRangeException);
-    EXPECT_THROW(TouchPanel::SetFinger(TouchPanel::MAX_TOUCHES + 5, 1, Vector2::Zero), System::ArgumentOutOfRangeException);
+    EXPECT_THROW(TouchPanel::SetFinger(-1, 1, Vector2::getZeroProperty()), System::ArgumentOutOfRangeException);
+    EXPECT_THROW(TouchPanel::SetFinger(TouchPanel::MAX_TOUCHES, 1, Vector2::getZeroProperty()), System::ArgumentOutOfRangeException);
+    EXPECT_THROW(TouchPanel::SetFinger(TouchPanel::MAX_TOUCHES + 5, 1, Vector2::getZeroProperty()), System::ArgumentOutOfRangeException);
 
-    EXPECT_NO_THROW(TouchPanel::SetFinger(0, 1, Vector2::Zero));
-    EXPECT_NO_THROW(TouchPanel::SetFinger(TouchPanel::MAX_TOUCHES - 1, 2, Vector2::Zero));
+    EXPECT_NO_THROW(TouchPanel::SetFinger(0, 1, Vector2::getZeroProperty()));
+    EXPECT_NO_THROW(TouchPanel::SetFinger(TouchPanel::MAX_TOUCHES - 1, 2, Vector2::getZeroProperty()));
     // FNA TouchPanel.cs:166-228: both valid slot extremes must actually store their fingers.
     const auto stored = TouchPanel::GetState();
     ASSERT_EQ(stored.getCountProperty(), 2);
@@ -631,8 +631,8 @@ TEST_F(TouchEdgeCaseTest, Tq019NonSquareDisplayScalesDragPositionAndDeltaSeparat
     EXPECT_EQ(sample.getGestureTypeProperty(), GestureType::FreeDrag);
     EXPECT_EQ(sample.getPositionProperty(), Vector2(600, 50));
     EXPECT_EQ(sample.getDeltaProperty(), Vector2(-100, 100));
-    EXPECT_EQ(sample.getPosition2Property(), Vector2::Zero);
-    EXPECT_EQ(sample.getDelta2Property(), Vector2::Zero);
+    EXPECT_EQ(sample.getPosition2Property(), Vector2::getZeroProperty());
+    EXPECT_EQ(sample.getDelta2Property(), Vector2::getZeroProperty());
     EXPECT_FALSE(TouchPanel::getIsGestureAvailableProperty());
 }
 

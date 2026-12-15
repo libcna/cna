@@ -678,8 +678,8 @@ TEST_F(GuideTest, AVisibleMessageBoxWithholdsTouchInputFromTheGame) {
     // A tap behind the overlay reaches neither the gesture queue nor the touch state.
     TouchPanel::EnqueueGesture(GestureSample(
         GestureType::Tap, System::TimeSpan::Zero,
-        Microsoft::Xna::Framework::Vector2(470.0f, 300.0f), Microsoft::Xna::Framework::Vector2::Zero,
-        Microsoft::Xna::Framework::Vector2::Zero, Microsoft::Xna::Framework::Vector2::Zero));
+        Microsoft::Xna::Framework::Vector2(470.0f, 300.0f), Microsoft::Xna::Framework::Vector2::getZeroProperty(),
+        Microsoft::Xna::Framework::Vector2::getZeroProperty(), Microsoft::Xna::Framework::Vector2::getZeroProperty()));
     EXPECT_FALSE(TouchPanel::getIsGestureAvailableProperty());
     EXPECT_EQ(0u, TouchPanel::GetState().getCountProperty());
 
@@ -688,8 +688,8 @@ TEST_F(GuideTest, AVisibleMessageBoxWithholdsTouchInputFromTheGame) {
     EXPECT_FALSE(TouchPanel::getInputSuppressedEXT());
     TouchPanel::EnqueueGesture(GestureSample(
         GestureType::Tap, System::TimeSpan::Zero,
-        Microsoft::Xna::Framework::Vector2(470.0f, 300.0f), Microsoft::Xna::Framework::Vector2::Zero,
-        Microsoft::Xna::Framework::Vector2::Zero, Microsoft::Xna::Framework::Vector2::Zero));
+        Microsoft::Xna::Framework::Vector2(470.0f, 300.0f), Microsoft::Xna::Framework::Vector2::getZeroProperty(),
+        Microsoft::Xna::Framework::Vector2::getZeroProperty(), Microsoft::Xna::Framework::Vector2::getZeroProperty()));
     EXPECT_TRUE(TouchPanel::getIsGestureAvailableProperty());
     (void)TouchPanel::ReadGesture();
     delete result;
@@ -707,8 +707,8 @@ TEST_F(GuideTest, ARaisedOverlayDiscardsGesturesAlreadyQueued) {
     TouchPanel::setInputSuppressedEXT(false);
     TouchPanel::EnqueueGesture(GestureSample(
         GestureType::Tap, System::TimeSpan::Zero,
-        Microsoft::Xna::Framework::Vector2(10.0f, 10.0f), Microsoft::Xna::Framework::Vector2::Zero,
-        Microsoft::Xna::Framework::Vector2::Zero, Microsoft::Xna::Framework::Vector2::Zero));
+        Microsoft::Xna::Framework::Vector2(10.0f, 10.0f), Microsoft::Xna::Framework::Vector2::getZeroProperty(),
+        Microsoft::Xna::Framework::Vector2::getZeroProperty(), Microsoft::Xna::Framework::Vector2::getZeroProperty()));
     ASSERT_TRUE(TouchPanel::getIsGestureAvailableProperty());
 
     System::IAsyncResult* result = Guide::BeginShowMessageBox(
@@ -1220,8 +1220,8 @@ TEST_F(GuideTest, TheClickThatAnswersAMessageBoxDoesNotAlsoReachTheGame) {
     // The button is still held: the rest of that click belongs to the overlay, not the game.
     EXPECT_TRUE(TouchPanel::getInputSuppressedEXT());
     TouchPanel::EnqueueGesture(GestureSample(
-        GestureType::Tap, System::TimeSpan::Zero, Vector2(10.0f, 10.0f), Vector2::Zero,
-        Vector2::Zero, Vector2::Zero));
+        GestureType::Tap, System::TimeSpan::Zero, Vector2(10.0f, 10.0f), Vector2::getZeroProperty(),
+        Vector2::getZeroProperty(), Vector2::getZeroProperty()));
     EXPECT_FALSE(TouchPanel::getIsGestureAvailableProperty());
 
     // Releasing it hands input back on the next frame the game pumps the overlay.
@@ -1229,8 +1229,8 @@ TEST_F(GuideTest, TheClickThatAnswersAMessageBoxDoesNotAlsoReachTheGame) {
     render();
     EXPECT_FALSE(TouchPanel::getInputSuppressedEXT());
     TouchPanel::EnqueueGesture(GestureSample(
-        GestureType::Tap, System::TimeSpan::Zero, Vector2(10.0f, 10.0f), Vector2::Zero,
-        Vector2::Zero, Vector2::Zero));
+        GestureType::Tap, System::TimeSpan::Zero, Vector2(10.0f, 10.0f), Vector2::getZeroProperty(),
+        Vector2::getZeroProperty(), Vector2::getZeroProperty()));
     EXPECT_TRUE(TouchPanel::getIsGestureAvailableProperty());
     (void)TouchPanel::ReadGesture();
 

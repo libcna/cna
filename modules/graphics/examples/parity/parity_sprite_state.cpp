@@ -126,16 +126,16 @@ protected:
                         nullptr, nullptr);
             // Pair 0: red at 0.9 first, blue at 0.1 second.
             batch.Draw(red, pairRect(column, 0, 0), std::optional<Rectangle>{}, Color::White, 0.0f,
-                       Vector2::Zero, SpriteEffects::None, 0.9f);
+                       Vector2::getZeroProperty(), SpriteEffects::None, 0.9f);
             batch.Draw(blue, pairRect(column, 0, 1), std::optional<Rectangle>{}, Color::White, 0.0f,
-                       Vector2::Zero, SpriteEffects::None, 0.1f);
+                       Vector2::getZeroProperty(), SpriteEffects::None, 0.1f);
             // Pair 1: the FRONT sprite is drawn first this time, so draw order and depth order
             // disagree the other way round -- see the header for why that is what separates
             // Deferred from BackToFront.
             batch.Draw(red, pairRect(column, 1, 0), std::optional<Rectangle>{}, Color::White, 0.0f,
-                       Vector2::Zero, SpriteEffects::None, 0.1f);
+                       Vector2::getZeroProperty(), SpriteEffects::None, 0.1f);
             batch.Draw(blue, pairRect(column, 1, 1), std::optional<Rectangle>{}, Color::White, 0.0f,
-                       Vector2::Zero, SpriteEffects::None, 0.9f);
+                       Vector2::getZeroProperty(), SpriteEffects::None, 0.9f);
             batch.End();
         }
 

@@ -102,7 +102,7 @@ namespace
             batch.Begin(SpriteSortMode::Deferred, &BlendState::Opaque, &SamplerState::PointClamp,
                 &state, &RasterizerState::CullNone, effect);
             batch.Draw(white, Rectangle(0, 0, 8, 8), std::nullopt, color, 0,
-                Vector2::Zero, SpriteEffects::None, z);
+                Vector2::getZeroProperty(), SpriteEffects::None, z);
             batch.End();
         }
 

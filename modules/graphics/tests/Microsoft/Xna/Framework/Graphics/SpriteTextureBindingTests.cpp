@@ -45,7 +45,7 @@ protected:
     void Draw(Texture2D& texture, float depth = 0.0f)
     {
         batch.Draw(texture, Rectangle(0, 0, 1, 1), std::nullopt, Color::White,
-                   0.0f, Vector2::Zero, SpriteEffects::None, depth);
+                   0.0f, Vector2::getZeroProperty(), SpriteEffects::None, depth);
     }
 };
 

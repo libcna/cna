@@ -101,7 +101,7 @@ public:
         device.Clear(Color(0, 0, 0, 255));
         batch.Begin(SpriteSortMode::Deferred, BlendState::Opaque, &pointClamp, nullptr, nullptr);
         batch.Draw(atlas, Rectangle(0, 0, 64, 64), Rectangle(0, 0, 2, 2), Color::White, 0.0f,
-                   Vector2::Zero, SpriteEffects::FlipHorizontally, 0.0f);
+                   Vector2::getZeroProperty(), SpriteEffects::FlipHorizontally, 0.0f);
         batch.End();
         ExpectPixel("flipped horizontally: green is now on the left", Rectangle(16, 16, 1, 1),
                     Color(0, 255, 0, 255), 2);

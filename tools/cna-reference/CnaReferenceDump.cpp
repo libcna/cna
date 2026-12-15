@@ -789,7 +789,7 @@ namespace
         const float maximum = std::numeric_limits<float>::max();
         const float tiny = std::numeric_limits<float>::denorm_min();
         JsonWriter cases;
-        cases.Add("zero", EdgeVectorCase(Vector2::Zero, Vector2(0, -0.0f)))
+        cases.Add("zero", EdgeVectorCase(Vector2::getZeroProperty(), Vector2(0, -0.0f)))
             .Add("signedZero", EdgeVectorCase(Vector2(-0.0f, 0), Vector2(2, -2)))
             .Add("boundaries", EdgeVectorCase(Vector2(-2, 2), Vector2(-1, 1)))
             .Add("outside", EdgeVectorCase(Vector2(-2.125f, 2.125f), Vector2(0, -0.0f)))
@@ -806,7 +806,7 @@ namespace
             cases.Add("seeded" + std::to_string(i), EdgeVectorCase(Vector2(x, y), Vector2(dx, dy)));
         }
         JsonWriter magnitudes;
-        const Vector2 inputs[] = {Vector2::Zero, Vector2(3, 4), Vector2(1e20f, 0),
+        const Vector2 inputs[] = {Vector2::getZeroProperty(), Vector2(3, 4), Vector2(1e20f, 0),
             Vector2(1e-30f, 0), Vector2(inf, 0), Vector2(nan, 0)};
         const char* names[] = {"zero", "threeFour", "large", "tiny", "infinity", "nan"};
         for (int i = 0; i < 6; ++i)
@@ -828,8 +828,8 @@ namespace
         output.Add("seed", static_cast<double>(EdgeSeed)).Add("arithmetic", cases)
             .Add("magnitude", magnitudes).Add("format", a.ToString())
             .Add("unequalEquals", a.Equals(b)).Add("unequalOperator", a == b).Add("unequalNotOperator", a != b)
-            .Add("signedZeroEquals", Vector2(-0.0f, 0).Equals(Vector2::Zero))
-            .Add("signedZeroHashEqual", Vector2(-0.0f, 0).GetHashCode() == Vector2::Zero.GetHashCode());
+            .Add("signedZeroEquals", Vector2(-0.0f, 0).Equals(Vector2::getZeroProperty()))
+            .Add("signedZeroHashEqual", Vector2(-0.0f, 0).GetHashCode() == Vector2::getZeroProperty().GetHashCode());
         return output;
     }
 

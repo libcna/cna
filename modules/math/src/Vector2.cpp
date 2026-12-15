@@ -9,6 +9,7 @@
 #include <sstream>
 #include <stdexcept>
 
+#include "Microsoft/Xna/Framework/MathHelper.hpp"
 #include "Microsoft/Xna/Framework/Matrix.hpp"
 #include "Microsoft/Xna/Framework/Quaternion.hpp"
 #include "System/ArgumentException.hpp"
@@ -40,13 +41,6 @@ namespace Microsoft::Xna::Framework
             // XNA Refresh Vector2.Lerp, value IL_0000-0041, out IL_0000-0038:
             // preserve expression range until the Single component store.
             return static_cast<float>(static_cast<double>(value1) + ((static_cast<double>(value2) - static_cast<double>(value1)) * amount));
-        }
-
-        float BarycentricScalar(float value1, float value2, float value3, float amount1, float amount2)
-        {
-            // XNA Refresh Vector2.Barycentric, value IL_0000-0067, out IL_0000-005c:
-            // preserve expression range until the Single component store.
-            return static_cast<float>(static_cast<double>(value1) + ((static_cast<double>(value2) - static_cast<double>(value1)) * amount1) + ((static_cast<double>(value3) - static_cast<double>(value1)) * amount2));
         }
 
         float CatmullRomScalar(float value1, float value2, float value3, float value4, float amount)
@@ -114,12 +108,21 @@ namespace Microsoft::Xna::Framework
     constinit const Vector2 Vector2::UnitX(1.0f, 0.0f);
     constinit const Vector2 Vector2::UnitY(0.0f, 1.0f);
 
-    Vector2::Vector2() : X(0.0f), Y(0.0f)
+    Vector2 Vector2::getZeroProperty() noexcept
     {
+        return Zero;
     }
-
-    Vector2::Vector2(float value) : X(value), Y(value)
+    Vector2 Vector2::getOneProperty() noexcept
     {
+        return One;
+    }
+    Vector2 Vector2::getUnitXProperty() noexcept
+    {
+        return UnitX;
+    }
+    Vector2 Vector2::getUnitYProperty() noexcept
+    {
+        return UnitY;
     }
 
     bool Vector2::Equals(const std::any& obj) const
@@ -184,8 +187,8 @@ namespace Microsoft::Xna::Framework
 
     Vector2 Vector2::Barycentric(Vector2 value1, Vector2 value2, Vector2 value3, float amount1, float amount2)
     {
-        return Vector2(BarycentricScalar(value1.X, value2.X, value3.X, amount1, amount2),
-                       BarycentricScalar(value1.Y, value2.Y, value3.Y, amount1, amount2));
+        return {MathHelper::Barycentric(value1.X, value2.X, value3.X, amount1, amount2),
+                       MathHelper::Barycentric(value1.Y, value2.Y, value3.Y, amount1, amount2)};
     }
 
     void Vector2::Barycentric(const Vector2& value1, const Vector2& value2, const Vector2& value3, float amount1,
