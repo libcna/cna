@@ -76,6 +76,10 @@ Direct3D 12/Metal qualification.
   `PbrEffect` accepts records without a tangent and feeds the neutral tangent input.
 - **`SkinnedEffect`'s bone palette is an RGBA32F texture**, not a vertex storage buffer, because
   D3D12 rejected the storage-buffer pipeline (`SDLGPU-103`).
+- **Direct3D 12 is offered only with Shader Model 6.** SDL accepts a device without it because CNA
+  can supply DXBC, but SDL's own blit shaders are DXIL only, and presenting through the proxy then
+  dereferences a null pipeline. `DeviceShaderFormatsEXT()` withholds DXBC and DXIL there, so SDL
+  takes Vulkan or refuses.
 - **Sampler LOD bias is applied in the shaders.** SDL documents the native `mip_lod_bias` as a
   no-op on Metal, so stock shaders apply each slot's captured bias, and compiled effects have
   their combined-sampler SPIR-V rewritten (`SpirvSamplerLodBias`, `SDLGPU-121`/`122`). A zero bias

@@ -963,7 +963,8 @@ namespace CNA::Internal::Renderers::DirectX9
                 "SetVertexDeclaration");
 
         D3D9VertexStreamsEXT streamScope(*this, fallback, params, caps_.MaxStreams);
-        streamScope.Bind(nullptr, FirstInstanceStream(params) ? instanceCount : 0);
+        const INT baseVertex = streamScope.Bind(
+            nullptr, FirstInstanceStream(params) ? instanceCount : 0, params.baseVertex);
 
         const auto bindSamplers = [&](const MOJOSHADER_parseData* parseData, bool vertexStage)
         {
@@ -1043,7 +1044,7 @@ namespace CNA::Internal::Renderers::DirectX9
                 const int availableVertices = params.numVertices > 0 ? params.numVertices : std::max(
                     0, fallbackBuffer.GetVertexCount() - std::max(0, params.baseVertex));
                 CheckHr(device_->DrawIndexedPrimitive(
-                            ToD3D9Topology(primitive), static_cast<INT>(params.baseVertex), static_cast<UINT>(params.minVertexIndex),
+                            ToD3D9Topology(primitive), baseVertex, static_cast<UINT>(params.minVertexIndex),
                             static_cast<UINT>(availableVertices),
                             static_cast<UINT>(params.startIndex),
                             static_cast<UINT>(primitiveCount)),

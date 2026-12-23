@@ -9,6 +9,7 @@
 
 namespace
 {
+    using CNA::Internal::Renderers::SdlGpu::DeviceShaderFormatsEXT;
     using CNA::Internal::Renderers::SdlGpu::SdlGpuShaderCreationRouteEXT;
     using CNA::Internal::Renderers::SdlGpu::SelectSdlGpuShaderCreationRouteEXT;
 }
@@ -57,6 +58,15 @@ TEST(SdlGpuShaderCrossTest, DisjointNativeAndCompilerFormatsAreRejected)
         SelectSdlGpuShaderCreationRouteEXT(
             SDL_GPU_SHADERFORMAT_MSL, static_cast<SDL_GPUShaderFormat>(0)),
         SdlGpuShaderCreationRouteEXT::Unsupported);
+}
+
+TEST(SdlGpuShaderCrossTest, Direct3D12WithoutShaderModel6IsNotOffered)
+{
+    const auto every = SDL_GPU_SHADERFORMAT_SPIRV | SDL_GPU_SHADERFORMAT_DXBC |
+                       SDL_GPU_SHADERFORMAT_DXIL | SDL_GPU_SHADERFORMAT_MSL;
+    EXPECT_EQ(DeviceShaderFormatsEXT(every, true), every);
+    EXPECT_EQ(DeviceShaderFormatsEXT(every, false),
+              SDL_GPU_SHADERFORMAT_SPIRV | SDL_GPU_SHADERFORMAT_MSL);
 }
 
 TEST(SdlGpuShaderCrossTest, TestOverrideExercisesCompilerOnlyWhenItCanServeTheDevice)

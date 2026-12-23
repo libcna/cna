@@ -188,6 +188,27 @@ namespace CNA::Internal::Renderers::DirectX9
                 "D3D9 rendering is blocked because a prior checked state or target operation "
                 "failed; reapply the affected complete state or render target transition first");
         }
+        BeginSceneEXT();
+    }
+
+    void DirectX9Renderer::BeginSceneEXT() const
+    {
+        if (sceneOpen_) return;
+        const HRESULT hr = device_->BeginScene();
+        // A device lost since the last poll: draws are no-ops until recovery, as they are natively.
+        if (hr == D3DERR_DEVICELOST || hr == D3DERR_DEVICENOTRESET) return;
+        if (FAILED(hr))
+            throw std::runtime_error("D3D9 BeginScene failed, hr=" + FormatHr(hr));
+        sceneOpen_ = true;
+    }
+
+    void DirectX9Renderer::EndSceneEXT()
+    {
+        if (!sceneOpen_) return;
+        sceneOpen_ = false;
+        const HRESULT hr = device_->EndScene();
+        if (FAILED(hr) && hr != D3DERR_DEVICELOST && hr != D3DERR_DEVICENOTRESET)
+            CNA::Logger::Warn("D3D9 EndScene failed, hr=" + FormatHr(hr), CNA::LogCategory::RENDER);
     }
 
     void DirectX9Renderer::InjectNextNativeFailureEXT(D3D9NativeOperationEXT operation,
@@ -429,6 +450,7 @@ namespace CNA::Internal::Renderers::DirectX9
     HRESULT DirectX9Renderer::ResetDeviceWithPresentationFallbackEXT(
         D3DPRESENT_PARAMETERS& parameters)
     {
+        EndSceneEXT();
         HRESULT hr = device_->Reset(&parameters);
         if (SUCCEEDED(hr) || parameters.Windowed || !isFullScreen_)
             return hr;
@@ -898,16 +920,9 @@ namespace CNA::Internal::Renderers::DirectX9
             const float bottom = static_cast<float>(desc.Height) - 0.5f;
             const float quad[][4]{{-0.5f,-0.5f,0,1}, {right,-0.5f,0,1},
                                   {-0.5f,bottom,0,1}, {right,bottom,0,1}};
+            // The caller's EnsureRenderReadyEXT() has the scene open.
             if (SUCCEEDED(hr))
-            {
-                hr = device->BeginScene();
-                if (SUCCEEDED(hr))
-                {
-                    hr = device->DrawPrimitiveUP(D3DPT_TRIANGLESTRIP, 2, quad, sizeof(quad[0]));
-                    const HRESULT end = device->EndScene();
-                    if (SUCCEEDED(hr)) hr = end;
-                }
-            }
+                hr = device->DrawPrimitiveUP(D3DPT_TRIANGLESTRIP, 2, quad, sizeof(quad[0]));
             const HRESULT restored = saved->Apply();
             if (FAILED(hr) || FAILED(restored))
                 throw std::runtime_error("D3D9 float clear failed, hr=" +
@@ -955,6 +970,7 @@ namespace CNA::Internal::Renderers::DirectX9
         EnsureDeviceSize();
         if (deviceLost_) return;
 
+        EndSceneEXT();
         HRESULT hr = device_->Present(nullptr, nullptr, nullptr, nullptr);
         if (hr == D3DERR_DEVICELOST)
         {
@@ -975,6 +991,7 @@ namespace CNA::Internal::Renderers::DirectX9
         }
         EnsureDeviceSize();
         if (deviceLost_) return true;
+        EndSceneEXT();
 
         D3DPRESENT_PARAMETERS parameters=BuildPresentParameters();
         if (!parameters.Windowed) return false;
@@ -1392,7 +1409,9 @@ namespace CNA::Internal::Renderers::DirectX9
         if (surfaceFormat != 0 && (surfaceFormat < 13 || surfaceFormat > 19))
             return RendererFormatVerdict::Unsupported;
         return IsRenderTargetFormatSupportedByHardwareEXT(
-            SurfaceFormatToD3D9(surfaceFormat), D3DRTYPE_TEXTURE, surfaceFormat == 19)
+            ResolveStorageFormatEXT(d3d9_.Get(), surfaceFormat, D3DUSAGE_RENDERTARGET,
+                                    D3DRTYPE_TEXTURE).format,
+            D3DRTYPE_TEXTURE, surfaceFormat == 19)
             ? RendererFormatVerdict::Supported : RendererFormatVerdict::Unsupported;
     }
 
@@ -1402,7 +1421,9 @@ namespace CNA::Internal::Renderers::DirectX9
             (surfaceFormat != 0 && (surfaceFormat < 13 || surfaceFormat > 19)))
             return RendererFormatVerdict::Unsupported;
         return IsRenderTargetFormatSupportedByHardwareEXT(
-            SurfaceFormatToD3D9(surfaceFormat), D3DRTYPE_CUBETEXTURE, surfaceFormat == 19)
+            ResolveStorageFormatEXT(d3d9_.Get(), surfaceFormat, D3DUSAGE_RENDERTARGET,
+                                    D3DRTYPE_CUBETEXTURE).format,
+            D3DRTYPE_CUBETEXTURE, surfaceFormat == 19)
             ? RendererFormatVerdict::Supported : RendererFormatVerdict::Unsupported;
     }
 
@@ -1450,7 +1471,8 @@ namespace CNA::Internal::Renderers::DirectX9
             return RendererFormatVerdict::Unsupported;
         }
 
-        const D3DFORMAT nativeFormat = SurfaceFormatToD3D9(surfaceFormat);
+        const D3DFORMAT nativeFormat =
+            ResolveStorageFormatEXT(d3d9_.Get(), surfaceFormat, 0, D3DRTYPE_TEXTURE).format;
         if (nativeFormat == D3DFMT_UNKNOWN)
             return RendererFormatVerdict::Unsupported;
 
@@ -1508,7 +1530,8 @@ namespace CNA::Internal::Renderers::DirectX9
                 return RendererFormatVerdict::Unsupported;
         }
 
-        const D3DFORMAT nativeFormat = SurfaceFormatToD3D9(surfaceFormat);
+        const D3DFORMAT nativeFormat =
+            ResolveStorageFormatEXT(d3d9_.Get(), surfaceFormat, 0, D3DRTYPE_CUBETEXTURE).format;
         D3DDISPLAYMODE mode{};
         if (nativeFormat == D3DFMT_UNKNOWN ||
             FAILED(d3d9_->GetAdapterDisplayMode(D3DADAPTER_DEFAULT, &mode)))
@@ -1550,7 +1573,8 @@ namespace CNA::Internal::Renderers::DirectX9
                 return RendererFormatVerdict::Unsupported;
         }
 
-        const D3DFORMAT nativeFormat = SurfaceFormatToD3D9(surfaceFormat);
+        const D3DFORMAT nativeFormat =
+            ResolveStorageFormatEXT(d3d9_.Get(), surfaceFormat, 0, D3DRTYPE_VOLUMETEXTURE).format;
         D3DDISPLAYMODE mode{};
         if (nativeFormat == D3DFMT_UNKNOWN ||
             FAILED(d3d9_->GetAdapterDisplayMode(D3DADAPTER_DEFAULT, &mode)))

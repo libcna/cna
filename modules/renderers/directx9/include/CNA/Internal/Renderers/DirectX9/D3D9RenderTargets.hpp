@@ -31,6 +31,7 @@
 
 #include "CNA/Internal/Renderers/Common/IGraphicsRenderer.hpp"
 #include "D3D9DefaultPoolResourceEXT.hpp"
+#include "D3D9ProfileCapabilities.hpp"
 
 #include <d3d9.h>
 #include <wrl/client.h>
@@ -189,7 +190,7 @@ namespace CNA::Internal::Renderers::DirectX9
         int height_ = 0;
         int levelCount_ = 1;
         int surfaceFormat_ = 0;
-        D3DFORMAT nativeFormat_ = D3DFMT_A8B8G8R8;
+        D3D9StorageFormatEXT storage_{};
         int bytesPerTexel_ = 4;
         int depthFormatOrdinal_ = 0;
         bool hasDepth_ = false;
@@ -328,7 +329,7 @@ namespace CNA::Internal::Renderers::DirectX9
         int size_ = 0;
         int levelCount_ = 1;
         int surfaceFormat_ = 0;
-        D3DFORMAT nativeFormat_ = D3DFMT_A8B8G8R8;
+        D3D9StorageFormatEXT storage_{};
         int bytesPerTexel_ = 4;
         int depthFormatOrdinal_ = 0;
         bool hasDepth_ = false;

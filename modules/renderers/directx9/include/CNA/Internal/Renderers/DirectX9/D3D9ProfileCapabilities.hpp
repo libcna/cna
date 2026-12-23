@@ -24,8 +24,56 @@
 
 #include <d3d9.h>
 
+#include <cstddef>
+#include <cstdint>
+
 namespace CNA::Internal::Renderers::DirectX9
 {
+    /** @brief The native format a SurfaceFormat is stored in, and how its bytes relate to XNA's. */
+    struct D3D9StorageFormatEXT
+    {
+        /** @brief Format to create the resource (and its staging surfaces) with. */
+        D3DFORMAT format = D3DFMT_UNKNOWN;
+        /** @brief Whether red and blue trade places between XNA's byte order and the storage. */
+        bool swapRedBlue = false;
+    };
+
+    /**
+     * @brief Chooses the native storage of a SurfaceFormat on the default adapter.
+     *
+     * Direct3D 9 does not guarantee D3DFMT_A8B8G8R8, SurfaceFormat::Color's own byte order, and
+     * some drivers (VirtualBox's among them) refuse it. Color is then stored as D3DFMT_A8R8G8B8,
+     * which shaders and render states see identically; only CPU transfers have to swap red and
+     * blue. Every other format is SurfaceFormatToD3D9()'s, as is Color when neither is supported,
+     * so that creation reports the failure. CNA_DEBUG_D3D9_NO_A8B8G8R8=1 pretends the driver
+     * refuses A8B8G8R8.
+     * @param d3d9 Interface to ask.
+     * @param surfaceFormat XNA SurfaceFormat ordinal.
+     * @param usage D3DUSAGE_* flags of the resource (0 or D3DUSAGE_RENDERTARGET).
+     * @param resourceType Resource kind; support differs between them.
+     * @return The native format and the transfer rule that goes with it.
+     */
+    D3D9StorageFormatEXT ResolveStorageFormatEXT(
+        IDirect3D9* d3d9, int surfaceFormat, DWORD usage, D3DRESOURCETYPE resourceType);
+
+    /** @brief ResolveStorageFormatEXT() for the interface that created `device`. */
+    D3D9StorageFormatEXT ResolveStorageFormatEXT(
+        IDirect3DDevice9* device, int surfaceFormat, DWORD usage, D3DRESOURCETYPE resourceType);
+
+    /** @brief ResolveStorageFormatEXT() before any device or interface exists. */
+    D3D9StorageFormatEXT ResolveStorageFormatEXT(
+        int surfaceFormat, DWORD usage, D3DRESOURCETYPE resourceType);
+
+    /**
+     * @brief Copies one row between XNA's byte order and the storage; the swap is its own inverse.
+     * @param destination First byte to write.
+     * @param source First byte to read; must not overlap the destination.
+     * @param bytes Row length in bytes, a multiple of four when swapping.
+     * @param swapRedBlue D3D9StorageFormatEXT::swapRedBlue of the resource.
+     */
+    void CopyStorageRowEXT(std::uint8_t* destination, const std::uint8_t* source,
+                           std::size_t bytes, bool swapRedBlue);
+
     /**
      * @brief Queries the real D3DCAPS9 of the default adapter's HAL device type, WITHOUT
      * creating a live IDirect3DDevice9. IDirect3D9::GetDeviceCaps() is a genuine, lightweight,

@@ -79,6 +79,19 @@ cmake --build cmake-build-mingw --parallel 8
   `HalfVector2`/`HalfVector4`/`HdrBlendable` (the last also requires post-pixel-shader blending).
   Float attachments clear with raw float values and keep float mips
   (`DirectX9FloatRenderTargetTests.cpp`).
+- **One native scene per frame**: Microsoft's runtime fails draws outside
+  `BeginScene()`/`EndScene()`, and neither Wine nor DXVK reports the omission.
+  `EnsureRenderReadyEXT()`, which every draw and clear calls, opens the scene; `Present()` and
+  `Reset()` close it. A pass under Wine alone is no proof that something draws on Windows.
+- **Instanced draws pass `BaseVertexIndex` 0**: VirtualBox's Windows driver applies it to the
+  instance streams too until a draw without one has run with the same shader (seen in plain
+  Direct3D 9). `D3D9VertexStreamsEXT::Bind()` adds it to the per-vertex stream offsets instead,
+  which selects the same vertices.
+- **`Color` without `D3DFMT_A8B8G8R8`**: Direct3D 9 does not guarantee that format, and
+  VirtualBox's Windows driver refuses it. `ResolveStorageFormatEXT()` asks `CheckDeviceFormat` for
+  each resource kind and otherwise stores `Color` as `D3DFMT_A8R8G8B8`, exchanging red and blue in
+  every CPU transfer; shaders see no difference. `CNA_DEBUG_D3D9_NO_A8B8G8R8=1` forces this on any
+  driver, and `DirectX9_ColorStorage` runs both ways.
 
 ## What's not (yet)
 

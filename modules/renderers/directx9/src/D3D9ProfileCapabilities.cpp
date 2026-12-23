@@ -1,12 +1,79 @@
 // SPDX-License-Identifier: MS-PL
 #include "CNA/Internal/Renderers/Common/RenderTargetSamplePolicy.hpp"
 #include "CNA/Internal/Renderers/DirectX9/D3D9ProfileCapabilities.hpp"
+#include "CNA/Internal/Renderers/DirectX9/D3D9FormatMapping.hpp"
 
 #include <wrl/client.h>
+
+#include <cstdlib>
+#include <cstring>
 
 namespace CNA::Internal::Renderers::DirectX9
 {
     using Microsoft::WRL::ComPtr;
+
+    namespace
+    {
+        /// Read on every call, not cached: a test turns it on and off within one process.
+        bool PretendNoA8B8G8R8()
+        {
+            const char* value = std::getenv("CNA_DEBUG_D3D9_NO_A8B8G8R8");
+            return value != nullptr && std::strcmp(value, "1") == 0;
+        }
+    }
+
+    D3D9StorageFormatEXT ResolveStorageFormatEXT(
+        IDirect3D9* d3d9, int surfaceFormat, DWORD usage, D3DRESOURCETYPE resourceType)
+    {
+        const D3D9StorageFormatEXT natural{SurfaceFormatToD3D9(surfaceFormat), false};
+        if (natural.format != D3DFMT_A8B8G8R8 || d3d9 == nullptr)
+            return natural;
+
+        D3DDISPLAYMODE mode{};
+        if (FAILED(d3d9->GetAdapterDisplayMode(D3DADAPTER_DEFAULT, &mode)))
+            return natural;
+        const auto supported = [&](D3DFORMAT format) {
+            return SUCCEEDED(d3d9->CheckDeviceFormat(
+                D3DADAPTER_DEFAULT, D3DDEVTYPE_HAL, mode.Format, usage, resourceType, format));
+        };
+        if (!PretendNoA8B8G8R8() && supported(D3DFMT_A8B8G8R8))
+            return natural;
+        return supported(D3DFMT_A8R8G8B8) ? D3D9StorageFormatEXT{D3DFMT_A8R8G8B8, true} : natural;
+    }
+
+    D3D9StorageFormatEXT ResolveStorageFormatEXT(
+        IDirect3DDevice9* device, int surfaceFormat, DWORD usage, D3DRESOURCETYPE resourceType)
+    {
+        ComPtr<IDirect3D9> d3d9;
+        if (device != nullptr)
+            device->GetDirect3D(d3d9.GetAddressOf());
+        return ResolveStorageFormatEXT(d3d9.Get(), surfaceFormat, usage, resourceType);
+    }
+
+    D3D9StorageFormatEXT ResolveStorageFormatEXT(
+        int surfaceFormat, DWORD usage, D3DRESOURCETYPE resourceType)
+    {
+        ComPtr<IDirect3D9> d3d9;
+        d3d9.Attach(Direct3DCreate9(D3D_SDK_VERSION));
+        return ResolveStorageFormatEXT(d3d9.Get(), surfaceFormat, usage, resourceType);
+    }
+
+    void CopyStorageRowEXT(std::uint8_t* destination, const std::uint8_t* source,
+                           std::size_t bytes, bool swapRedBlue)
+    {
+        if (!swapRedBlue)
+        {
+            std::memcpy(destination, source, bytes);
+            return;
+        }
+        for (std::size_t at = 0; at + 4 <= bytes; at += 4)
+        {
+            destination[at + 0] = source[at + 2];
+            destination[at + 1] = source[at + 1];
+            destination[at + 2] = source[at + 0];
+            destination[at + 3] = source[at + 3];
+        }
+    }
 
     D3DCAPS9 QueryAdapterCapsEXT()
     {

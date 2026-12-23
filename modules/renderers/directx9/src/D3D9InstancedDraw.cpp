@@ -54,6 +54,25 @@ namespace CNA::Internal::Renderers::DirectX9
             std::snprintf(buf, sizeof(buf), "0x%08lX", static_cast<unsigned long>(hr));
             return buf;
         }
+
+        // GpuDrawParams::vertexColorEnabled is true by default, also for renderer-level geometry
+        // of bare positions: no declaration, and a stride with no room for a colour after them.
+        // There is no COLOR0 to multiply then. Declared buffers, which the public API always
+        // makes, still go to the stock effect, which refuses a colour that is not there.
+        bool HasOnlyUndeclaredPositions(const GpuDrawParams& params)
+        {
+            constexpr int positionBytes = 3 * sizeof(float);
+            for (int i = 0; i < params.vertexStreamCount; ++i)
+            {
+                const auto& stream = params.vertexStreams[i];
+                if (stream.instanceFrequency > 0) continue;
+                const auto* buffer = dynamic_cast<const D3D9VertexBufferRenderer*>(stream.buffer);
+                if (!buffer || stream.strideInBytes != positionBytes ||
+                    !buffer->GetDeclarationEXT().GetElements().empty())
+                    return false;
+            }
+            return true;
+        }
     }
 
     void DirectX9Renderer::DrawInstancedPrimitivesEx(
@@ -85,7 +104,8 @@ namespace CNA::Internal::Renderers::DirectX9
         }
 #endif
         D3D9VertexStreamsEXT streamScope(*this, vb, params, caps_.MaxStreams);
-        if (params.skinned || params.pbr || params.vertexColorEnabled)
+        if (params.skinned || params.pbr ||
+            (params.vertexColorEnabled && !HasOnlyUndeclaredPositions(params)))
         {
             // CNAEXT matrix instancing: XNA stock shaders have no instance attributes. Apply
             // each authored world matrix through the real stock/PBR draw so vertex colours,
@@ -183,12 +203,13 @@ namespace CNA::Internal::Renderers::DirectX9
         device_->SetVertexShaderConstantF(0, vpRegs, 4);
         device_->SetVertexShaderConstantF(4, params.diffuseColor, 1);
 
-        streamScope.Bind(GetOrCreateStreamDeclarationEXT(vb, params, true), instanceCount);
+        const INT baseVertex = streamScope.Bind(
+            GetOrCreateStreamDeclarationEXT(vb, params, true), instanceCount, params.baseVertex);
         device_->SetIndices(d3dIb.GetBufferEXT());
 
         // BaseVertex/startIndex address geometry only. The binding scope applies every
-        // independent stream offset; native instance frequencies never add baseVertex to matrices.
-        device_->DrawIndexedPrimitive(ToD3D9Topology(primitive), static_cast<INT>(params.baseVertex), static_cast<UINT>(params.minVertexIndex),
+        // independent stream offset, and baseVertex with them; it never reaches the matrices.
+        device_->DrawIndexedPrimitive(ToD3D9Topology(primitive), baseVertex, static_cast<UINT>(params.minVertexIndex),
                                       static_cast<UINT>(params.numVertices > 0 ? params.numVertices :
                                               d3dVb.GetVertexCount() - params.baseVertex),
                                       static_cast<UINT>(params.startIndex), static_cast<UINT>(primitiveCount));

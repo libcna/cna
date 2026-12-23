@@ -1,13 +1,12 @@
 // SPDX-License-Identifier: MS-PL
 #include "CNA/Internal/Renderers/DirectX9/D3D9Textures.hpp"
 #include "CNA/Internal/Graphics/SurfaceFormatDecoder.hpp"
-#include "CNA/Internal/Renderers/DirectX9/D3D9FormatMapping.hpp"
+#include "CNA/Internal/Renderers/DirectX9/D3D9ProfileCapabilities.hpp"
 
 #include "Microsoft/Xna/Framework/Graphics/SurfaceFormat.hpp"
 
 #include <algorithm>
 #include <cstdio>
-#include <cstring>
 #include <stdexcept>
 
 namespace CNA::Internal::Renderers::DirectX9
@@ -72,7 +71,9 @@ namespace CNA::Internal::Renderers::DirectX9
         , mipLevels_(data.mipLevels > 0 ? data.mipLevels : 1)
         , surfaceFormat_(data.surfaceFormat)
     {
-        const D3DFORMAT nativeFormat = SurfaceFormatToD3D9(surfaceFormat_);
+        const auto [nativeFormat, swapRedBlue] =
+            ResolveStorageFormatEXT(device_.Get(), surfaceFormat_, 0, D3DRTYPE_TEXTURE);
+        swapRedBlue_ = swapRedBlue;
         if (nativeFormat == D3DFMT_UNKNOWN)
             throw std::runtime_error(
                 "D3D9TextureRenderer: requested SurfaceFormat has no D3D9 mapping");
@@ -101,9 +102,9 @@ namespace CNA::Internal::Renderers::DirectX9
         auto* dst = static_cast<uint8_t*>(locked.pBits);
         for (int row = 0; row < rows; ++row)
         {
-            std::memcpy(dst + static_cast<std::size_t>(row) * locked.Pitch,
-                        rgba + static_cast<std::size_t>(row) * sourceRowBytes,
-                        copyBytes);
+            CopyStorageRowEXT(dst + static_cast<std::size_t>(row) * locked.Pitch,
+                              rgba + static_cast<std::size_t>(row) * sourceRowBytes,
+                              copyBytes, swapRedBlue_);
         }
         texture_->UnlockRect(0);
     }
@@ -122,8 +123,8 @@ namespace CNA::Internal::Renderers::DirectX9
         const int rows = StorageRows(surfaceFormat_, levelH);
         for (int row = 0; row < rows; ++row)
         {
-            std::memcpy(dst + static_cast<std::size_t>(row) * locked.Pitch,
-                        rgba + static_cast<std::size_t>(row) * rowBytes, rowBytes);
+            CopyStorageRowEXT(dst + static_cast<std::size_t>(row) * locked.Pitch,
+                              rgba + static_cast<std::size_t>(row) * rowBytes, rowBytes, swapRedBlue_);
         }
         texture_->UnlockRect(static_cast<UINT>(level));
     }
@@ -138,7 +139,9 @@ namespace CNA::Internal::Renderers::DirectX9
         , size_(size), mipLevels_(mipMap ? CalculateMipLevels(size, size) : 1)
         , surfaceFormat_(surfaceFormat)
     {
-        const D3DFORMAT nativeFormat = SurfaceFormatToD3D9(surfaceFormat_);
+        const auto [nativeFormat, swapRedBlue] =
+            ResolveStorageFormatEXT(device_.Get(), surfaceFormat_, 0, D3DRTYPE_CUBETEXTURE);
+        swapRedBlue_ = swapRedBlue;
         if (nativeFormat == D3DFMT_UNKNOWN)
             throw std::runtime_error(
                 "D3D9TextureCubeRenderer: requested SurfaceFormat has no D3D9 mapping");
@@ -174,8 +177,8 @@ namespace CNA::Internal::Renderers::DirectX9
         auto* dst = static_cast<uint8_t*>(locked.pBits);
         for (int row = 0; row < rows; ++row)
         {
-            std::memcpy(dst + static_cast<std::size_t>(row) * locked.Pitch,
-                        src + static_cast<std::size_t>(row) * rowBytes, rowBytes);
+            CopyStorageRowEXT(dst + static_cast<std::size_t>(row) * locked.Pitch,
+                              src + static_cast<std::size_t>(row) * rowBytes, rowBytes, swapRedBlue_);
         }
         texture_->UnlockRect(static_cast<D3DCUBEMAP_FACES>(face), static_cast<UINT>(level));
         return true;
@@ -207,8 +210,8 @@ namespace CNA::Internal::Renderers::DirectX9
         const auto* src = static_cast<const uint8_t*>(locked.pBits);
         for (int row = 0; row < rows; ++row)
         {
-            std::memcpy(dst + static_cast<std::size_t>(row) * rowBytes,
-                        src + static_cast<std::size_t>(row) * locked.Pitch, rowBytes);
+            CopyStorageRowEXT(dst + static_cast<std::size_t>(row) * rowBytes,
+                              src + static_cast<std::size_t>(row) * locked.Pitch, rowBytes, swapRedBlue_);
         }
         texture_->UnlockRect(static_cast<D3DCUBEMAP_FACES>(face), static_cast<UINT>(level));
         return true;
@@ -225,7 +228,9 @@ namespace CNA::Internal::Renderers::DirectX9
         , mipLevels_(mipMap ? CalculateMipLevels(std::max(w, std::max(h, depth)), 1) : 1)
         , surfaceFormat_(surfaceFormat)
     {
-        const D3DFORMAT nativeFormat = SurfaceFormatToD3D9(surfaceFormat_);
+        const auto [nativeFormat, swapRedBlue] =
+            ResolveStorageFormatEXT(device_.Get(), surfaceFormat_, 0, D3DRTYPE_VOLUMETEXTURE);
+        swapRedBlue_ = swapRedBlue;
         if (nativeFormat == D3DFMT_UNKNOWN)
             throw std::runtime_error(
                 "D3D9Texture3DRenderer: requested SurfaceFormat has no D3D9 mapping");
@@ -277,7 +282,7 @@ namespace CNA::Internal::Renderers::DirectX9
                 uint8_t* dstRow = dst
                     + static_cast<std::size_t>(slice) * locked.SlicePitch
                     + static_cast<std::size_t>(row) * locked.RowPitch;
-                std::memcpy(dstRow, srcRow, rowBytes);
+                CopyStorageRowEXT(dstRow, srcRow, rowBytes, swapRedBlue_);
             }
         }
         texture_->UnlockBox(static_cast<UINT>(level));
@@ -324,7 +329,7 @@ namespace CNA::Internal::Renderers::DirectX9
                     + static_cast<std::size_t>(row) * locked.RowPitch;
                 uint8_t* dstRow = dst
                     + (static_cast<std::size_t>(slice) * static_cast<std::size_t>(h) + row) * rowBytes;
-                std::memcpy(dstRow, srcRow, rowBytes);
+                CopyStorageRowEXT(dstRow, srcRow, rowBytes, swapRedBlue_);
             }
         }
         texture_->UnlockBox(static_cast<UINT>(level));

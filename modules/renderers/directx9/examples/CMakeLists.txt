@@ -136,6 +136,12 @@ if(CNA_BUILD_TESTS AND CNA_GRAPHICS_RENDERER STREQUAL "DIRECTX9")
         COMMAND ${_directx9_multistream_cmd} --gtest_filter=DirectX9MultiStream.*
         TIMEOUT 180 LABELS "DIRECTX9;Conformance")
 
+    # SurfaceFormat::Color on a driver with A8B8G8R8 and, forced, on one without it.
+    cna_directx9_ctest_command(_directx9_color_storage_cmd CnaRendererTests)
+    cna_register_renderer_test(NAME DirectX9_ColorStorage
+        COMMAND ${_directx9_color_storage_cmd} --gtest_filter=*DirectX9ColorStorage.*
+        TIMEOUT 120 LABELS "DIRECTX9")
+
     if(CNA_DIRECTX9_COMPILED_EFFECTS)
         cna_directx9_ctest_command(_directx9_compiled_effects_cmd CnaRendererTests)
         cna_register_renderer_test(NAME DirectX9_CompiledEffects

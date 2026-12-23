@@ -124,9 +124,9 @@ protected:
         }
 
         // Check E: the SAME SurfaceFormat.Single request under HiDef passes the profile table
-        // (the half of the decision Check D exercised) and is then refused for the renderer's own
-        // reason: D3D9RenderTargets stores every render target as A8B8G8R8, so the adapter answers
-        // what RenderTarget2D will apply -- Color.
+        // (the half of the decision Check D exercised), so only the hardware is left to decide:
+        // Single where it renders to R32F, otherwise Color. The HiDef game below checks that
+        // RenderTarget2D selects the same.
         {
             check(CNA::Internal::Renderers::DirectX9::IsValidTextureFormatForProfileEXT(
                       static_cast<int>(GraphicsProfile::HiDef),
@@ -142,10 +142,13 @@ protected:
             const bool accepted = adapter.QueryRenderTargetFormat(
                 GraphicsProfile::HiDef, SurfaceFormat::Single, DepthFormat::None, 0,
                 selectedFormat, selectedDepth, selectedMs);
-            check(!accepted && selectedFormat == SurfaceFormat::Color,
+            const bool hardware =
+                CNA::Internal::Renderers::DirectX9::IsRenderTargetFormatSupportedByHardwareEXT(
+                    D3DFMT_R32F, D3DRTYPE_TEXTURE);
+            check(accepted == hardware &&
+                      selectedFormat == (hardware ? SurfaceFormat::Single : SurfaceFormat::Color),
                   "GraphicsAdapter::QueryRenderTargetFormat(HiDef, SurfaceFormat.Single, ...): "
-                  "falls back to Color -- this renderer builds Color render targets only, and the "
-                  "adapter agrees with what RenderTarget2D(dev, ..., Single) selects");
+                  "accepted exactly when the hardware renders to D3DFMT_R32F");
         }
 
         // Check F/G: Texture2D size enforcement under Reach (D9-103). The exact-ceiling case
@@ -274,6 +277,20 @@ protected:
         check(threwOverCeiling,
               "Texture2D(dev, 4097, 4097) under GraphicsProfile.HiDef: throws "
               "System::NotSupportedException -- one pixel past HiDef's own 4096 ceiling");
+
+        // Check E's other half: the render target takes the format the adapter announced.
+        {
+            SurfaceFormat selectedFormat;
+            DepthFormat selectedDepth;
+            int selectedMs;
+            GraphicsAdapter::getDefaultAdapterProperty().QueryRenderTargetFormat(
+                GraphicsProfile::HiDef, SurfaceFormat::Single, DepthFormat::None, 0,
+                selectedFormat, selectedDepth, selectedMs);
+            RenderTarget2D target(dev, 4, 4, false, SurfaceFormat::Single, DepthFormat::None);
+            check(target.getFormatProperty() == selectedFormat,
+                  "RenderTarget2D(dev, ..., Single) under GraphicsProfile.HiDef: has the format "
+                  "GraphicsAdapter::QueryRenderTargetFormat() selected");
+        }
 
         // Native Texture2D format storage: each format is classified honestly and survives a real
         // D3D9 CreateTexture/LockRect upload through the public transfer API.

@@ -105,6 +105,7 @@
 #include "CNA/Internal/Renderers/DirectX9/DirectX9Renderer.hpp"
 #include "CNA/Internal/Renderers/DirectX9/D3D9Buffers.hpp"
 #include "CNA/Internal/Renderers/DirectX9/D3D9Textures.hpp"
+#include "CNA/Internal/Renderers/DirectX9/D3D9ProfileCapabilities.hpp"
 #include "CNA/Internal/Renderers/DirectX9/D3D9RenderTargets.hpp"
 #include "CNA/Internal/Renderers/Common/IGraphicsRenderer.hpp"
 #include "CNA/Internal/Graphics/ImageData.hpp"
@@ -140,8 +141,9 @@ namespace
     /// the same CreateOffscreenPlainSurface(SYSTEMMEM)+GetRenderTargetData()+LockRect(READONLY)
     /// dance DirectX9Renderer::ReadBackbuffer() already uses for the back buffer itself -- this
     /// is a genuine D3D9 requirement (a D3DUSAGE_RENDERTARGET/D3DPOOL_DEFAULT surface is generally
-    /// not directly Lockable), not a test-only shortcut. Assumes D3DFMT_A8B8G8R8 (this renderer's own
-    /// RGBA8-storage convention -- see D3D9Textures.hpp/D3D9RenderTargets.hpp), so no swapRB needed.
+    /// not directly Lockable), not a test-only shortcut. SurfaceFormat::Color is stored as
+    /// D3DFMT_A8B8G8R8, or as D3DFMT_A8R8G8B8 on a driver without it (ResolveStorageFormatEXT());
+    /// the native format says which, and the result is R,G,B,A either way.
     /// Returns an empty vector on any failure.
     std::vector<uint8_t> ReadRenderTargetSurfaceD3D9(IDirect3DDevice9* device, IDirect3DSurface9* surface)
     {
@@ -162,9 +164,9 @@ namespace
         std::vector<uint8_t> out(static_cast<std::size_t>(desc.Width) * desc.Height * 4);
         for (UINT row = 0; row < desc.Height; ++row)
         {
-            std::memcpy(out.data() + static_cast<std::size_t>(row) * desc.Width * 4,
-                       static_cast<const uint8_t*>(locked.pBits) + static_cast<std::size_t>(row) * locked.Pitch,
-                       static_cast<std::size_t>(desc.Width) * 4);
+            CopyStorageRowEXT(out.data() + static_cast<std::size_t>(row) * desc.Width * 4,
+                              static_cast<const uint8_t*>(locked.pBits) + static_cast<std::size_t>(row) * locked.Pitch,
+                              static_cast<std::size_t>(desc.Width) * 4, desc.Format == D3DFMT_A8R8G8B8);
         }
         sysmem->UnlockRect();
         return out;
@@ -548,11 +550,16 @@ protected:
                 D3DLOCKED_RECT locked{};
                 HRESULT hr = d3d9Tex.GetTextureEXT()->LockRect(0, &locked, nullptr, D3DLOCK_READONLY);
                 if (FAILED(hr)) return false;
+                D3DSURFACE_DESC desc{};
+                d3d9Tex.GetTextureEXT()->GetLevelDesc(0, &desc);
                 bool match = true;
                 for (int row = 0; row < 4 && match; ++row)
                 {
-                    const auto* rowBytes = static_cast<const uint8_t*>(locked.pBits)
-                                          + static_cast<std::size_t>(row) * locked.Pitch;
+                    uint8_t rowBytes[4 * 4];
+                    CopyStorageRowEXT(rowBytes,
+                                      static_cast<const uint8_t*>(locked.pBits)
+                                          + static_cast<std::size_t>(row) * locked.Pitch,
+                                      sizeof(rowBytes), desc.Format == D3DFMT_A8R8G8B8);
                     if (std::memcmp(rowBytes, expected.data() + static_cast<std::size_t>(row) * 4 * 4, 4 * 4) != 0)
                         match = false;
                 }
@@ -1011,11 +1018,16 @@ protected:
                 bool npotMatch = false;
                 if (SUCCEEDED(hr))
                 {
+                    D3DSURFACE_DESC desc{};
+                    d3d9NpotTex.GetTextureEXT()->GetLevelDesc(0, &desc);
                     npotMatch = true;
                     for (int row = 0; row < 3 && npotMatch; ++row)
                     {
-                        const auto* rowBytes = static_cast<const uint8_t*>(locked.pBits)
-                                              + static_cast<std::size_t>(row) * locked.Pitch;
+                        uint8_t rowBytes[5 * 4];
+                        CopyStorageRowEXT(rowBytes,
+                                          static_cast<const uint8_t*>(locked.pBits)
+                                              + static_cast<std::size_t>(row) * locked.Pitch,
+                                          sizeof(rowBytes), desc.Format == D3DFMT_A8R8G8B8);
                         if (std::memcmp(rowBytes, npotImg.pixels.data() + static_cast<std::size_t>(row) * 5 * 4, 5 * 4) != 0)
                             npotMatch = false;
                     }

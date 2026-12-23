@@ -137,6 +137,14 @@ namespace CNA::Internal::Renderers::SdlGpu
         return SdlGpuShaderCreationRouteEXT::Unsupported;
     }
 
+    SDL_GPUShaderFormat DeviceShaderFormatsEXT(
+        SDL_GPUShaderFormat formats, bool direct3D12RunsDxil) noexcept
+    {
+        constexpr SDL_GPUShaderFormat direct3D =
+            SDL_GPU_SHADERFORMAT_DXBC | SDL_GPU_SHADERFORMAT_DXIL;
+        return direct3D12RunsDxil ? formats : formats & ~direct3D;
+    }
+
     namespace
     {
         bool TestForceHeadlessEnabled()
@@ -1504,6 +1512,12 @@ namespace CNA::Internal::Renderers::SdlGpu
         resources.shaderCrossFormats = SDL_ShaderCross_GetSPIRVShaderFormats();
         requestedShaderFormats = static_cast<SDL_GPUShaderFormat>(
             requestedShaderFormats | resources.shaderCrossFormats);
+#if defined(SDL_PLATFORM_WINDOWS)
+        // Offered DXIL alone, SDL accepts Direct3D 12 only with Shader Model 6.
+        requestedShaderFormats = DeviceShaderFormatsEXT(
+            requestedShaderFormats,
+            SDL_GPUSupportsShaderFormats(SDL_GPU_SHADERFORMAT_DXIL, "direct3d12"));
+#endif
 #else
         if (!SDL_GPUSupportsShaderFormats(requestedShaderFormats, /*name=*/nullptr))
             ThrowDeviceUnavailable(resources.headless,

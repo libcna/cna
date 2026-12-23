@@ -343,7 +343,7 @@
     },
     "modules/renderers/sdl-gpu/tests/CNA/Internal/Renderers/SdlGpu/SdlGpuShaderCrossTests.cpp": {
       "category": "renderer-native-runtime-test",
-      "max_references": 26
+      "max_references": 32
     },
     "modules/renderers/sdl-gpu/tests/CNA/Internal/Renderers/SdlGpu/SdlGpuStateMappingTests.cpp": {
       "category": "renderer-native-runtime-test",

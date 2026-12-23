@@ -123,8 +123,14 @@ namespace CNA::Internal::Renderers::DirectX9
         return result;
     }
 
-    void D3D9VertexStreamsEXT::Bind(IDirect3DVertexDeclaration9* declaration, int instances)
+    INT D3D9VertexStreamsEXT::Bind(
+        IDirect3DVertexDeclaration9* declaration, int instances, int baseVertex)
     {
+        const bool baseInOffsets = instances > 0 && baseVertex > 0 &&
+            std::all_of(streams.begin(), streams.end(), [&](const Stream& s) {
+                return s.frequency > 0 || s.offset +
+                    static_cast<std::uint64_t>(baseVertex) * s.stride <= std::numeric_limits<UINT>::max();
+            });
         bound_ = true; // set before the first native call, covering partial binding failures
         for (UINT slot = 0; slot < maxStreams_; ++slot)
             if (std::none_of(streams.begin(), streams.end(),
@@ -146,8 +152,12 @@ namespace CNA::Internal::Renderers::DirectX9
             ++owner_.nativeCallCounts_[static_cast<std::size_t>(D3D9NativeOperationEXT::SetStreamSource)];
             const HRESULT injected = owner_.TakeInjectedResultEXT(D3D9NativeOperationEXT::SetStreamSource);
             Check(FAILED(injected) ? injected :
-                device_->SetStreamSource(s.slot, s.buffer->GetBufferEXT(), s.offset, s.stride));
+                device_->SetStreamSource(s.slot, s.buffer->GetBufferEXT(),
+                    baseInOffsets && s.frequency == 0
+                        ? s.offset + static_cast<UINT>(baseVertex) * s.stride : s.offset,
+                    s.stride));
         }
+        return baseInOffsets ? 0 : static_cast<INT>(baseVertex);
     }
 
     [[noreturn]] void D3D9VertexStreamsEXT::Refuse()

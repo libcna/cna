@@ -2,13 +2,13 @@
 #include "CNA/Internal/Renderers/DirectX9/D3D9RenderTargets.hpp"
 #include "CNA/Internal/Renderers/DirectX9/DirectX9Renderer.hpp"
 #include "CNA/Internal/Renderers/DirectX9/D3D9FormatMapping.hpp"
+#include "CNA/Internal/Renderers/DirectX9/D3D9ProfileCapabilities.hpp"
 
 #include "CNA/Internal/Graphics/SurfaceFormatDecoder.hpp"
 
 #include <algorithm>
 #include <cstdint>
 #include <cstdio>
-#include <cstring>
 #include <stdexcept>
 #include <string>
 #include <vector>
@@ -69,7 +69,9 @@ namespace CNA::Internal::Renderers::DirectX9
         : owner_(&owner), device_(device)
         , width_(w), height_(h)
         , levelCount_(mipMap ? FullMipLevelCount(w, h) : 1)
-        , surfaceFormat_(surfaceFormat), nativeFormat_(SurfaceFormatToD3D9(surfaceFormat))
+        , surfaceFormat_(surfaceFormat)
+        , storage_(ResolveStorageFormatEXT(device, surfaceFormat, D3DUSAGE_RENDERTARGET,
+                                           D3DRTYPE_TEXTURE))
         , bytesPerTexel_(CNA::Internal::Graphics::SurfaceFormatDecoder::BytesPerTexel(surfaceFormat))
         , depthFormatOrdinal_(depthFormat)
         , hasDepth_(DepthFormatToD3D9(depthFormat) != D3DFMT_UNKNOWN)
@@ -86,7 +88,7 @@ namespace CNA::Internal::Renderers::DirectX9
 
     void D3D9RenderTargetRenderer::Recreate()
     {
-        const D3DFORMAT colorFormat = nativeFormat_;
+        const D3DFORMAT colorFormat = storage_.format;
         appliedMultiSampleCount_ = owner_->ClampMultiSampleCountEXT(colorFormat, requestedMultiSampleCount_);
 
         HRESULT hr = device_->CreateTexture(
@@ -205,10 +207,10 @@ namespace CNA::Internal::Renderers::DirectX9
         // A D3DUSAGE_RENDERTARGET surface in D3DPOOL_DEFAULT cannot be locked, so the upload goes
         // through a system-memory surface and UpdateSurface, the mirror image of GetData's
         // GetRenderTargetData readback. Storage is in the requested native format, rows
-        // top-first, so the caller's bytes are copied row by row with no swizzle or flip.
+        // top-first, so the caller's bytes are copied row by row with no flip.
         ComPtr<IDirect3DSurface9> staging;
         HRESULT hr = device_->CreateOffscreenPlainSurface(
-            static_cast<UINT>(w), static_cast<UINT>(h), nativeFormat_, D3DPOOL_SYSTEMMEM,
+            static_cast<UINT>(w), static_cast<UINT>(h), storage_.format, D3DPOOL_SYSTEMMEM,
             staging.GetAddressOf(), nullptr);
         if (FAILED(hr))
             throw std::runtime_error(
@@ -221,9 +223,9 @@ namespace CNA::Internal::Renderers::DirectX9
                 "D3D9RenderTargetRenderer::UpdatePixels: LockRect failed, hr=" + FormatHr(hr));
         auto* dst = static_cast<std::uint8_t*>(locked.pBits);
         for (int row = 0; row < h; ++row)
-            std::memcpy(dst + static_cast<std::size_t>(row) * locked.Pitch,
-                        data + static_cast<std::size_t>(row) * sourceStride,
-                        static_cast<std::size_t>(rowBytes));
+            CopyStorageRowEXT(dst + static_cast<std::size_t>(row) * locked.Pitch,
+                              data + static_cast<std::size_t>(row) * sourceStride,
+                              static_cast<std::size_t>(rowBytes), storage_.swapRedBlue);
         staging->UnlockRect();
 
         ComPtr<IDirect3DSurface9> target;
@@ -308,7 +310,7 @@ namespace CNA::Internal::Renderers::DirectX9
         // readback path is a copy into system memory, which also synchronises with the GPU.
         ComPtr<IDirect3DSurface9> staging;
         hr = device_->CreateOffscreenPlainSurface(
-            static_cast<UINT>(levelW), static_cast<UINT>(levelH), nativeFormat_,
+            static_cast<UINT>(levelW), static_cast<UINT>(levelH), storage_.format,
             D3DPOOL_SYSTEMMEM, staging.GetAddressOf(), nullptr);
         if (FAILED(hr)) return false;
 
@@ -325,8 +327,9 @@ namespace CNA::Internal::Renderers::DirectX9
         const auto* src = static_cast<const std::uint8_t*>(locked.pBits);
         const std::size_t rowBytes = static_cast<std::size_t>(w) * bytesPerTexel_;
         for (int row = 0; row < h; ++row)
-            std::memcpy(dst + static_cast<std::size_t>(row) * rowBytes,
-                        src + static_cast<std::size_t>(row) * locked.Pitch, rowBytes);
+            CopyStorageRowEXT(dst + static_cast<std::size_t>(row) * rowBytes,
+                              src + static_cast<std::size_t>(row) * locked.Pitch, rowBytes,
+                              storage_.swapRedBlue);
 
         staging->UnlockRect();
         return true;
@@ -349,7 +352,9 @@ namespace CNA::Internal::Renderers::DirectX9
         : owner_(&owner), device_(device)
         , size_(size)
         , levelCount_(mipMap ? FullMipLevelCount(size, size) : 1)
-        , surfaceFormat_(surfaceFormat), nativeFormat_(SurfaceFormatToD3D9(surfaceFormat))
+        , surfaceFormat_(surfaceFormat)
+        , storage_(ResolveStorageFormatEXT(device, surfaceFormat, D3DUSAGE_RENDERTARGET,
+                                           D3DRTYPE_CUBETEXTURE))
         , bytesPerTexel_(CNA::Internal::Graphics::SurfaceFormatDecoder::BytesPerTexel(surfaceFormat))
         , depthFormatOrdinal_(depthFormat)
         , hasDepth_(DepthFormatToD3D9(depthFormat) != D3DFMT_UNKNOWN)
@@ -367,7 +372,7 @@ namespace CNA::Internal::Renderers::DirectX9
     {
         HRESULT hr = device_->CreateCubeTexture(
             static_cast<UINT>(size_), static_cast<UINT>(levelCount_), D3DUSAGE_RENDERTARGET,
-            nativeFormat_, D3DPOOL_DEFAULT, texture_.ReleaseAndGetAddressOf(), nullptr);
+            storage_.format, D3DPOOL_DEFAULT, texture_.ReleaseAndGetAddressOf(), nullptr);
         if (FAILED(hr))
             throw std::runtime_error("D3D9RenderTargetCubeRenderer: CreateCubeTexture failed, hr=" + FormatHr(hr));
 
@@ -432,7 +437,7 @@ namespace CNA::Internal::Renderers::DirectX9
         // also the synchronisation point.
         ComPtr<IDirect3DSurface9> staging;
         hr = device_->CreateOffscreenPlainSurface(
-            static_cast<UINT>(levelSize), static_cast<UINT>(levelSize), nativeFormat_,
+            static_cast<UINT>(levelSize), static_cast<UINT>(levelSize), storage_.format,
             D3DPOOL_SYSTEMMEM, staging.GetAddressOf(), nullptr);
         if (FAILED(hr)) return false;
 
@@ -449,8 +454,9 @@ namespace CNA::Internal::Renderers::DirectX9
         const auto* src = static_cast<const std::uint8_t*>(locked.pBits);
         const std::size_t rowBytes = static_cast<std::size_t>(w) * bytesPerTexel_;
         for (int row = 0; row < h; ++row)
-            std::memcpy(dst + static_cast<std::size_t>(row) * rowBytes,
-                        src + static_cast<std::size_t>(row) * locked.Pitch, rowBytes);
+            CopyStorageRowEXT(dst + static_cast<std::size_t>(row) * rowBytes,
+                              src + static_cast<std::size_t>(row) * locked.Pitch, rowBytes,
+                              storage_.swapRedBlue);
 
         staging->UnlockRect();
         return true;
@@ -484,18 +490,18 @@ namespace CNA::Internal::Renderers::DirectX9
         if (!texture_) Recreate();
         ComPtr<IDirect3DSurface9> staging;
         HRESULT hr = device_->CreateOffscreenPlainSurface(
-            static_cast<UINT>(w), static_cast<UINT>(h), nativeFormat_, D3DPOOL_SYSTEMMEM,
+            static_cast<UINT>(w), static_cast<UINT>(h), storage_.format, D3DPOOL_SYSTEMMEM,
             staging.GetAddressOf(), nullptr);
         if (FAILED(hr)) return false;
         D3DLOCKED_RECT locked{};
         hr = staging->LockRect(&locked, nullptr, 0);
         if (FAILED(hr)) return false;
         for (int row = 0; row < h; ++row)
-            std::memcpy(static_cast<std::uint8_t*>(locked.pBits) +
-                            static_cast<std::size_t>(row) * locked.Pitch,
-                        static_cast<const std::uint8_t*>(data) +
-                            static_cast<std::size_t>(row) * rowBytes,
-                        static_cast<std::size_t>(rowBytes));
+            CopyStorageRowEXT(static_cast<std::uint8_t*>(locked.pBits) +
+                                  static_cast<std::size_t>(row) * locked.Pitch,
+                              static_cast<const std::uint8_t*>(data) +
+                                  static_cast<std::size_t>(row) * rowBytes,
+                              static_cast<std::size_t>(rowBytes), storage_.swapRedBlue);
         hr = staging->UnlockRect();
         if (FAILED(hr)) return false;
         ComPtr<IDirect3DSurface9> target;

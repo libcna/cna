@@ -51,6 +51,7 @@ namespace CNA::Internal::Renderers::DirectX9
         int height_ = 0;
         int mipLevels_ = 1;
         int surfaceFormat_ = 0;
+        bool swapRedBlue_ = false; // the storage is A8R8G8B8 (ResolveStorageFormatEXT)
     };
 
     /// Real D3D9 cube-map texture renderer (D9-51). Face order (0..5) is D3D9's own native
@@ -110,6 +111,7 @@ namespace CNA::Internal::Renderers::DirectX9
         int size_ = 0;
         int mipLevels_ = 1;
         int surfaceFormat_ = 0;
+        bool swapRedBlue_ = false; // the storage is A8R8G8B8 (ResolveStorageFormatEXT)
     };
 
     /// Real D3D9 volume (3D) texture renderer (D9-51). D9-51's own plan note: volume-texture
@@ -156,5 +158,6 @@ namespace CNA::Internal::Renderers::DirectX9
         int depth_ = 0;
         int mipLevels_ = 1;
         int surfaceFormat_ = 0;
+        bool swapRedBlue_ = false; // the storage is A8R8G8B8 (ResolveStorageFormatEXT)
     };
 }

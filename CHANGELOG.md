@@ -10,6 +10,18 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). While the
 ## [Unreleased]
 
 - Breaking change: Vector2: Static members Zero, One, UnitX and UnitY are not public anymore. Use the new static methods.
+- Fixed: `DIRECTX9` runs on drivers without `D3DFMT_A8B8G8R8` (VirtualBox's Windows driver is
+  one), where the first `Color` texture ended the game with `CreateTexture failed,
+  hr=0x8876086C`. `Color` is then stored as `D3DFMT_A8R8G8B8`.
+- Fixed: `DIRECTX9` draws on Windows itself. No draw was inside `BeginScene()`/`EndScene()`, which
+  Microsoft's runtime rejects without a visible error, leaving only the clear colour; Wine and
+  DXVK, where the renderer had been tested, draw regardless.
+- Fixed: `DIRECTX9` again draws instanced geometry that a renderer-level caller gives as bare
+  positions, instead of refusing it with "invalid or unrepresentable vertex streams".
+- Fixed: `DIRECTX9` instanced draws with a base vertex keep their instance data on VirtualBox's
+  Windows driver.
+- Fixed: `SDLGPU` with SDL_shadercross no longer crashes on a Direct3D 12 driver without Shader
+  Model 6. It uses Vulkan there, or refuses, so that a renderer fallback can take over.
 
 ## [0.3.0] — 2026-11-14
 

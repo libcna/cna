@@ -52,7 +52,8 @@ namespace CNA::Internal::Renderers::DirectX9
             // Only formats whose exact transfer paths are implemented here are advertised.
             if (surfaceFormat != 0 && (surfaceFormat < 13 || surfaceFormat > 19))
                 return false;
-            const D3DFORMAT requested = SurfaceFormatToD3D9(surfaceFormat);
+            const D3DFORMAT requested = ResolveStorageFormatEXT(
+                surfaceFormat, D3DUSAGE_RENDERTARGET, D3DRTYPE_TEXTURE).format;
             // Refresh IsValidSurfaceFormat IL_005a-008a requires blending for HdrBlendable;
             // ProfileCapabilities::.cctor IL_0662-06ab lists Single through HalfVector4.
             return requested != D3DFMT_UNKNOWN && IsRenderTargetFormatSupportedByHardwareEXT(
@@ -73,7 +74,9 @@ namespace CNA::Internal::Renderers::DirectX9
         [[nodiscard]] int ClampMultiSampleCount(int surfaceFormat, int requestedMultiSampleCount)
         {
             return ClampMultiSampleCountForFormatEXT(
-                SurfaceFormatToD3D9(surfaceFormat), requestedMultiSampleCount);
+                ResolveStorageFormatEXT(
+                    surfaceFormat, D3DUSAGE_RENDERTARGET, D3DRTYPE_TEXTURE).format,
+                requestedMultiSampleCount);
         }
     }
 

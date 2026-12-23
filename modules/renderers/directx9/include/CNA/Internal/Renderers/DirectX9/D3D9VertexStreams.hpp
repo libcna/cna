@@ -40,8 +40,12 @@ namespace CNA::Internal::Renderers::DirectX9
          * @brief Binds sources with their independent offsets and input rates.
          * @param declaration Native declaration, or null when the caller already bound one.
          * @param instances Instance count; zero selects ordinary per-vertex input.
+         * @param baseVertex Base vertex of the draw. An instanced draw takes it into the offsets of
+         *        the per-vertex streams: VirtualBox's Windows driver applies BaseVertexIndex to
+         *        the instance data as well.
+         * @return BaseVertexIndex for the draw: zero once the offsets contain it.
          */
-        void Bind(IDirect3DVertexDeclaration9* declaration, int instances = 0);
+        INT Bind(IDirect3DVertexDeclaration9* declaration, int instances = 0, int baseVertex = 0);
 
     private:
         struct Stream

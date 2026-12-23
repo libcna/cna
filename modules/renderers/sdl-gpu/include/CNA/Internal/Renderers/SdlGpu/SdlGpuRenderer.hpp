@@ -64,6 +64,21 @@ namespace CNA::Internal::Renderers::SdlGpu
         bool forceShaderCross = false);
 
     /**
+     * @brief The shader formats to offer SDL when it creates a device. CNAEXT.
+     *
+     * SDL creates a Direct3D 12 device without Shader Model 6 for any application that offers
+     * DXBC, but its own blit shaders exist as DXIL only, so the first scaled present on such a
+     * device dereferences a null pipeline. Withholding both Direct3D formats makes SDL pass over
+     * Direct3D 12 and try the next driver, or refuse, which a renderer fallback can act on.
+     *
+     * @param formats Every format CNA can provide.
+     * @param direct3D12RunsDxil Whether the Direct3D 12 driver runs DXIL.
+     * @return `formats`, without DXBC and DXIL when Direct3D 12 cannot run DXIL.
+     */
+    CNAEXT [[nodiscard]] SDL_GPUShaderFormat DeviceShaderFormatsEXT(
+        SDL_GPUShaderFormat formats, bool direct3D12RunsDxil) noexcept;
+
+    /**
      * @brief The complete identity of one native `SDL_GPUSampler`, as a comparable value. CNAEXT.
      *
      * FX-091. This replaces a hand-packed `std::uint64_t` whose 32-bit LOD-bias field

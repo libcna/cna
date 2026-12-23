@@ -298,7 +298,7 @@ namespace CNA::Internal::Renderers::DirectX9
         /// THROWS a named error rather than silently degrading to fewer targets -- the exact
         /// invisible-capability trap the retired D3D11 renderer accepted but this
         /// authenticity-focused renderer deliberately does not). DirectX 9 render targets are
-        /// D3DFMT_A8B8G8R8 (the current Color-only render-target contract), so design decision
+        /// D3DFMT_A8B8G8R8 or its A8R8G8B8 stand-in (ResolveStorageFormatEXT()), so design decision
         /// 13's "same bit depth" requirement is always trivially satisfied -- nothing to actively
         /// enforce. No independent per-target blending exists either (ApplyBlendState() is a
         /// single global SetRenderState() sequence) -- also trivially satisfied.
@@ -591,6 +591,10 @@ namespace CNA::Internal::Renderers::DirectX9
         /// keeps a caller that catches the original exception from drawing or clearing into stale
         /// state; a complete successful application of the affected state category (or target
         /// transition) makes rendering available again.
+        ///
+        /// Also opens the native scene. Microsoft's runtime fails every draw outside
+        /// BeginScene()/EndScene() with D3DERR_INVALIDCALL; Wine and DXVK draw anyway. The scene
+        /// stays open until Present() or Reset(), so a frame normally has one.
         void EnsureRenderReadyEXT() const;
 
         /// Test-only control surface for the narrow checked-HRESULT wrappers.  Injection is
@@ -669,6 +673,11 @@ namespace CNA::Internal::Renderers::DirectX9
         /// frame; D3DERR_DEVICENOTRESET -> fire DeviceResetting, Reset(), restore the viewport,
         /// fire DeviceReset, clear deviceLost_.
         void PollDeviceLost();
+        /// Opens the native scene unless it is open; see EnsureRenderReadyEXT().
+        void BeginSceneEXT() const;
+        /// Closes the open native scene, which neither Present() nor Reset() may meet.
+        void EndSceneEXT();
+
         /// D9-34/D9-40: the actual Resetting->Reset()->Reset event sequence, shared by the real
         /// TestCooperativeLevel()-driven path (PollDeviceLost()) and DebugRestoreContext()'s
         /// simulated one (which skips the TestCooperativeLevel wait since nothing really lost the
@@ -895,6 +904,8 @@ namespace CNA::Internal::Renderers::DirectX9
         /// still sends every native state call; these bits only prevent a caught native failure
         /// from being followed by a draw/clear before the relevant complete application succeeds.
         unsigned int unsafeRenderStateMask_ = 0;
+        /// Whether BeginScene() has succeeded without its EndScene() yet.
+        mutable bool sceneOpen_ = false;
         struct NativeFailureInjectionEXT
         {
             bool active = false;
