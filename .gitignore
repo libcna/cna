@@ -79,3 +79,5 @@ spikes/occlusion-count-spike/occlusion_count_probe
 # console logs, GoogleTest XML and dxdiag output here. The conclusions belong in the plan that
 # asked for the run; the raw dumps do not belong in the history.
 /reports/
+
+.cache
